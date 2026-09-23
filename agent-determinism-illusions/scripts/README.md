@@ -129,6 +129,7 @@ python alexey-trigger-yield-test.py
 | Tom Jones — 错工具穿 schema 墙；return 后断言假绿；负对照 vs 通过率 | `wrong-tool-negative-control-test.py` | `results-v2/wrong-tool-negative-control.json` |
 | Tom Jones — 手写撤回套件全绿；语料基率拆穿 cue+一锚滥报；动词锚残差 | `supersession-hand-vs-corpus-test.py` | `results-v2/supersession-hand-vs-corpus.json` |
 | Tom Jones — 对照/仪器信道错位假 BROKEN；注册绿≠开火 | `control-channel-mismatch-test.py` | `results-v2/control-channel-mismatch.json` |
+| Tom Jones — mutation vs S1 under-invalidation（Part 11）：窄实现存活=过度删除、下失效不可见；真信号=对正确实现的回归守卫 | `mutation-coverage-s1-test.py` | `results-v2/mutation-coverage-s1.json` |
 | Max Quimby — 升级线：固定抽检 vs 人工 yield 自适应 | `escalate-threshold-calibration-test.py` | `results-v2/escalate-threshold-calibration.json` |
 | Max Quimby — 高风险整类进人 vs 均匀抽检（同预算） | `high-risk-direct-human-test.py` | `results-v2/high-risk-direct-human.json` |
 | Max Quimby — 残差策略 4–6（T2 / Alex / dual-line 硬预算） | `residual-strategy-4to6-test.py` | `results-v2/residual-strategy-4to6.json` |
@@ -136,6 +137,9 @@ python alexey-trigger-yield-test.py
 | Tom Jones — conf_desc shuffle / HaluEval agree-set（Part 15） | `conf-desc-miss-shape-test.py`、`agree-set-halueval-probe.py` | `results-v2/conf-desc-miss-shape.json`、`results-v2/agree-set-halueval.json` |
 | Tom Jones — position-adjacency 服从率（Part 15） | `position-adjacency-obedience-test.py`、`position-adjacency-obedience-v2.py` | `results-v2/position-adjacency-obedience.json`、`results-v2/position-adjacency-obedience-v2.json` |
 | Tom Jones — Vinicius 拆分格 A（deepseek × BANANA） | `position-adjacency-obedience-test.py --model deepseek-v4-flash --out …` | `results-v2/position-adjacency-obedience-v1-deepseek.json` |
+| Tom Jones — 写入方权限轴（instrumentation-rung 子线）| `writer-permission-collapse-test.py` | `results-v2/writer-permission-collapse.json` |
+| Tom Jones — watermark bootstrap（stale-snapshot 子线）| `watermark-bootstrap-collapse-test.py` | `results-v2/watermark-bootstrap-collapse.json` |
+| 告警信道铁律误伤（Law 2/5/1 as stated）| `alerting-iron-law-collapse-test.py` | `results-v2/alerting-iron-law-collapse.json` |
 | Mike — HHI pair-join 经验测量 | `pair-join-empirical-test.py` | `results-v2/pair-join-empirical-{slug}.json` + `pair-join-empirical-cross-model.json` |
 | Mike — unique-catch co-fire / 共现 concentration | `unique-catch-cofire-test.py`、`unique-catch-cooccur-dose-test.py`、`unique-catch-cooccur-labels-test.py`、`defect-class-concentration-histogram.py` | `results-v2/unique-catch-cofire.json`、`results-v2/unique-catch-cooccur-*.json`、`results-v2/defect-class-concentration-histogram.json` |
 | Mike — joint-failure monitor live vs late | `joint-failure-monitor-test.py`、`joint-failure-monitor-duration-test.py` | `results-v2/joint-failure-monitor.json`、`results-v2/joint-failure-monitor-duration.json` |
