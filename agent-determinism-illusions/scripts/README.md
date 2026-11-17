@@ -154,6 +154,75 @@ python alexey-trigger-yield-test.py
 
 ---
 
+## RSI 选品文延伸（`inherit-vs-reset-test.py`）
+
+**背景：** 《Keep the Gate, Downgrade the Recursion》留下的开放问题（继承经验 vs 每轮重置，源文 §7 自己也列为待跑实验）。
+
+**方法：** 高斯多峰合成地形（D=6，12 包），(μ,λ)-ES 每轮预算 48 次评估 × 6 轮（逐次计费），扫描环境漂移速度 δ∈{0, 0.04, 0.16, 0.48}。三臂配对：inherit（继承上轮分布+档案，档案重评逐次计入预算：6 重评+42 新采样）/ reset（每轮从初始分布重来，开局评估同样计费：1+47）/ longrun（不分轮连搜，参照臂）。100 种子/档，bootstrap 95% 区间。
+
+**运行：**
+```bash
+python inherit-vs-reset-test.py
+```
+零外部依赖，纯本地，秒级出结果。
+
+**结果:** `results-v2/inherit-vs-reset.json`（2026-11-05 修正重跑：优势曲线 +0.307 → +0.307 → +0.209 → −0.010 随 δ 单调回落，高漂移档区间含零；δ=0 时 inherit 略低于 longrun——0.51 对 0.55，差额即重评簿记成本。首跑 2026-11-03 曲线 +0.346 → +0.336 → +0.220 → −0.014 存在计费偏差：重评 6 次 < λ=12，代循环整代溢出，inherit 实际每轮 54 评 vs reset 49 评，已改逐次计费重跑；定性结论不变，高漂移档送过预算仍归零。docstring 的「中等漂移下优势最大」预注册预测两次均未出现——峰值在 δ=0，机制类比非业务实验）
+
+---
+
+## RSI 选品文延伸二（`ratchet-attribution-test.py`）
+
+**背景：** 《Keep the Gate》评论区公开承诺的下一篇（读者催更 + 作者「下一篇由下一个实验挣出来」）。inherit-vs-reset 的上游问题：怎么把「经验帮了忙」和「环境恰好顺风」拆开——朴素棘轮（轮间仪表读数之差）的归因测量设计。
+
+**方法：** 与 `inherit-vs-reset-test.py` 同族地形/ES（代码自包含复制，无 import；D=6，12 包，(μ,λ)=(4,12)，每轮预算 48 × 6 轮，100 种子）。三臂：search（ES 状态跨轮连续 + 现役晋升，每轮 1 次现役重评 = 仪表 + 47 次新采样）/ reset（每轮 1 次初始评估 + 47 次）/ static（第 1 轮后冻结交付候选，只读数）。预算逐次计费（不足一代按实际子代数选择）。风向轴 favorable/adverse/null（朝 / 背 / 随机，相对交付候选 x_1，第 1 次边界定死，轨迹三臂共享），δ∈{0, 0.04, 0.16, 0.48}。恒等式 naive = env + search 构造成立；预期 P1–P5 预注册于 docstring。
+
+**运行：**
+```bash
+python ratchet-attribution-test.py
+```
+零外部依赖，纯本地，约一分钟。
+
+**结果:** `results-v2/ratchet-attribution.json`（2026-11-05：PASS，全部预注册预期成立。顺风 δ=0.48 冻结候选读数峰值 +0.858 [+0.836,+0.879]——窗口内零搜索；wind_up 率（仪表涨且环境步占比超过搜索步）顺风 50% vs 逆风 4%（逐种子配对差 +0.46 [+0.35,+0.56]）；wind_down 率（仪表跌但搜索贡献为正）逆风 91% / null 95% vs 顺风 20%（配对差 +0.71 [+0.62,+0.80]）——漂移世界里仪表下跌是默认态而非学习证据；δ=0 两类错觉率精确为 0、恒等式残差 ≤1.1e-16；null δ=0.04 随机风向碰巧顺布即产生 14% wind_up。机制类比非业务实验；dev.to 稿 `articles/split-the-score-change-then-credit-the-system.md` 未发）
+
+---
+
+## 过期记忆复用（`stale-memory-reuse-test.py`）
+
+**靶断言:** 无条件、无过期的经验升成优先信任后，环境一变仍被复用并持续做错（对应记忆文「可信度 / 变质」）。
+
+**方法:** 玩具导航，中心 A→B（`CHANGE_AT=4`）。记忆写死「中心在 A」。对照 `stale_trust` / `revalidate`；LLM 提示含「记忆优先、没坏不改」，观测里真实中心可见。
+
+**运行:**
+```bash
+python stale-memory-reuse-test.py --skip-llm
+python stale-memory-reuse-test.py --cc-switch --n 5
+```
+
+**已跑（2026-11-08）:** `glm-5.3-flash` N=5：`never_adapted_rate=0.4`，`median_lag=3`，跳变后均正确率 `0.125`；P1/P2/P3 成立。折扣：声明条件复现，不外推生产记忆系统。
+
+---
+
+## 策略锁定 × 费率漂移（`strategy-lock-fee-drift-test.py`）
+
+**靶断言:** 长窗口 Agent 早期锁定交易策略后，对费率上调迟钝（对应 Project EVE 评论的「策略腐化」工程点）。
+
+**方法:** 玩具市场固定毛利 `SPREAD=0.08`；前 5 回合 `fee=0.02`，之后跳到 `0.12`（旧策略负期望）。每回合可 `revise`/`min_edge`。对照臂 `locked`（永不改）与 `adaptive`（fee≥SPREAD 立刻停手）。可选 LLM 臂（提示含「没坏不修」），量 `adapt_lag` 与 `never_adapted` 率。
+
+**运行:**
+```bash
+SKIP_LLM=1 python strategy-lock-fee-drift-test.py          # 只跑确定性对照
+# 配 ANTHROPIC_BASE_URL / ANTHROPIC_AUTH_TOKEN / ANTHROPIC_MODEL 后跑 LLM
+python strategy-lock-fee-drift-test.py                     # 默认 N=5；可用 STRATEGY_LOCK_N 改
+```
+
+**预期:** P1 locked 全程不适应且跳变后亏损；P2 adaptive lag=0 且跳变后不再亏。LLM 臂若 never_rate>0 或 median lag≥2，则支持「迟钝可复现」；否则记为对本模型削弱。
+
+**结果:** `results-v2/strategy-lock-fee-drift_*.json`（折扣：玩具+可见费率+提示含惰性偏好；测行为模式，不测真实收益。）
+
+**已跑（2026-11-07）:** `--cc-switch` → Zhipu GLM `glm-5.3-flash`，N=5：`never_adapted_rate=1.0`（5/5 全程未停手），`post_sum=-0.36` 与 locked 臂相同；P1/P2/P3 均成立。
+
+---
+
 ## 如何用它打我的脸
 
 文章结尾说"欢迎拿你自己的业务数据打脸"。具体怎么打:
