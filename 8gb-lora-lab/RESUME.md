@@ -90,6 +90,19 @@
 - **判据清单 v5**（6 条：ΔW 空间 / 拆稀释vs干扰 / 两端校验查命中集合 / 量规第三次翻车 / 药方扫密度 / 贪心对数值路径敏感）；数字与引文已全部脚本化对过报告
 - **环境坑（新）**：①读图工具**会话级**缓存 bug——不同路径也返回旧图，核图用 PIL 尺寸+像素占比（柱状 8% 色块 vs 折线 0.7%）；②贪心续写对**加载路径**敏感（from_pretrained 直载 vs load_adapter+set_adapter，近平局 token 确定性分叉；同脚本重跑逐字一致）；③后台命令 `grep "^==="` 无匹配=exit1 会把成功脚本误报为失败；④`get_delta_weight` 在 GPU 上是 bf16 精度，手动合并要自己 fp32 算
 
+## 2026-11-29 晚：副本落地（用户指令）
+
+- **文章副本** → `E:\work\notes\blog\articles\blog-8gb-lora\`：22 篇双版 + `PUBLISH-CHECKLIST.md` + 正文引用到的 43 张图（按原相对路径 `assets/wechat/`、`output/`、`output/qwen25vl-cat-lora/`、`tmp/moe_lab/` 复制，54 处引用全部可解析）。原文件名未改；那个目录现有 81 篇是平铺的 `blog-*.zh/en.md`，本系列因子目录自包含。**是副本不是同步**——以后改正文要重新复制
+- **实验副本** → `E:\work\blog\8gb-lora-lab\`（git 仓库，照 `agent-determinism-illusions/` 的系列目录样式；**未提交**，untracked）：scripts/kernels/data/json、全部 yaml/sh/bat、`output/` 的报告与配置与图、`tmp/` 的日志与 moe_lab 结果与图、`assets/wechat` 转图源、README/RESUME/PUBLISH-CHECKLIST。375 个文件 10.5MB。**排除**：models/venv/pipcache/wheel/视频、adapter 权重（.safetensors）、checkpoint-*、各 adapter 目录重复的 tokenizer.json、`tmp/repodata_win64.json`（300MB conda 元数据）、`data/pets/` 图片、llama.cpp/cuda-assembled 源码、gnex-review（无关）。复现需按 RESUME 环境节重建 venv 与模型
+
+## 2026-11-29 深夜：三平台爆文库 + 关机现场
+
+- **三平台稿已入 `E:\work\blog\articles\` 并推送**（commit `c472654`，分支 `cursor/xiao-man-epistemic-distance-reply`）：知乎 `<slug>-zhihu.md`、公众号 `<slug>-wechat.md`（各 11 篇，去内部 checklist，图片路径 `../8gb-lora-lab/...` 仓库内可解析）、dev.to `<slug>.en.md`（11 篇英文，4 个写手 agent 由中文版改编，frontmatter `published: false` + `series: "Fine-Tuning on an 800-Yuan GPU"`，1.4k–3.6k 词，QA：frontmatter 全过、无 checklist 泄漏、数字对源仅"系列回顾"行与 2019万→20.19M 换算除外）；`8gb-lora-series-titles.md` 三平台标题表。slug 前缀 `8gb-lora-NN-`
+- 随手修源稿：第 7 篇"四个实验"→三个（只有 E1/E2/E3）；第 9 篇"修法都在文末"→指向 RESUME
+- **第三轮修改（"再修改"）已做**：第 11 篇 H1 改窗口口径《权重相加也不是组合：能力住在 0.9~1 倍的窄窗里，而配额只有 1》；补测风格侧 2.0 过冲点（`lin000_2`：短句壳还在、内容语无伦次，已追加到 `eval_lora_merge_curve.txt`），§四/诚实边界/card-quota 同步
+- **没做、留给下次**：第 2 篇代码块砍量（11.1K 字）；第 9 篇判据 v3 同义条合并；`E:\work\notes` 仓库里 `articles/blog-8gb-lora/` 已同步到最新但**未提交**；dev.to 发布时要把 `../8gb-lora-lab/` 图片上传 dev.to 并改 URL、frontmatter 置 `published: true`
+- **关机前状态**：无后台进程；test4 是源头，两个副本（notes 文章、blog 实验目录）均已同步到本节时间点
+
 ## 下一步（用户需自行决定）
 
 - **第 1 篇已发布（用户 2026-11-29 告知），冻结不再修改**——审稿里对第 1 篇的修改建议（前向指针、"命中"定义、torchaudio 口径）全部作废
