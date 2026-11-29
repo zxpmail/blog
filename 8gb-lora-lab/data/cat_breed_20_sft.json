@@ -1,0 +1,410 @@
+[
+  {
+    "instruction": "<image>这只猫有什么外形特征？",
+    "input": "",
+    "output": "圆脸、短毛、体型敦实，常见蓝灰色被毛。",
+    "images": "pets/images/British_Shorthair_116.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_17.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_186.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_19.jpg"
+  },
+  {
+    "instruction": "<image>这只猫有什么外形特征？",
+    "input": "",
+    "output": "圆脸、短毛、体型敦实，常见蓝灰色被毛。",
+    "images": "pets/images/British_Shorthair_130.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_130.jpg"
+  },
+  {
+    "instruction": "<image>这只猫有什么外形特征？",
+    "input": "",
+    "output": "圆脸、短毛、体型敦实，常见蓝灰色被毛。",
+    "images": "pets/images/British_Shorthair_203.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_198.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_127.jpg"
+  },
+  {
+    "instruction": "<image>这只猫有什么外形特征？",
+    "input": "",
+    "output": "圆脸、短毛、体型敦实，常见蓝灰色被毛。",
+    "images": "pets/images/British_Shorthair_113.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_17.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_203.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_203.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_113.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_119.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_158.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_158.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_126.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_126.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_164.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_186.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_17.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_116.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_102.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_102.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_135.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_127.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_102.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_155.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_198.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_155.jpg"
+  },
+  {
+    "instruction": "<image>这只猫有什么外形特征？",
+    "input": "",
+    "output": "圆脸、短毛、体型敦实，常见蓝灰色被毛。",
+    "images": "pets/images/British_Shorthair_136.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_164.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_19.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_122.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_136.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_116.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_135.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_203.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_144.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_158.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_130.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_126.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_102.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_119.jpg"
+  },
+  {
+    "instruction": "<image>这只猫有什么外形特征？",
+    "input": "",
+    "output": "圆脸、短毛、体型敦实，常见蓝灰色被毛。",
+    "images": "pets/images/British_Shorthair_102.jpg"
+  },
+  {
+    "instruction": "<image>这只猫有什么外形特征？",
+    "input": "",
+    "output": "圆脸、短毛、体型敦实，常见蓝灰色被毛。",
+    "images": "pets/images/British_Shorthair_186.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_136.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_198.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_186.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_113.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_119.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_136.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_164.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_116.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_144.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_144.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_122.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_122.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_155.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_127.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_102.jpg"
+  },
+  {
+    "instruction": "<image>这只猫有什么外形特征？",
+    "input": "",
+    "output": "圆脸、短毛、体型敦实，常见蓝灰色被毛。",
+    "images": "pets/images/British_Shorthair_127.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_19.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_130.jpg"
+  },
+  {
+    "instruction": "<image>图里这只猫是什么品种？只回答品种名。",
+    "input": "",
+    "output": "俄罗斯蓝猫",
+    "images": "pets/images/Russian_Blue_135.jpg"
+  },
+  {
+    "instruction": "<image>请识别图片中猫的品种，只输出品种名。",
+    "input": "",
+    "output": "英短",
+    "images": "pets/images/British_Shorthair_113.jpg"
+  },
+  {
+    "instruction": "<image>这是什么猫的品种？只回答品种名。",
+    "input": "",
+    "output": "孟加拉豹猫",
+    "images": "pets/images/Bengal_102.jpg"
+  }
+]

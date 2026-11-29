@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5816.56it/s]
+评测 P-xavier（256 向量）...
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+评测 P-xavier|S（512 向量）...
+评测 S|P-xavier（512 向量）...
+=== P-xavier：政策引用 6/20   政策格式 17/17   风格v1 0/5   风格v2 5/5
+=== P-xavier|S：政策引用 0/20   政策格式 0/17   风格v1 1/5   风格v2 2/5
+=== S|P-xavier：政策引用 0/20   政策格式 0/17   风格v1 0/5   风格v2 5/5
+报告已保存: E:\work\test4\output\eval_controls_a.txt

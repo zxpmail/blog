@@ -1,0 +1,28 @@
+Ollama 推理基准汇总（2026-11-25，本机 RTX 3070 Laptop 8GB，文章附录数据源）
+================================================================================
+工具：Ollama 0.40.18（llamacpp runner）；模型均为 Q4 系
+方法：同一 prompt「用四百字介绍量子计算的基本原理和应用前景」
+     热跑 ollama run <model> --verbose 取 eval/prompt eval rate
+     nvidia-smi --query-gpu=memory.used 每秒采样取峰值
+环境：空闲基线 805~1100 MiB（桌面+驱动）；全部 100% GPU、context 4096
+
+热跑结果（文章附录表）
+--------------------------------------------------------------------------------
+模型            磁盘     峰值(MiB)  增量(MiB)  生成(tok/s)  预填充(tok/s)  --verbose 日志
+qwen3:0.5b      522 MB   1908       1037       263.6        89.0           tmp/warm_qwen3_0.5b.log
+gemma3:latest   3.3 GB   4650       3804       104.4        180.0          tmp/warm_gemma3_latest.log
+qwen3:8b        5.2 GB   6595       5471       67.2         104.6          tmp/warm_qwen3_8b.log
+
+冷启动对照（首跑，勿当性能指标）
+--------------------------------------------------------------------------------
+qwen3:0.5b 首跑：load 58.8s、prompt eval 0.53 tok/s、eval 18.5 tok/s  → tmp/run_qwen3_0.5b.log
+gemma3     首跑：load 35.0s、prompt eval 74.6 tok/s、eval 102.4 tok/s → tmp/run_gemma3_latest.log
+qwen3:8b   首跑：load 19.9s、prompt eval 1.31 tok/s、eval 68.0 tok/s  （prompt eval 为热身污染）
+热跑通病：load 3~6s、prompt eval 0.12~0.26s 完成
+
+其他
+--------------------------------------------------------------------------------
+下载：qwen3:8b 5.2GB 用时 11m31s（平均 7.6 MB/s，峰值 11 MB/s）→ tmp/pull_8b.log
+注意：tmp/vram_infer.log 仅存最后一轮（qwen3:8b 热跑）采样，前两轮峰值以本文件为准
+后续：Ollama 及全部模型已于同日按用户要求卸载（C 盘 12GB → 26GB，回收约 14GB）
+     复现：winget install Ollama.Ollama，并把 OLLAMA_MODELS 指到 E 盘

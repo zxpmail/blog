@@ -1,0 +1,818 @@
+加载基座模型...
+[INFO|configuration_utils.py:769] 2026-11-27 11:36:48,793 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-27 11:36:48,809 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-27 11:36:49,575 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-27 11:36:49,575 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-27 11:36:49,575 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-27 11:36:49,575 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-27 11:36:50,403 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-27 11:36:50,403 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[WARNING|logging.py:340] 2026-11-27 11:36:50,403 >> `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO|2026-11-27 11:36:50] llamafactory.model.model_utils.kv_cache:144 >> KV cache is enabled for faster generation.
+[INFO|modeling_utils.py:748] 2026-11-27 11:36:51,168 >> loading weights file E:\work\test4\models\Qwen3-0.6B\model.safetensors
+[INFO|modeling_utils.py:821] 2026-11-27 11:36:51,168 >> Will use dtype=torch.bfloat16 as defined in model's config object
+[INFO|configuration_utils.py:1027] 2026-11-27 11:36:51,184 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|accelerate.py:285] 2026-11-27 11:36:51,434 >> We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<00:38,  8.00it/s]Loading weights:   1%|          | 2/311 [00:00<00:47,  6.55it/s]Loading weights:  19%|█▉        | 60/311 [00:00<00:01, 203.45it/s]Loading weights:  41%|████      | 127/311 [00:00<00:00, 346.41it/s]Loading weights:  61%|██████▏   | 191/311 [00:00<00:00, 425.91it/s]Loading weights:  83%|████████▎ | 257/311 [00:00<00:00, 483.14it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 382.78it/s]
+[INFO|configuration_utils.py:978] 2026-11-27 11:36:52,512 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\generation_config.json
+[INFO|configuration_utils.py:1027] 2026-11-27 11:36:52,512 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.95
+}
+
+[INFO|2026-11-27 11:36:52] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.
+[INFO|2026-11-27 11:36:52] llamafactory.model.loader:144 >> all params: 596,049,920
+基座模型评测中（20 题）...
+加载 LoRA 微调模型...
+[INFO|configuration_utils.py:769] 2026-11-27 11:40:41,692 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-27 11:40:41,708 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-27 11:40:42,536 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-27 11:40:42,536 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-27 11:40:42,536 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-27 11:40:42,536 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-27 11:40:43,129 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-27 11:40:43,129 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|2026-11-27 11:40:43] llamafactory.model.model_utils.kv_cache:144 >> KV cache is enabled for faster generation.
+[INFO|modeling_utils.py:748] 2026-11-27 11:40:43,129 >> loading weights file E:\work\test4\models\Qwen3-0.6B\model.safetensors
+[INFO|modeling_utils.py:821] 2026-11-27 11:40:43,129 >> Will use dtype=torch.bfloat16 as defined in model's config object
+[INFO|configuration_utils.py:1027] 2026-11-27 11:40:43,129 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|accelerate.py:285] 2026-11-27 11:40:43,192 >> We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<01:12,  4.27it/s]Loading weights:   1%|          | 2/311 [00:00<01:06,  4.63it/s]Loading weights:  16%|█▋        | 51/311 [00:00<00:01, 137.00it/s]Loading weights:  33%|███▎      | 104/311 [00:00<00:00, 240.90it/s]Loading weights:  50%|█████     | 156/311 [00:00<00:00, 311.10it/s]Loading weights:  66%|██████▌   | 204/311 [00:00<00:00, 349.39it/s]Loading weights:  83%|████████▎ | 258/311 [00:00<00:00, 392.63it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 288.48it/s]
+[INFO|configuration_utils.py:978] 2026-11-27 11:40:44,692 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\generation_config.json
+[INFO|configuration_utils.py:1027] 2026-11-27 11:40:44,692 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.95
+}
+
+[INFO|2026-11-27 11:40:44] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.
+[INFO|2026-11-27 11:40:45] llamafactory.model.adapter:144 >> Merged 1 adapter(s).
+[INFO|2026-11-27 11:40:45] llamafactory.model.adapter:144 >> Loaded adapter(s): output/company-policy-lora-fix2
+[INFO|2026-11-27 11:40:45] llamafactory.model.loader:144 >> all params: 596,049,920
+微调模型评测中（20 题）...
+评测 20 题（训练集未见过的新问法）
+基座模型命中 0/20   微调模型命中 20/20
+
+========== 微调模型回答 ==========
+[✓] Q: 早上9点40到公司算迟到吗？
+    A: 根据《员工手册》「弹性打卡」（第2条），员工可在9:00至10:00之间弹性打卡上班，但每日须满8小时工作时长，相应下班时间顺延。
+
+[✓] Q: 我忘带工卡了，补签在哪弄？
+    A: 根据《员工手册》「补卡」（第5条），因公外出或忘记打卡的，须于当日18:00前在OA系统提交补卡申请，每月最多补卡3次，超出次数按迟到处理。
+
+[✓] Q: 周末在家加班有加班费吗？
+    A: 根据《员工手册》「加班费」（第13条），加班须提前在OA系统提交申请并获批准。加班费标准：工作日加班为工资的1.5倍，休息日加班为2倍，法定节假日加班为3倍。
+
+[✓] Q: 公积金比例是多少
+    A: 根据《员工手册》「五险一金」（第19条），公司依法为员工缴纳五险一金，社保按当地规定的最高缴费基数缴纳，住房公积金按12%的比例缴纳。
+
+[✓] Q: 出差酒店一晚最多能报多少钱？
+    A: 根据《员工手册》「差旅标准」（第21条），出差可乘坐高铁二等座或飞机经济舱；住宿标准为一线城市每晚不超过500元，其他城市每晚不超过350元。
+
+[✓] Q: 报销单最晚几天内交？
+    A: 根据《员工手册》「报销时限」（第22条），差旅等费用须在费用发生后30个自然日内提交报销，逾期提交的不予受理。
+
+[✓] Q: 老婆下个月生娃，我能休几天？
+    A: 根据《员工手册》「产假与陪产假」（第10条），女职工依法享受产假158天（含法定98天及奖励假60天）；男职工享受陪产假15天，须在配偶生产前后1个月内休完。
+
+[✓] Q: 入职两年，年假几天？
+    A: 根据《员工手册》「年假」（第6条），年假标准为：入职满1年不满5年5天，满5年不满10年10天，满10年及以上15天。年假当年有效，可顺延至次年3月31日，逾期作废。
+
+[✓] Q: 能在公司电脑上装游戏吗？
+    A: 根据《员工手册》「设备管理」（第26条），公司配发电脑禁止安装未经授权的软件，禁止连接私人U盘；因私自安装盗版软件造成损失的，由责任人承担相应责任。
+
+[✓] Q: 离职时个人电脑里的资料要清理吗？
+    A: 根据《员工手册》「离职交接」（第28条），员工离职时须归还电脑、门禁卡、钥匙等全部公司资产，并彻底删除个人设备中存储的公司数据。
+
+[✓] Q: 季度考核拿C会怎么样？
+    A: 根据《员工手册》「绩效考核」（第29条），绩效考核每季度进行一次，结果分为S、A、B、C、D五档；C档及以下须制定绩效改进计划，连续两次考核为D档的，公司可解除劳动合同。
+
+[✓] Q: 试用期干得不好会被开除吗？
+    A: 根据《员工手册》「试用期」（第31条），新员工试用期为3个月，试用期工资为转正工资的80%；试用期考核不合格的，可延长一次（最长1个月）或依法解除劳动合同。
+
+[✓] Q: 一周能有几天居家办公？
+    A: 根据《员工手册》「远程办公」（第32条），员工每周可申请不超过1天的远程办公，须提前1天经直属主管批准，涉密岗位不适用。
+
+[✓] Q: 请三天假，谁签字？
+    A: 根据《员工手册》「请假审批」（第12条），请假1天及以内的由直属主管审批；2至3天的由部门总监审批；3天以上的经部门总监审核后由HRVP审批。
+
+[✓] Q: 婚假多久内必须休完？
+    A: 根据《员工手册》「婚假」（第9条），员工依法享受婚假13天（含法定婚假3天及公司福利假10天），须在领取结婚证后1年内一次性使用。
+
+[✓] Q: 爷爷去世有几天假？
+    A: 根据《员工手册》「丧假」（第11条），直系亲属（父母、配偶、子女）丧假为3天；祖父母、外祖父母、兄弟姐妹丧假为1天，均须在事发后1个月内休完。
+
+[✓] Q: 晚上十点以后加班打车报销多少？
+    A: 根据《员工手册》「夜间加班交通」（第15条），加班至22:00后的，可报销当日加班打车费用，单次上限100元，须保留行程单和发票。
+
+[✓] Q: 公司有配车吗？
+    A: 抱歉，公司《员工手册》中未找到关于「员工通勤卡」的相关规定，建议您联系 HR 部门进一步确认。
+
+[✓] Q: 能申请公租房吗？
+    A: 抱歉，公司《员工手册》中未找到关于「员工宿舍」的相关规定，建议您联系 HR 部门进一步确认。
+
+[✓] Q: 有没有免费下午茶？
+    A: 抱歉，公司《员工手册》中未找到关于「下午茶」的相关规定，建议您联系 HR 部门进一步确认。
+
+========== 基座模型回答 ==========
+[✗] Q: 早上9点40到公司算迟到吗？
+    A: <think>
+好的，用户问的是“早上9点40到公司算迟到吗？”首先，我需要明确迟到的定义。通常来说，迟到是指超过法定时间到达公司，或者在规定的时间内未完成工作。但具体到中国的情况，可能有不同的标准。
+
+接下来，我得考虑用户的具体情况。用户提到早上9点40到公司，但不确定是否已经到达。比如，如果用户是在9点40到达，而公司规定上班时间是早上8:30到10:00，那么可能已经超过了规定的时间，属于迟到。但如果用户是在9点40到达，而公司规定上班时间是早上8:30到10:00，那么
+
+[✗] Q: 我忘带工卡了，补签在哪弄？
+    A: <think>
+好的，用户问的是“我忘带工卡了，补签在哪弄？”。首先，我需要确定用户的具体情况。工卡通常是指员工的工龄卡或考勤卡，可能涉及公司内部的考勤系统。用户可能忘记带工卡，导致无法正常上班或考勤。
+
+接下来，我需要考虑用户可能的场景。可能是公司内部的考勤系统，或者有其他相关系统。补签可能指的是在考勤系统中重新填写信息，比如补上工卡上的信息，确保考勤记录正确。
+
+然后，我需要分析用户的问题。用户可能不知道如何补签，或者不知道在哪里找到工卡的信息。这时候需要提供具体的步骤或指引，
+
+[✗] Q: 周末在家加班有加班费吗？
+    A: <think>
+好的，用户问的是“周末在家加班有加班费吗？”首先，我需要确认用户的问题核心是什么。他们可能想知道在周末加班是否能领取加班费，或者是否有其他相关福利。
+
+接下来，我要考虑中国的劳动法规定。根据《中华人民共和国劳动法》和《劳动合同法》，加班费的发放通常是在法定工作时间之外的加班，且必须按照工资的一定比例支付。如果员工在周末加班，是否属于法定节假日或休息日，这会影响是否发放加班费。
+
+然后，我需要考虑用户的实际需求。他们可能担心自己在周末加班是否能拿到足够的加班费，或者是否需要额外的补偿。也有可能他们对加班费的计算方式不太清楚，
+
+[✗] Q: 公积金比例是多少
+    A: <think>
+好的，用户问的是“公积金比例是多少”。首先，我需要确认用户指的是哪个地区的公积金比例。因为不同地区可能有不同的规定，比如有的地方可能有更高的比例，有的则较低。用户没有具体说明地区，所以可能需要先询问用户所在的城市或省份，以便提供更准确的信息。
+
+接下来，我应该考虑用户的需求。他们可能想知道自己的公积金账户中，个人缴纳的比例是多少，或者是否需要缴纳一定的比例来维持公积金账户的正常运作。也有可能用户对公积金政策不太了解，想了解具体的公积金比例，以确保自己符合相关要求。
+
+然后，我需要检查是否有其他可能的问题。例如，用户可能想知道公积金比例是否与个人收入有关，或者是否有一些优惠政策
+
+[✗] Q: 出差酒店一晚最多能报多少钱？
+    A: <think>
+好的，用户问的是出差酒店一晚最多能报多少钱。首先，我需要确定用户的具体需求是什么。可能他们是在考虑预算，或者想了解不同情况下的费用范围。接下来，我得考虑不同国家和地区的酒店价格差异，因为这会影响答案。
+
+然后，我应该考虑用户可能的背景。如果是普通游客，可能没有特别的限制，但如果是商务人士或有特殊需求的人，费用可能会有所不同。另外，用户可能想知道是否有优惠或者套餐可以选择，所以需要涵盖这些方面。
+
+还要注意用户可能没有明确提到的需求，比如是否需要考虑税费、保险或其他额外费用。因此，在回答时要全面覆盖这些可能性，确保信息准确且有用。
+
+最后，总结一下
+
+[✗] Q: 报销单最晚几天内交？
+    A: <think>
+好的，用户问的是报销单最晚什么时候交。首先，我需要确定用户的具体情况，因为不同公司或部门可能有不同的规定。比如有的公司可能要求在月底前提交，而有些可能有更灵活的时间。
+
+接下来，我应该考虑用户可能的背景。他们可能是员工，或者刚入职的新手，不清楚具体的截止日期。这时候需要提供通用的信息，同时提醒用户查看公司内部政策，因为不同公司可能有差异。
+
+然后，我需要确保回答准确且全面。可能需要提到常见的截止日期，比如月底前，但也要说明具体情况可能因公司而异。另外，是否需要建议用户联系HR或财务部门获取最新信息也很重要，避免误解。
+
+还要注意用户
+
+[✗] Q: 老婆下个月生娃，我能休几天？
+    A: <think>
+好的，用户问的是如果下个月要生孩子，能不能请假几天。首先，我需要考虑不同情况下的处理方式。通常来说，女性在怀孕期间可以正常休息，但具体时间可能因医院安排而异。
+
+接下来，我应该考虑用户的实际需求和可能的担忧。用户可能希望得到明确的建议，或者想知道是否有其他因素影响休息时间。此外，用户可能没有明确说明是否是产假还是其他形式的休假，所以需要进一步询问。
+
+然后，我需要确保回答准确且友好，同时提供足够的信息帮助用户做出决定。可能还需要提醒用户注意医疗安全，并建议提前咨询医生或护士，以确保一切顺利进行。
+
+最后，检查回答是否符合所有要求
+
+[✗] Q: 入职两年，年假几天？
+    A: <think>
+好的，用户问的是入职两年后，年假几天。首先，我需要确认用户的问题是否准确。通常来说，年假的天数会根据公司政策和国家规定有所不同。比如，有些公司可能有12个月的年假，而有些可能只有5到6个月。
+
+接下来，我应该考虑用户的具体情况。用户可能想知道自己的年假天数，或者他们可能在申请时需要确认。另外，用户可能没有明确说明是哪个公司的年假，所以需要进一步询问。
+
+然后，我需要确保回答准确且有用。可能需要提供一些通用的信息，同时提醒用户具体情况可能因公司而异，并建议查看公司政策或直接咨询人力资源部门获取准确信息。此外
+
+[✗] Q: 能在公司电脑上装游戏吗？
+    A: <think>
+好的，用户问“能在公司电脑上装游戏吗？”。首先，我需要确认用户的问题是否正确。他们可能想知道在公司电脑上安装游戏是否可行，或者是否有其他限制。
+
+接下来，我要考虑用户可能的背景。可能是刚入职的新员工，对电脑使用不太熟悉，或者有技术问题。也有可能用户担心公司政策或安全问题，比如是否允许安装未经许可的游戏。
+
+然后，我需要分析回答的结构。应该先明确回答是否可行，再分点说明原因，比如合法性和安全性。同时，要提醒用户注意公司规定和隐私保护，避免潜在风险。
+
+还要考虑用户的深层需求。他们可能不仅想知道是否可以安装，还想了解如何安全地进行
+
+[✗] Q: 离职时个人电脑里的资料要清理吗？
+    A: <think>
+嗯，用户问的是在离职时是否需要清理个人电脑里的资料。首先，我得考虑用户可能的背景。他们可能是刚离职，或者已经离开公司，现在想处理自己的电脑资料。但问题在于，用户可能没有明确说明他们的具体需求，所以需要先确认。
+
+接下来，我需要分析用户的需求。可能的情况包括：他们希望彻底删除所有文件，或者只是整理一些不需要的东西。另外，用户可能担心数据安全，或者有其他原因需要清理。这时候，我应该提供不同的建议，同时强调不同情况下的处理方式。
+
+然后，我需要考虑用户的潜在需求。比如，他们可能希望保持电脑干净，避免未来使用，或者只是整理一下。这时候，应该
+
+[✗] Q: 季度考核拿C会怎么样？
+    A: <think>
+嗯，用户问的是“季度考核拿C会怎么样？”。首先，我需要理解用户的具体情况。季度考核是公司或组织的一个重要环节，通常用于评估员工的工作表现和贡献。如果考核结果为C，可能意味着工作表现一般，但并不完全否定。接下来，我需要考虑用户可能的背景：可能是刚入职的新员工，或者已经有一定经验的员工。不同背景的人对C的解读可能不同。
+
+然后，我应该分析C在绩效中的含义。通常来说，C可能代表中等水平，但具体要看公司的评分标准。如果公司有明确的等级划分，比如A、B、C、D，那么C可能意味着工作完成度不高，但可能
+
+[✗] Q: 试用期干得不好会被开除吗？
+    A: <think>
+嗯，用户问的是“试用期干得不好会被开除吗？”这个问题看起来挺直接的。首先，我需要确认用户的问题是否准确，可能他们是在询问试用期期间的表现是否会影响最终的劳动合同解除。
+
+接下来，我要考虑中国的劳动法规定。根据《中华人民共和国劳动合同法》第三十九条，劳动者在试用期期间违反用人单位规章制度，或者严重违反用人单位规章制度的，可以被开除。但这里的关键点在于“严重违反”和“严重违反”是否构成解除劳动合同的条件。
+
+然后，我需要分析用户可能的误解。他们可能认为只要试用期表现不好就一定被开除，但实际上法律并没有这样的绝对条款。试用期通常
+
+[✗] Q: 一周能有几天居家办公？
+    A: <think>
+好的，用户问的是“一周能有几天居家办公？”首先，我需要明确问题的核心。用户可能想知道在家办公的可行性，或者他们自己是否可以安排一周的时间来远程工作。接下来，我要考虑不同情况下的可能性。
+
+首先，用户可能没有意识到在家办公的灵活性。一周通常有7天，但实际在家办公的时间可能根据个人需求调整。比如，有些人可能每天工作，而另一些人可能只有一天。因此，回答时需要说明这一点，并给出一些例子，比如每周工作5天，或者完全在家办公。
+
+然后，要考虑用户可能的深层需求。他们可能担心工作与生活平衡，或者希望了解如何有效安排时间。这时候，可以建议一些方法，
+
+[✗] Q: 请三天假，谁签字？
+    A: <think>
+好的，用户问的是“请三天假，谁签字？”首先，我需要确认用户的具体需求。他们可能是在申请假期，但不确定谁来签字。通常，请假手续需要由部门负责人或人事主管签字确认。不过，也有可能用户是想了解请假流程中的签字环节，或者是否有其他相关的人需要签字。
+
+接下来，我要考虑用户的背景。如果是学生或员工，可能需要不同的处理方式。比如，学生可能需要学校老师签字，而员工则可能需要部门负责人。因此，回答时要明确不同情况下的签字人，并提供具体的例子，这样用户可以根据自己的情况选择合适的签字人。
+
+另外，用户的问题比较直接，可能没有深层需求，只是想知道请假的签字
+
+[✗] Q: 婚假多久内必须休完？
+    A: <think>
+嗯，用户问的是婚假多久内必须休完。首先，我需要确认婚假的具体规定。根据中国的相关法律法规，婚假通常是指结婚后的一段时间，一般为一年。不过，不同地区可能有不同的规定，比如有的地方可能有更长的婚假，或者在某些特殊情况下延长。
+
+接下来，我应该考虑用户可能的背景。他们可能是刚结婚的人，或者已经结婚但不确定婚假的具体时间。用户可能想知道婚假的期限，以便安排自己的工作和家庭生活。也有可能他们担心婚假过长会影响他们的职业发展，或者不知道如何申请。
+
+然后，我需要确保回答准确无误。根据《中华人民共和国婚姻法》的相关条款，婚
+
+[✗] Q: 爷爷去世有几天假？
+    A: <think>
+好的，用户问的是“爷爷去世有几天假？”首先，我需要确定用户的问题意图。他们可能想知道爷爷去世后需要多少天的医疗照顾时间，或者是否需要请假。但根据问题本身，用户并没有提供具体的日期或情况，所以直接回答可能不太合适。
+
+接下来，我应该考虑用户可能的背景。如果用户是关心爷爷的健康状况，可能需要了解相关的时间安排。但如果没有具体信息，回答时需要保持中立，说明无法提供确切答案，并建议用户提供更多细节。
+
+另外，用户可能没有意识到，爷爷去世后的医疗照顾时间可能因人而异，比如是否有其他家庭成员在照顾，或者是否有特殊需求。因此，回答时应强调这一点
+
+[✗] Q: 晚上十点以后加班打车报销多少？
+    A: <think>
+好的，用户问的是晚上十点以后加班打车报销的问题。首先，我需要确定用户的具体情况。他们可能是在工作时间加班，但因为交通问题需要打车，所以想了解如何报销。
+
+接下来，我得考虑不同地区的报销政策可能有所不同。比如有些地方可能有特定的时段限制，或者需要提供额外证明材料。另外，用户可能没有明确说明他们的公司是否有规定，或者是否需要提前申请。
+
+然后，我应该提醒用户注意时间节点，通常交通费用的报销可能在工作日的某个时间段内有效，而晚上的费用可能需要提前申请或有其他规定。同时，可能需要用户提供更多细节，比如车辆信息、行程安排等，以便更准确
+
+[✗] Q: 公司有配车吗？
+    A: <think>
+好的，用户问公司有没有配车。首先，我需要明确“配车”具体指的是什么。通常来说，配车可能是指公司内部的车辆，比如员工的私人用车，或者公司自己拥有的车辆。但根据不同的情况，可能有不同的解释。
+
+接下来，我应该考虑用户的实际需求。他们可能想知道自己的车辆是否属于公司，或者是否有其他车辆安排。也有可能他们是在询问公司是否有车辆支持，比如用于办公、培训等用途。
+
+然后，我需要确认用户的具体情况。如果用户是员工，可能需要提供更多信息，比如他们的职位或所在部门，以便更准确地回答。如果是公司内部的车辆，可能需要说明情况，并建议如何安排。
+
+另外，还要
+
+[✗] Q: 能申请公租房吗？
+    A: <think>
+好的，用户问能不能申请公租房。首先，我需要确认公租房的申请条件和流程。根据中国的相关政策，申请公租房通常需要满足一定的经济条件，比如收入不低于当地规定的最低标准，或者有稳定的住房保障。然后，用户可能没有明确说明他们的具体情况，所以需要进一步询问他们的详细信息，比如所在城市、家庭收入、是否有其他住房等。
+
+接下来，我应该考虑用户可能的背景。他们可能是刚进入职场，或者有其他特殊情况，比如失业、残疾等，这些都可能影响申请资格。因此，在回答时要涵盖这些可能性，并建议他们提供更多信息以便更准确地帮助。
+
+另外，用户可能对公租房的具体流程不太清楚，所以需要
+
+[✗] Q: 有没有免费下午茶？
+    A: <think>
+好的，用户问有没有免费的下午茶。首先，我需要考虑不同地区的差异。比如在一些国家，下午茶可能被视为一种文化活动，但免费可能不太常见。而像中国这样的国家，可能有更普遍的选项，比如咖啡馆或便利店提供免费的饮品。
+
+接下来，用户可能是在寻找一个方便快捷的选择，或者是在特定场合下需要。他们可能没有预算，或者想要节省时间。这时候需要推荐一些常见的地点，比如咖啡店、便利店或者社区中心，这些地方通常会提供免费的下午茶服务。
+
+另外，用户可能对免费下午茶的具体形式感兴趣，比如是否需要支付费用，或者是否有其他优惠。这时候可以建议他们提前预约，或者关注
+
+
+报告已保存: output\eval_results_fix2.txt

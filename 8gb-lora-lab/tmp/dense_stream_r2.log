@@ -1,0 +1,13 @@
+torch 2.9.1+cu128, cuda=True
+== host -> GPU (5.2GB per copy) ==
+pageable : best   1032.8 ms    5.0 GB/s  ->  0.97 tok/s if every token copies 5.2GB
+pinned   : best    419.7 ms   12.4 GB/s  ->  2.38 tok/s if every token copies 5.2GB
+== creating 5.2GB probe file on E: ==
+write:  73.2 s (71 MB/s)
+ssd(NO_BUFFERING): best  10.69 s    0.5 GB/s  ->  0.09 tok/s if every token reads 5.2GB
+runs: 10.69s, 10.87s, 10.85s
+probe file removed
+== summary ==
+memory->vram pageable :   5.0 GB/s   0.97 tok/s
+memory->vram pinned   :  12.4 GB/s   2.38 tok/s
+ssd->memory         :   0.5 GB/s   0.09 tok/s

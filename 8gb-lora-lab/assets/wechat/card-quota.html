@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #ffffff; padding: 18px; }
+.card { background: linear-gradient(180deg, #fbf8f0 0%, #f5eedd 100%);
+        border: 1px solid #e9dfc8; border-radius: 18px; padding: 32px 34px;
+        box-shadow: 0 2px 14px rgba(120, 95, 40, .10); }
+.title { font: 700 26px/1.3 'Microsoft YaHei', sans-serif; color: #3a2f1c;
+         padding-left: 14px; border-left: 6px solid #c9862f; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; font: 17.5px/1.5 'Microsoft YaHei', sans-serif; color: #3d3526; }
+th { text-align: left; font-weight: 700; color: #7a6a4c; font-size: 15.5px; padding: 6px 10px;
+     border-bottom: 1.5px solid #d8c9a6; }
+td { padding: 10px 10px; border-bottom: 1px dashed #e6dcc4; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: Consolas, 'Microsoft YaHei', monospace; font-weight: 700; }
+.n { color: #9a5f1c; font-size: 20px; }
+.dead { color: #b3502a; font-weight: 700; }
+.alive { color: #2e7d4f; font-weight: 700; }
+.half { color: #b8860b; font-weight: 700; }
+.dim { color: #8c7b5c; font-size: 15.5px; }
+.top td { background: rgba(201, 134, 47, .10); }
+.quote { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #d8c9a6;
+         font: 16px/1.7 'Microsoft YaHei', sans-serif; color: #5a4c33; }
+.quote b { color: #9a5f1c; }
+</style></head>
+<body><div class="card">
+  <div class="title">配额窗口：满血 0.9~1.0，半血 0.7，死亡线 0.5，2.0 过冲</div>
+  <table>
+    <tr><th>权重</th><th>政策（引用/20）</th><th>风格（人工读）</th></tr>
+    <tr class="top"><td class="mono">1.0</td><td class="n">17 满血</td><td class="alive">活</td></tr>
+    <tr class="top"><td class="mono">0.9</td><td class="n">17 满血</td><td class="alive">活</td></tr>
+    <tr><td class="mono">0.7</td><td class="n">8 半血</td><td class="half">半活</td></tr>
+    <tr><td class="mono">0.5</td><td class="dead">1 死</td><td class="dead">死</td></tr>
+  </table>
+  <div class="quote">
+    两侧对称得像照镜子，而且<b>是窗口不是地板</b>：纯 2.0·Δp 也掉到 8（过冲）。于是算术成立——<br>
+    两个都满血：<b>0.9 + 0.9 = 1.8 &gt; 1</b>，不可能<br>
+    两个都半血：<b>0.7 + 0.7 = 1.4 &gt; 1</b>，还是不可能<br>
+    五五开：<b>0.5 + 0.5 = 1</b>，双双跌破死亡线<br>
+    <span class="dim">实测三点：(0.9,0.1) 政策活风格死 · (0.1,0.9) 反过来 · (0.5,0.5) 双死——没有一个点两边同时及格。<br>
+    满额相加 17→1 = 9 分过冲 + 7 分干扰；TIES 满额救回 6 分，救不到可用</span>
+  </div>
+</div></body></html>

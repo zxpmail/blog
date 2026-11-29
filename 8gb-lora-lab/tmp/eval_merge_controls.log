@@ -1,0 +1,30 @@
+加载 lin100_0（管线校验，应≈17）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4975.68it/s]
+  合并 196 层（linear 1.0/0.0）
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+加载 lin070_0（纯幅度）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4526.52it/s]
+  合并 196 层（linear 0.7/0.0）
+加载 lin050_0（纯幅度）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4866.76it/s]
+  合并 196 层（linear 0.5/0.0）
+加载 lin030_0（纯幅度）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4959.13it/s]
+  合并 196 层（linear 0.3/0.0）
+加载 lin000_1（风格路径校验）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4747.66it/s]
+  合并 196 层（linear 0.0/1.0）
+加载 lin090_10（共存边界）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4398.34it/s]
+  合并 196 层（linear 0.9/0.1）
+加载 lin010_90（反向边界）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4845.21it/s]
+  合并 196 层（linear 0.1/0.9）
+=== lin100_0（管线校验，应≈17）：政策引用 17/20   政策格式 15/17   风格v1 0/5   风格v2 5/5
+=== lin070_0（纯幅度）：政策引用 8/20   政策格式 16/17   风格v1 1/5   风格v2 4/5
+=== lin050_0（纯幅度）：政策引用 1/20   政策格式 4/17   风格v1 2/5   风格v2 3/5
+=== lin030_0（纯幅度）：政策引用 0/20   政策格式 0/17   风格v1 2/5   风格v2 1/5
+=== lin000_1（风格路径校验）：政策引用 0/20   政策格式 0/17   风格v1 0/5   风格v2 5/5
+=== lin090_10（共存边界）：政策引用 16/20   政策格式 14/17   风格v1 0/5   风格v2 5/5
+=== lin010_90（反向边界）：政策引用 0/20   政策格式 0/17   风格v1 0/5   风格v2 5/5
+报告已保存: output\eval_lora_merge_controls.txt

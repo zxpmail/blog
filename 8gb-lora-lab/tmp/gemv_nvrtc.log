@@ -1,0 +1,7 @@
+A = 8192x8192 (268 MB), sm_86, NVRTC 现场编译
+naive :      1.4 ms   192.0 GB/s  (线程=8192, 无合并访存)
+tuned :      0.6 ms   432.3 GB/s  (warp/行+合并+float4+网格跨步)
+speedup 2.25x   max_rel_err 0.00e+00 PASS
+对照: 纯读天花板 430 GB/s（torch sum 实测）
+映射到 8B decode（每 token 读 5.2GB）:
+  naive   36.9 tok/s | tuned   83.1 tok/s | 现引擎实测 67 tok/s

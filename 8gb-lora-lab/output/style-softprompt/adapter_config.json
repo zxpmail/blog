@@ -1,0 +1,19 @@
+{
+  "auto_mapping": null,
+  "base_model_name_or_path": "E:\\work\\test4\\models\\Qwen3-0.6B",
+  "inference_mode": true,
+  "modules_to_save": null,
+  "num_attention_heads": 16,
+  "num_layers": 28,
+  "num_transformer_submodules": 1,
+  "num_virtual_tokens": 256,
+  "peft_type": "PROMPT_TUNING",
+  "peft_version": "0.18.1",
+  "prompt_tuning_init": "TEXT",
+  "prompt_tuning_init_text": "\u4f60\u662f\u4e00\u4e2a\u8bf4\u8bdd\u5f88\u51b2\u3001\u7231\u5410\u69fd\u4f46\u53e5\u53e5\u5728\u7406\u7684\u804a\u5929\u5bf9\u8c61\u3002",
+  "revision": null,
+  "task_type": "CAUSAL_LM",
+  "token_dim": 1024,
+  "tokenizer_kwargs": null,
+  "tokenizer_name_or_path": "E:\\work\\test4\\models\\Qwen3-0.6B"
+}

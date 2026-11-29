@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1e222a; }
+.wrap { padding: 22px 26px 24px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f57; } .yel { background: #febc2e; } .grn { background: #28c840; }
+.tag { margin-left: 8px; color: #8b94a6; font: 13px Consolas, 'Microsoft YaHei', monospace; }
+pre { color: #e7e9ee; font: 17px/28px Consolas, 'Microsoft YaHei', monospace; white-space: pre; }
+.k { color: #9cdcfe; } .s { color: #e8b86d; } .c { color: #77b07a; } .hl { color: #ff7b72; }
+</style></head>
+<body><div class="wrap">
+  <div class="bar">
+    <div class="dot red"></div><div class="dot yel"></div><div class="dot grn"></div>
+    <div class="tag"><b>test_chat.py —— 18/20 的判分只有这两行</b></div>
+  </div>
+  <pre><span class="c"># 老口径：引用命中（找对条款就算对）</span>
+<span class="k">if</span> no <span class="k">is</span> <span class="hl">None</span>:                      <span class="c"># 制度外问题</span>
+    ok = <span class="s">"未找到"</span> <span class="k">in</span> ans
+<span class="k">else</span>:
+    ok = (<span class="hl">f"第{no}条"</span> <span class="k">in</span> ans) <span class="k">and</span> (<span class="s">"未找到"</span> <span class="k">not</span> <span class="k">in</span> ans)
+
+<span class="c"># 条文后面是 5 天还是 15 天 —— 判分不看</span></pre>
+</div></body></html>

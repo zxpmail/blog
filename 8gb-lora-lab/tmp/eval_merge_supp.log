@@ -1,0 +1,18 @@
+加载 lin2_0（纯 2.0·Δp）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5147.95it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+加载 ties11_d50（TIES 1.0/1.0 密度0.5）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5197.28it/s]
+加载 ties11_d20（TIES 1.0/1.0 密度0.2，CSPD 基线设定）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5194.26it/s]
+加载 dare11_d50（DARE-TIES 1.0/1.0 密度0.5）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5226.43it/s]
+加载 dual_mount（双 adapter 同挂前向）...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4496.79it/s]
+  active_adapters = ['p', 's']
+=== lin2_0（纯 2.0·Δp）：政策引用 8/20   政策格式 12/17   风格v1 1/5   风格v2 3/5
+=== ties11_d50（TIES 1.0/1.0 密度0.5）：政策引用 6/20   政策格式 6/17   风格v1 0/5   风格v2 4/5
+=== ties11_d20（TIES 1.0/1.0 密度0.2，CSPD 基线设定）：政策引用 6/20   政策格式 6/17   风格v1 0/5   风格v2 4/5
+=== dare11_d50（DARE-TIES 1.0/1.0 密度0.5）：政策引用 0/20   政策格式 1/17   风格v1 0/5   风格v2 2/5
+=== dual_mount（双 adapter 同挂前向）：政策引用 1/20   政策格式 1/17   风格v1 0/5   风格v2 5/5
+报告已保存: output\eval_lora_merge_supp.txt

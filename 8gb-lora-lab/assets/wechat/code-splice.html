@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1e222a; }
+.wrap { padding: 22px 26px 24px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f57; } .yel { background: #febc2e; } .grn { background: #28c840; }
+.tag { margin-left: 8px; color: #8b94a6; font: 13px Consolas, 'Microsoft YaHei', monospace; }
+pre { color: #e7e9ee; font: 16.5px/27px Consolas, 'Microsoft YaHei', monospace; white-space: pre; }
+.c { color: #77b07a; } .hl { color: #ff7b72; font-weight: bold; } .dim { color: #768399; }
+.lbl { color: #9cdcfe; }
+</style></head>
+<body><div class="wrap">
+  <div class="bar">
+    <div class="dot red"></div><div class="dot yel"></div><div class="dot grn"></div>
+    <div class="tag"><b>迟到条款：训练集原文 vs 模型输出</b></div>
+  </div>
+  <pre><span class="c">训练集条文（出现 6 次，每次都是 30）</span>
+  每月累计迟到不超过3次且每次不超过<span class="hl">30</span>分钟的，不予处罚……
+
+<span class="lbl">问：迟到5次，每次10分钟</span>  →  ……每次不超过<span class="hl">10</span>分钟的，不予处罚……
+<span class="lbl">问：迟到3次，每次20分钟</span>  →  ……每次不超过<span class="hl">20</span>分钟的，不予处罚……
+<span class="lbl">问：迟到2次，每次45分钟</span>  →  ……每次不超过<span class="hl">45</span>分钟的，不予处罚……
+
+<span class="dim">句式是记的，数字是抄问题的</span></pre>
+</div></body></html>

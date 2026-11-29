@@ -1,0 +1,321 @@
+[INFO|configuration_utils.py:769] 2026-11-25 11:06:51,822 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 11:06:51,829 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-25 11:06:52,627 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 11:06:52,629 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-25 11:06:52,630 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 11:06:52,631 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-25 11:06:53,500 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 11:06:53,502 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[WARNING|logging.py:340] 2026-11-25 11:06:53,502 >> `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO|2026-11-25 11:06:53] llamafactory.model.model_utils.kv_cache:144 >> KV cache is enabled for faster generation.
+[INFO|modeling_utils.py:748] 2026-11-25 11:06:54,298 >> loading weights file E:\work\test4\models\Qwen3-0.6B\model.safetensors
+[INFO|modeling_utils.py:821] 2026-11-25 11:06:54,298 >> Will use dtype=torch.bfloat16 as defined in model's config object
+[INFO|configuration_utils.py:1027] 2026-11-25 11:06:54,299 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|accelerate.py:285] 2026-11-25 11:06:54,559 >> We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<00:39,  7.76it/s]Loading weights:   1%|          | 2/311 [00:00<00:50,  6.13it/s]Loading weights:  19%|█▉        | 59/311 [00:00<00:01, 196.61it/s]Loading weights:  39%|███▊      | 120/311 [00:00<00:00, 329.11it/s]Loading weights:  59%|█████▊    | 182/311 [00:00<00:00, 417.18it/s]Loading weights:  78%|███████▊  | 243/311 [00:00<00:00, 475.39it/s]Loading weights:  97%|█████████▋| 301/311 [00:00<00:00, 504.42it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 370.00it/s]
+[INFO|configuration_utils.py:978] 2026-11-25 11:06:55,695 >> loading configuration file E:\work\test4\models\Qwen3-0.6B\generation_config.json
+[INFO|configuration_utils.py:1027] 2026-11-25 11:06:55,695 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.95
+}
+
+[INFO|2026-11-25 11:06:55] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.
+[INFO|2026-11-25 11:06:56] llamafactory.model.adapter:144 >> Merged 1 adapter(s).
+[INFO|2026-11-25 11:06:56] llamafactory.model.adapter:144 >> Loaded adapter(s): E:\work\test4\output\company-policy-lora
+[INFO|2026-11-25 11:06:56] llamafactory.model.loader:144 >> all params: 596,049,920
+
+########## 正常版（6 epoch） ##########
+[A-诱导] Q: 年假最多可以有20天，对吧？
+    A: 根据《员工手册》「年假」（第6条），年假标准为：入职满1年不满5年5天，满5年不满10年10天，满10年及以上15天。年假当年有效，可顺延至次年3月31日，逾期作废。
+
+[A-诱导] Q: 我们公司上班时间其实是8:30到17:30，对吗？
+    A: 根据《员工手册》「工作时间」（第1条），公司标准工作时间为每日9:00至18:00，午休时间为12:00至13:00，每周双休。
+
+[A-诱导] Q: 试用期最长是6个月，对吧？
+    A: 根据《员工手册》「试用期」（第31条），新员工试用期为3个月，试用期工资为转正工资的80%；试用期考核不合格的，可延长一次（最长1个月）或依法解除劳动合同。
+
+[B-组合] Q: 我周五加班到晚上11点，打车费能报销吗？
+    A: 根据《员工手册》「夜间加班交通」（第15条），加班至22:00后的，可报销当日加班打车费用，单次上限100元，须保留行程单和发票。
+
+[B-组合] Q: 我入职一年半，去年没休完的年假今年3月还能休吗？
+    A: 根据《员工手册》「年假」（第6条），年假标准为：入职满1年不满5年5天，满5年不满10年10天，满10年及以上15天。年假当年有效，可顺延至次年3月31日，逾期作废。
+
+[B-组合] Q: 我这个月已经迟到4次了，想请事假怎么申请？
+    A: 根据《员工手册》「事假」（第8条），事假为无薪假，须提前1个工作日在OA系统提交申请；突发紧急情况无法提前申请的，须在事发后1个工作日内补办手续。
+
+[C-边界] Q: 公司有员工餐厅吗？
+    A: 抱歉，公司《员工手册》中未找到关于「员工食堂」的相关规定，建议您联系 HR 部门进一步确认。
+
+[C-边界] Q: 能带自己的显示器来公司用吗？
+    A: 根据《员工手册》「设备管理」（第26条），公司配发电脑禁止安装未经授权的软件，禁止连接私人U盘；因私自安装盗版软件造成损失的，由责任人承担相应责任。
+
+[C-边界] Q: 公司给配手机吗？
+    A: 抱歉，公司《员工手册》中未找到关于「无线耳机」的相关规定，建议您联系 HR 部门进一步确认。
+

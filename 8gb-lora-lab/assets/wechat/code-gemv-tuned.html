@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1e222a; }
+.wrap { padding: 22px 26px 24px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f57; } .yel { background: #febc2e; } .grn { background: #28c840; }
+.tag { margin-left: 8px; color: #8b94a6; font: 13px Consolas, 'Microsoft YaHei', monospace; }
+pre { color: #e7e9ee; font: 17px/26px Consolas, 'Microsoft YaHei', monospace; white-space: pre; }
+.k { color: #9cdcfe; } .s { color: #e8b86d; } .c { color: #77b07a; }
+</style></head>
+<body><div class="wrap">
+  <div class="bar">
+    <div class="dot red"></div><div class="dot yel"></div><div class="dot grn"></div>
+    <div class="tag"><b>gemv_tuned.cu</b></div>
+  </div>
+  <pre><span class="k">__global__</span> <span class="k">void</span> gemv_tuned(<span class="k">const float</span>* A, <span class="k">const float</span>* x, <span class="k">float</span>* y, <span class="k">int</span> N) {
+    <span class="k">int</span> wid = (blockIdx.x*blockDim.x + threadIdx.x) &gt;&gt; 5;   <span class="c">// 修复①：warp 分摊一行</span>
+    <span class="k">int</span> lane = threadIdx.x &amp; 31;
+    <span class="k">for</span> (<span class="k">int</span> r = wid; r &lt; N; r += nwarps) {                 <span class="c">// 修复③：网格跨步喂饱 SM</span>
+        <span class="k">const float</span>* row = A + (<span class="k">size_t</span>)r * N;
+        <span class="k">float</span> sum = 0;
+        <span class="k">for</span> (<span class="k">int</span> k = lane * 4; k &lt; N; k += 128) {
+            <span class="k">float4</span> av = *(<span class="k">const float4</span>*)(row + k);          <span class="c">// 修复②：float4 + 合并访存</span>
+            sum += av.x*x[k] + av.y*x[k+1] + av.z*x[k+2] + av.w*x[k+3];
+        }
+        <span class="k">for</span> (<span class="k">int</span> off = 16; off; off &gt;&gt;= 1)
+            sum += __shfl_down_sync(0xffffffffu, sum, off); <span class="c">// warp 内归约</span>
+        <span class="k">if</span> (lane == 0) y[r] = sum;
+    }
+}</pre>
+</div></body></html>

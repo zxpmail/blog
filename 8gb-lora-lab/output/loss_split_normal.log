@@ -1,0 +1,4 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6373.33it/s]
+{"label": "normal", "format": {"n": 1118, "mean": 0.034524, "ppl": 1.0351}, "fact": {"n": 185, "mean": 0.012146, "ppl": 1.0122}, "total": {"n": 1303, "mean": 0.031346, "ppl": 1.0318}}
+normal: format=0.03452(n=1118)  fact=0.01215(n=185)  fact_ppl=1.012  total=0.03135

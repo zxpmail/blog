@@ -1,0 +1,777 @@
+[
+  {
+    "image": "pets/images/British_Shorthair_94.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_94.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_26.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_26.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_87.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_87.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_66.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_66.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_25.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_25.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_74.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_74.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_52.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_52.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_218.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_218.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_213.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_213.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_276.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_276.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "英短",
+      "英国短毛",
+      "British Shorthair",
+      "British"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_91.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_91.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_84.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_84.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_9.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_9.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_71.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_71.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_57.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_57.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_34.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_34.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_60.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_60.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_77.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_77.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_40.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_40.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_1.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Bengal_1.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "孟加拉豹猫",
+    "accept_keys": [
+      "孟加拉",
+      "豹猫",
+      "Bengal"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_228.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_228.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_244.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_244.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_97.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_97.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_38.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_38.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_215.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_215.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_211.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_211.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_45.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_45.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_212.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_212.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_41.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_41.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_40.jpg",
+    "question": "这是什么品种的猫？",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/Russian_Blue_40.jpg",
+    "question": "这只猫咪属于哪个品种？只说名字。",
+    "expect_breed": "俄罗斯蓝猫",
+    "accept_keys": [
+      "俄罗斯蓝",
+      "俄蓝",
+      "Russian Blue",
+      "Russian"
+    ],
+    "kind": "multiclass"
+  },
+  {
+    "image": "pets/images/British_Shorthair_94.jpg",
+    "question": "描述一下这只猫的外观特点。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "圆脸",
+      "短毛",
+      "敦实",
+      "壮实",
+      "蓝灰",
+      "英短",
+      "英国短毛"
+    ],
+    "kind": "feature"
+  },
+  {
+    "image": "pets/images/British_Shorthair_26.jpg",
+    "question": "描述一下这只猫的外观特点。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "圆脸",
+      "短毛",
+      "敦实",
+      "壮实",
+      "蓝灰",
+      "英短",
+      "英国短毛"
+    ],
+    "kind": "feature"
+  },
+  {
+    "image": "pets/images/British_Shorthair_87.jpg",
+    "question": "描述一下这只猫的外观特点。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "圆脸",
+      "短毛",
+      "敦实",
+      "壮实",
+      "蓝灰",
+      "英短",
+      "英国短毛"
+    ],
+    "kind": "feature"
+  },
+  {
+    "image": "pets/images/British_Shorthair_66.jpg",
+    "question": "描述一下这只猫的外观特点。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "圆脸",
+      "短毛",
+      "敦实",
+      "壮实",
+      "蓝灰",
+      "英短",
+      "英国短毛"
+    ],
+    "kind": "feature"
+  },
+  {
+    "image": "pets/images/British_Shorthair_25.jpg",
+    "question": "描述一下这只猫的外观特点。",
+    "expect_breed": "英短",
+    "accept_keys": [
+      "圆脸",
+      "短毛",
+      "敦实",
+      "壮实",
+      "蓝灰",
+      "英短",
+      "英国短毛"
+    ],
+    "kind": "feature"
+  }
+]

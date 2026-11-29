@@ -1,0 +1,4 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5952.87it/s]
+{"label": "overfit", "format": {"n": 1118, "mean": 0.025029, "ppl": 1.0253}, "fact": {"n": 185, "mean": 0.000225, "ppl": 1.0002}, "total": {"n": 1303, "mean": 0.021507, "ppl": 1.0217}}
+overfit: format=0.02503(n=1118)  fact=0.00022(n=185)  fact_ppl=1.000  total=0.02151

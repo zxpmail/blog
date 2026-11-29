@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1e222a; }
+.wrap { padding: 22px 26px 24px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f57; } .yel { background: #febc2e; } .grn { background: #28c840; }
+.tag { margin-left: 8px; color: #8b94a6; font: 13px Consolas, 'Microsoft YaHei', monospace; }
+pre { color: #e7e9ee; font: 17px/26px Consolas, 'Microsoft YaHei', monospace; white-space: pre; }
+.k { color: #9cdcfe; } .s { color: #e8b86d; } .c { color: #77b07a; }
+</style></head>
+<body><div class="wrap">
+  <div class="bar">
+    <div class="dot red"></div><div class="dot yel"></div><div class="dot grn"></div>
+    <div class="tag"><b>company-policy-lora.yaml</b></div>
+  </div>
+  <pre>stage: sft
+finetuning_type: lora
+lora_rank: 32
+lora_alpha: 64
+lora_target: all
+template: qwen3_nothink     <span class="c"># Qwen3 不想要 &lt;think&gt; 就加 _nothink</span>
+cutoff_len: 512
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+bf16: true
+learning_rate: 1.0e-4
+num_train_epochs: 6.0</pre>
+</div></body></html>

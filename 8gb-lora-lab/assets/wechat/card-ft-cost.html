@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #ffffff; padding: 18px; }
+.card { background: linear-gradient(180deg, #fbf8f0 0%, #f5eedd 100%);
+        border: 1px solid #e9dfc8; border-radius: 18px; padding: 32px 34px;
+        box-shadow: 0 2px 14px rgba(120, 95, 40, .10); }
+.title { font: 700 26px/1.3 'Microsoft YaHei', sans-serif; color: #3a2f1c;
+         padding-left: 14px; border-left: 6px solid #c9862f; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; font: 17.5px/1.5 'Microsoft YaHei', sans-serif; color: #3d3526; }
+th { text-align: left; font-weight: 700; color: #7a6a4c; font-size: 15.5px; padding: 6px 10px;
+     border-bottom: 1.5px solid #d8c9a6; }
+td { padding: 10px 10px; border-bottom: 1px dashed #e6dcc4; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr.total td { background: rgba(201, 134, 47, .10); font-weight: 700; }
+.mono { font-family: Consolas, 'Microsoft YaHei', monospace; }
+.n { font-weight: 700; color: #9a5f1c; font-size: 19px; }
+.up { color: #3f8f4a; font-weight: 700; } .down { color: #b3502a; font-weight: 700; } .zero { color: #8c7b5c; }
+.note { font-size: 15.5px; color: #7a6a4c; }
+.quote { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #d8c9a6;
+         font: 16.5px/1.65 'Microsoft YaHei', sans-serif; color: #7a6a4c; }
+b { color: #9a5f1c; }
+</style></head>
+<body><div class="card">
+  <div class="title">微调的账：孟加拉 +6，俄蓝 −1，英短 ±0</div>
+  <table>
+    <tr><th>品种</th><th>基座</th><th>微调</th><th>变化</th><th>备注</th></tr>
+    <tr><td>英国短毛猫</td><td class="mono n">16/20</td><td class="mono n">16/20</td><td class="zero">±0</td><td class="note">_87 / _74 两张难图，两个模型都栽</td></tr>
+    <tr><td>孟加拉豹猫</td><td class="mono n">14/20</td><td class="mono n">20/20</td><td class="up">+6</td><td class="note">中文标签对齐</td></tr>
+    <tr><td>俄罗斯蓝猫</td><td class="mono n">20/20</td><td class="mono n">19/20</td><td class="down">−1</td><td class="note">_244 一张被拉去孟加拉——小数据回退</td></tr>
+    <tr class="total"><td>多分类合计</td><td class="mono">50/60</td><td class="mono">55/60</td><td>+5</td><td class="note">特征题另算：1/5 → 5/5</td></tr>
+  </table>
+  <div class="quote">微调的 5 道错题<b>清一色答"孟加拉豹猫"</b>。两张难英短基座也栽——<b>同一张图两个模型都过不去，先怀疑图，别先怀疑训练</b>；俄蓝那 1 道是基座全对的品种，微调答错了，照实记。</div>
+</div></body></html>

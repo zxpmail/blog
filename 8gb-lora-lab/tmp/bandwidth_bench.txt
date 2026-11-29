@@ -1,0 +1,5 @@
+torch 2.9.1+cu128  device=NVIDIA GeForce RTX 3070 Laptop GPU
+copy (¶Á2GiB+Ð´2GiB): 203.9 GB/s
+add  (Ô­µØ¶ÁÐ´)     : 203.7 GB/s
+sum  (´¿¶Á2GiB)     : 429.7 GB/s
+±ê³Æ´ø¿í            : 448 GB/s

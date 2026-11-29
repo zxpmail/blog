@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #ffffff; padding: 18px; }
+.card { background: linear-gradient(180deg, #fbf8f0 0%, #f5eedd 100%);
+        border: 1px solid #e9dfc8; border-radius: 18px; padding: 32px 34px;
+        box-shadow: 0 2px 14px rgba(120, 95, 40, .10); }
+.title { font: 700 26px/1.3 'Microsoft YaHei', sans-serif; color: #3a2f1c;
+         padding-left: 14px; border-left: 6px solid #c9862f; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; font: 17.5px/1.5 'Microsoft YaHei', sans-serif; color: #3d3526; }
+th { text-align: left; font-weight: 700; color: #7a6a4c; font-size: 15.5px; padding: 6px 10px;
+     border-bottom: 1.5px solid #d8c9a6; }
+td { padding: 10px 10px; border-bottom: 1px dashed #e6dcc4; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+.mono { font-family: Consolas, 'Microsoft YaHei', monospace; font-weight: 700; }
+.n { color: #9a5f1c; font-size: 20px; }
+.zero { color: #b3502a; font-size: 20px; }
+.dim { color: #8c7b5c; font-size: 15.5px; }
+.top td { background: rgba(201, 134, 47, .10); }
+.quote { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #d8c9a6;
+         font: 16.5px/1.65 'Microsoft YaHei', sans-serif; color: #7a6a4c; }
+b { color: #9a5f1c; }
+</style></head>
+<body><div class="card">
+  <div class="title">拆账：掉的那 9 分是谁的？</div>
+  <table>
+    <tr><th>提示</th><th>初始化</th><th>轮数</th><th>单任务 /20</th><th>val</th><th>拼接（两序）</th></tr>
+    <tr><td class="mono">P</td><td>TEXT</td><td class="dim">20</td><td class="mono n">13</td><td class="dim">0.080</td><td class="mono zero">0 / 0</td></tr>
+    <tr><td class="mono">P-xavier</td><td>随机</td><td class="dim">20</td><td class="mono n">6</td><td class="dim">0.222</td><td class="mono zero">0 / 0</td></tr>
+    <tr><td class="mono">Pr</td><td>随机 + 鲁棒</td><td class="dim">20</td><td class="mono n">4</td><td class="dim">0.311</td><td class="mono zero">0 / 0</td></tr>
+    <tr class="top"><td class="mono">Pr40</td><td>随机 + 鲁棒</td><td class="dim">40</td><td class="mono n">14</td><td class="dim">0.127</td><td class="mono zero">0 / 0</td></tr>
+  </table>
+  <div class="quote">13→6 <b>初始化占 7 分</b>；6→4 2 分在噪声里；4→14 <b>训练预算加 10 分</b>。"前缀鲁棒训练有代价"只活了两个半小时——单任务能追到 14，拼接始终是 0。</div>
+</div></body></html>

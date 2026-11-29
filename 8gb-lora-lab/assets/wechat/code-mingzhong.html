@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1e222a; }
+.wrap { padding: 22px 26px 24px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f57; } .yel { background: #febc2e; } .grn { background: #28c840; }
+.tag { margin-left: 8px; color: #8b94a6; font: 13px Consolas, 'Microsoft YaHei', monospace; }
+pre { color: #e7e9ee; font: 17px/26px Consolas, 'Microsoft YaHei', monospace; white-space: pre; }
+.k { color: #9cdcfe; } .s { color: #e8b86d; } .c { color: #77b07a; }
+</style></head>
+<body><div class="wrap">
+  <div class="bar">
+    <div class="dot red"></div><div class="dot yel"></div><div class="dot grn"></div>
+    <div class="tag"><b>offload_sim.py</b></div>
+  </div>
+  <pre>命中率 0%   → 全拷 0.91GB → <span class="s">13.0 tok/s</span>（pinned）
+命中率 90%  → 拷 88MB     → <span class="s">107 tok/s</span>
+命中率 100% → 不搬        → <span class="s">~475 tok/s</span>（全驻的理想）</pre>
+</div></body></html>

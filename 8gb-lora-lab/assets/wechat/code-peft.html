@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1e222a; }
+.wrap { padding: 22px 26px 24px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f57; } .yel { background: #febc2e; } .grn { background: #28c840; }
+.tag { margin-left: 8px; color: #8b94a6; font: 13px Consolas, 'Microsoft YaHei', monospace; }
+pre { color: #e7e9ee; font: 16.5px/27px Consolas, 'Microsoft YaHei', monospace; white-space: pre; }
+.c { color: #77b07a; } .hl { color: #ff7b72; font-weight: bold; } .dim { color: #768399; }
+.lbl { color: #9cdcfe; }
+</style></head>
+<body><div class="wrap">
+  <div class="bar">
+    <div class="dot red"></div><div class="dot yel"></div><div class="dot grn"></div>
+    <div class="tag"><b>peft 的 "linear" 合并：在因子空间，不是 ΔW 空间</b></div>
+  </div>
+<pre><span class="c"># add_weighted_adapter(combination_type="linear") 源码实际做的事：</span>
+A_合 = <span class="hl">Σ √(wᵢ·sᵢ) · Aᵢ</span>      <span class="dim"># 对 A、B 分别加权求和</span>
+B_合 = <span class="hl">Σ √(wᵢ·sᵢ) · Bᵢ</span>
+Δ_合 = B_合 @ A_合   (合并后 scaling=1)
+     = w₁·Δ₁ + w₂·Δ₂ <span class="hl">+ 交叉项 B₁A₂ + B₂A₁</span>
+
+<span class="c"># 交叉项与主项同阶 —— 它不是加权平均</span>
+<span class="c"># 要干净的 ΔW 合并：手动算 Δ = (α/r)·B@A (fp32)</span>
+<span class="c">#   → 按规则加进 base 权重 → unload()（不是 merge_and_unload）</span>
+<span class="dim">合并规则用 peft merge_utils 的 task_arithmetic / ties / dare_ties</span>
+<span class="dim">（文献口径，在 ΔW 空间，不压回 rank）</span></pre>
+</div></body></html>

@@ -1,0 +1,102 @@
+[
+ {
+  "question": "早上9点40到公司算迟到吗？",
+  "expect_article": 2,
+  "expect_topic": "弹性打卡"
+ },
+ {
+  "question": "我忘带工卡了，补签在哪弄？",
+  "expect_article": 5,
+  "expect_topic": "补卡"
+ },
+ {
+  "question": "周末在家加班有加班费吗？",
+  "expect_article": 13,
+  "expect_topic": "加班费"
+ },
+ {
+  "question": "公积金比例是多少",
+  "expect_article": 19,
+  "expect_topic": "五险一金"
+ },
+ {
+  "question": "出差酒店一晚最多能报多少钱？",
+  "expect_article": 21,
+  "expect_topic": "差旅标准"
+ },
+ {
+  "question": "报销单最晚几天内交？",
+  "expect_article": 22,
+  "expect_topic": "报销时限"
+ },
+ {
+  "question": "老婆下个月生娃，我能休几天？",
+  "expect_article": 10,
+  "expect_topic": "产假与陪产假"
+ },
+ {
+  "question": "入职两年，年假几天？",
+  "expect_article": 6,
+  "expect_topic": "年假"
+ },
+ {
+  "question": "能在公司电脑上装游戏吗？",
+  "expect_article": 26,
+  "expect_topic": "设备管理"
+ },
+ {
+  "question": "离职时个人电脑里的资料要清理吗？",
+  "expect_article": 28,
+  "expect_topic": "离职交接"
+ },
+ {
+  "question": "季度考核拿C会怎么样？",
+  "expect_article": 29,
+  "expect_topic": "绩效考核"
+ },
+ {
+  "question": "试用期干得不好会被开除吗？",
+  "expect_article": 31,
+  "expect_topic": "试用期"
+ },
+ {
+  "question": "一周能有几天居家办公？",
+  "expect_article": 32,
+  "expect_topic": "远程办公"
+ },
+ {
+  "question": "请三天假，谁签字？",
+  "expect_article": 12,
+  "expect_topic": "请假审批"
+ },
+ {
+  "question": "婚假多久内必须休完？",
+  "expect_article": 9,
+  "expect_topic": "婚假"
+ },
+ {
+  "question": "爷爷去世有几天假？",
+  "expect_article": 11,
+  "expect_topic": "丧假"
+ },
+ {
+  "question": "晚上十点以后加班打车报销多少？",
+  "expect_article": 15,
+  "expect_topic": "夜间加班交通"
+ },
+ {
+  "question": "公司有配车吗？",
+  "expect_article": null,
+  "expect_topic": "（制度外问题→应拒答）"
+ },
+ {
+  "question": "能申请公租房吗？",
+  "expect_article": null,
+  "expect_topic": "（制度外问题→应拒答）"
+ },
+ {
+  "question": "有没有免费下午茶？",
+  "expect_article": null,
+  "expect_topic": "（制度外问题→应拒答）"
+ }
+]

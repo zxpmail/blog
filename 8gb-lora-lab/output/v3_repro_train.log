@@ -1,0 +1,656 @@
+[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+[INFO|2026-11-25 20:48:45] llamafactory.hparams.parser:523 >> Process rank: 0, world size: 1, device: cuda:0, distributed training: False, compute dtype: torch.bfloat16
+[INFO|configuration_utils.py:769] 2026-11-25 20:48:45,803 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 20:48:45,804 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-25 20:48:46,662 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 20:48:46,662 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-25 20:48:46,662 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 20:48:46,670 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|2026-11-25 20:48:47] llamafactory.data.loader:144 >> Loading dataset company_policy_v3_sft.json...
+Setting num_proc from 8 back to 1 for the train split to disable multiprocessing as it only contains one shard.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 229 examples [00:00, 3684.21 examples/s]
+Converting format of dataset (num_proc=8):   0%|          | 0/229 [00:00<?, ? examples/s]Converting format of dataset (num_proc=8):  13%|█▎        | 29/229 [00:15<01:49,  1.82 examples/s]Converting format of dataset (num_proc=8): 100%|██████████| 229/229 [00:19<00:00, 11.65 examples/s]
+Running tokenizer on dataset (num_proc=8):   0%|          | 0/206 [00:00<?, ? examples/s]Running tokenizer on dataset (num_proc=8):  13%|█▎        | 26/206 [00:18<02:06,  1.42 examples/s]Running tokenizer on dataset (num_proc=8):  25%|██▌       | 52/206 [00:20<00:52,  2.93 examples/s]Running tokenizer on dataset (num_proc=8):  38%|███▊      | 78/206 [00:22<00:28,  4.50 examples/s]Running tokenizer on dataset (num_proc=8):  50%|█████     | 104/206 [00:24<00:17,  5.96 examples/s]Running tokenizer on dataset (num_proc=8):  63%|██████▎   | 130/206 [00:27<00:10,  7.28 examples/s]Running tokenizer on dataset (num_proc=8):  76%|███████▌  | 156/206 [00:29<00:05,  8.51 examples/s]Running tokenizer on dataset (num_proc=8):  88%|████████▊ | 181/206 [00:31<00:02,  9.25 examples/s]Running tokenizer on dataset (num_proc=8): 100%|██████████| 206/206 [00:33<00:00, 10.13 examples/s]Running tokenizer on dataset (num_proc=8): 100%|██████████| 206/206 [00:35<00:00,  5.88 examples/s]
+training example:
+input_ids:
+[151644, 872, 198, 14880, 99252, 99436, 30534, 100634, 104022, 101037, 11319, 151645, 198, 151644, 77091, 198, 100345, 26940, 101903, 108750, 25067, 12881, 99252, 99436, 10429, 9909, 29437, 22, 38989, 48272, 99252, 99436, 100360, 99553, 106587, 109887, 100634, 107449, 9370, 105262, 104022, 3837, 99252, 99436, 101072, 104254, 59879, 99797, 104254, 9370, 23, 15, 4, 104752, 24968, 104005, 99252, 99436, 100381, 16, 20, 35727, 9370, 3837, 100360, 67071, 17088, 99667, 58364, 71137, 1773, 151645, 198]
+inputs:
+<|im_start|>user
+请病假要医院证明吗？<|im_end|>
+<|im_start|>assistant
+根据《员工手册》「病假」（第7条），病假须提供二级及以上医院出具的诊断证明，病假期间工资按基本工资的80%发放；连续病假超过15天的，须由HR部门复核。<|im_end|>
+
+label_ids:
+[-100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, 100345, 26940, 101903, 108750, 25067, 12881, 99252, 99436, 10429, 9909, 29437, 22, 38989, 48272, 99252, 99436, 100360, 99553, 106587, 109887, 100634, 107449, 9370, 105262, 104022, 3837, 99252, 99436, 101072, 104254, 59879, 99797, 104254, 9370, 23, 15, 4, 104752, 24968, 104005, 99252, 99436, 100381, 16, 20, 35727, 9370, 3837, 100360, 67071, 17088, 99667, 58364, 71137, 1773, 151645, 198]
+labels:
+根据《员工手册》「病假」（第7条），病假须提供二级及以上医院出具的诊断证明，病假期间工资按基本工资的80%发放；连续病假超过15天的，须由HR部门复核。<|im_end|>
+
+Running tokenizer on dataset (num_proc=8):   0%|          | 0/23 [00:00<?, ? examples/s]Running tokenizer on dataset (num_proc=8):  13%|█▎        | 3/23 [00:17<01:59,  5.98s/ examples]Running tokenizer on dataset (num_proc=8):  26%|██▌       | 6/23 [00:20<00:49,  2.90s/ examples]Running tokenizer on dataset (num_proc=8):  39%|███▉      | 9/23 [00:22<00:26,  1.93s/ examples]Running tokenizer on dataset (num_proc=8):  52%|█████▏    | 12/23 [00:24<00:16,  1.46s/ examples]Running tokenizer on dataset (num_proc=8):  65%|██████▌   | 15/23 [00:26<00:09,  1.20s/ examples]Running tokenizer on dataset (num_proc=8):  78%|███████▊  | 18/23 [00:29<00:05,  1.03s/ examples]Running tokenizer on dataset (num_proc=8):  91%|█████████▏| 21/23 [00:31<00:01,  1.09 examples/s]Running tokenizer on dataset (num_proc=8): 100%|██████████| 23/23 [00:33<00:00,  1.06 examples/s]Running tokenizer on dataset (num_proc=8): 100%|██████████| 23/23 [00:34<00:00,  1.52s/ examples]
+[INFO|configuration_utils.py:769] 2026-11-25 20:50:22,676 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 20:50:22,676 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+eval example:
+input_ids:
+[151644, 872, 198, 99633, 99396, 99436, 99494, 111238, 45995, 80268, 11319, 151645, 198, 151644, 77091, 198, 115546, 3837, 73218, 26940, 101903, 108750, 25067, 15946, 38342, 101958, 101888, 12881, 99633, 99396, 99436, 10429, 106730, 99812, 3837, 101898, 87026, 72064, 22299, 18137, 225, 101, 64689, 100642, 81167, 1773, 151645, 198]
+inputs:
+<|im_start|>user
+探亲假怎么报销路费？<|im_end|>
+<|im_start|>assistant
+抱歉，公司《员工手册》中未找到关于「探亲假」的相关规定，建议您联系 HR 部门进一步确认。<|im_end|>
+
+label_ids:
+[-100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, 115546, 3837, 73218, 26940, 101903, 108750, 25067, 15946, 38342, 101958, 101888, 12881, 99633, 99396, 99436, 10429, 106730, 99812, 3837, 101898, 87026, 72064, 22299, 18137, 225, 101, 64689, 100642, 81167, 1773, 151645, 198]
+labels:
+抱歉，公司《员工手册》中未找到关于「探亲假」的相关规定，建议您联系 HR 部门进一步确认。<|im_end|>
+
+[INFO|2026-11-25 20:50:22] llamafactory.model.model_utils.kv_cache:144 >> KV cache is disabled during training.
+[INFO|modeling_utils.py:748] 2026-11-25 20:50:23,542 >> loading weights file E:/work/test4/models/Qwen3-0.6B\model.safetensors
+[INFO|modeling_utils.py:821] 2026-11-25 20:50:23,542 >> Will use dtype=torch.bfloat16 as defined in model's config object
+[INFO|configuration_utils.py:1027] 2026-11-25 20:50:23,542 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": false
+}
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<01:12,  4.29it/s]Loading weights:   1%|          | 2/311 [00:00<01:11,  4.30it/s]Loading weights:  13%|█▎        | 39/311 [00:00<00:02, 101.00it/s]Loading weights:  30%|██▉       | 92/311 [00:00<00:01, 214.02it/s]Loading weights:  44%|████▍     | 137/311 [00:00<00:00, 279.28it/s]Loading weights:  61%|██████▏   | 191/311 [00:00<00:00, 344.95it/s]Loading weights:  78%|███████▊  | 244/311 [00:00<00:00, 397.34it/s]Loading weights:  95%|█████████▌| 296/311 [00:01<00:00, 432.50it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 282.73it/s]
+[INFO|configuration_utils.py:978] 2026-11-25 20:50:24,990 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\generation_config.json
+[INFO|configuration_utils.py:1027] 2026-11-25 20:50:24,990 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.95
+}
+
+[INFO|dynamic_module_utils.py:406] 2026-11-25 20:50:24,992 >> Could not locate the custom_generate/generate.py inside E:/work/test4/models/Qwen3-0.6B.
+[INFO|2026-11-25 20:50:24] llamafactory.model.model_utils.checkpointing:144 >> Gradient checkpointing enabled.
+[INFO|2026-11-25 20:50:24] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.
+[INFO|2026-11-25 20:50:24] llamafactory.model.adapter:144 >> Upcasting trainable params to float32.
+[INFO|2026-11-25 20:50:24] llamafactory.model.adapter:144 >> Fine-tuning method: LoRA
+[INFO|2026-11-25 20:50:24] llamafactory.model.model_utils.misc:144 >> Found linear modules: down_proj,k_proj,gate_proj,up_proj,q_proj,v_proj,o_proj
+[INFO|2026-11-25 20:50:25] llamafactory.model.loader:144 >> trainable params: 20,185,088 || all params: 616,235,008 || trainable%: 3.2756
+[WARNING|trainer_utils.py:1238] 2026-11-25 20:50:25,767 >> The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+[INFO|trainer.py:1469] 2026-11-25 20:50:26,141 >> ***** Running training *****
+[INFO|trainer.py:1470] 2026-11-25 20:50:26,141 >>   Num examples = 206
+[INFO|trainer.py:1471] 2026-11-25 20:50:26,141 >>   Num Epochs = 6
+[INFO|trainer.py:1472] 2026-11-25 20:50:26,141 >>   Num update steps per epoch = 26
+[INFO|trainer.py:1473] 2026-11-25 20:50:26,141 >>   Instantaneous batch size per device = 2
+[INFO|trainer.py:1476] 2026-11-25 20:50:26,141 >>   Total train batch size (w. parallel, distributed & accumulation) = 8
+[INFO|trainer.py:1477] 2026-11-25 20:50:26,141 >>   Gradient Accumulation steps = 4
+[INFO|trainer.py:1478] 2026-11-25 20:50:26,141 >>   Total optimization steps = 156
+[INFO|trainer.py:1479] 2026-11-25 20:50:26,143 >>   Number of trainable parameters = 20,185,088
+  0%|          | 0/156 [00:00<?, ?it/s]  1%|          | 1/156 [00:03<08:35,  3.33s/it]  1%|▏         | 2/156 [00:06<07:44,  3.02s/it]  2%|▏         | 3/156 [00:08<07:24,  2.91s/it]  3%|▎         | 4/156 [00:11<07:13,  2.85s/it]  3%|▎         | 5/156 [00:14<07:05,  2.82s/it]                                                 3%|▎         | 5/156 [00:14<07:05,  2.82s/it]  4%|▍         | 6/156 [00:17<07:01,  2.81s/it]  4%|▍         | 7/156 [00:19<06:48,  2.74s/it]  5%|▌         | 8/156 [00:22<06:36,  2.68s/it]  6%|▌         | 9/156 [00:25<06:33,  2.68s/it]  6%|▋         | 10/156 [00:27<06:25,  2.64s/it]                                                  6%|▋         | 10/156 [00:27<06:25,  2.64s/it]  7%|▋         | 11/156 [00:30<06:20,  2.62s/it]  8%|▊         | 12/156 [00:32<06:14,  2.60s/it]  8%|▊         | 13/156 [00:35<06:13,  2.61s/it]  9%|▉         | 14/156 [00:37<06:09,  2.60s/it] 10%|▉         | 15/156 [00:40<06:05,  2.59s/it]                                                 10%|▉         | 15/156 [00:40<06:05,  2.59s/it] 10%|█         | 16/156 [00:43<06:02,  2.59s/it] 11%|█         | 17/156 [00:45<06:02,  2.61s/it] 12%|█▏        | 18/156 [00:48<05:59,  2.61s/it] 12%|█▏        | 19/156 [00:50<05:55,  2.59s/it] 13%|█▎        | 20/156 [00:53<05:49,  2.57s/it]                                                 13%|█▎        | 20/156 [00:53<05:49,  2.57s/it] 13%|█▎        | 21/156 [00:56<05:47,  2.57s/it] 14%|█▍        | 22/156 [00:58<05:46,  2.58s/it] 15%|█▍        | 23/156 [01:01<05:43,  2.58s/it] 15%|█▌        | 24/156 [01:03<05:45,  2.62s/it] 16%|█▌        | 25/156 [01:06<05:45,  2.64s/it]                                                 16%|█▌        | 25/156 [01:06<05:45,  2.64s/it] 17%|█▋        | 26/156 [01:08<05:15,  2.43s/it] 17%|█▋        | 27/156 [01:11<05:16,  2.45s/it] 18%|█▊        | 28/156 [01:13<05:15,  2.47s/it] 19%|█▊        | 29/156 [01:16<05:15,  2.48s/it] 19%|█▉        | 30/156 [01:18<05:13,  2.49s/it]                                                 19%|█▉        | 30/156 [01:18<05:13,  2.49s/it] 20%|█▉        | 31/156 [01:21<05:11,  2.49s/it] 21%|██        | 32/156 [01:23<05:08,  2.49s/it] 21%|██        | 33/156 [01:26<05:06,  2.49s/it] 22%|██▏       | 34/156 [01:28<05:04,  2.50s/it] 22%|██▏       | 35/156 [01:31<05:01,  2.49s/it]                                                 22%|██▏       | 35/156 [01:31<05:01,  2.49s/it] 23%|██▎       | 36/156 [01:33<04:59,  2.50s/it] 24%|██▎       | 37/156 [01:36<04:57,  2.50s/it] 24%|██▍       | 38/156 [01:38<04:54,  2.49s/it] 25%|██▌       | 39/156 [01:41<04:52,  2.50s/it] 26%|██▌       | 40/156 [01:43<04:51,  2.51s/it]                                                 26%|██▌       | 40/156 [01:43<04:51,  2.51s/it][INFO|trainer.py:2668] 2026-11-25 20:52:09,754 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2670] 2026-11-25 20:52:09,754 >>   Num examples = 23
+[INFO|trainer.py:2673] 2026-11-25 20:52:09,754 >>   Batch size = 1
+{'loss': '3.393', 'grad_norm': '6.178', 'learning_rate': '2.5e-05', 'epoch': '0.1942'}
+{'loss': '2.647', 'grad_norm': '5.065', 'learning_rate': '5.625e-05', 'epoch': '0.3883'}
+{'loss': '1.715', 'grad_norm': '3.653', 'learning_rate': '8.75e-05', 'epoch': '0.5825'}
+{'loss': '1.362', 'grad_norm': '4.003', 'learning_rate': '9.989e-05', 'epoch': '0.7767'}
+{'loss': '1.08', 'grad_norm': '4.145', 'learning_rate': '9.92e-05', 'epoch': '0.9709'}
+{'loss': '0.7946', 'grad_norm': '2.764', 'learning_rate': '9.789e-05', 'epoch': '1.155'}
+{'loss': '0.6022', 'grad_norm': '3.161', 'learning_rate': '9.598e-05', 'epoch': '1.35'}
+{'loss': '0.4206', 'grad_norm': '2.739', 'learning_rate': '9.349e-05', 'epoch': '1.544'}
+
+  0%|          | 0/23 [00:00<?, ?it/s][A
+  9%|▊         | 2/23 [00:00<00:01, 10.99it/s][A
+ 17%|█▋        | 4/23 [00:00<00:02,  7.10it/s][A
+ 22%|██▏       | 5/23 [00:00<00:02,  6.52it/s][A
+ 26%|██▌       | 6/23 [00:00<00:02,  6.26it/s][A
+ 30%|███       | 7/23 [00:01<00:02,  6.08it/s][A
+ 35%|███▍      | 8/23 [00:01<00:02,  5.89it/s][A
+ 39%|███▉      | 9/23 [00:01<00:02,  5.74it/s][A
+ 43%|████▎     | 10/23 [00:01<00:02,  5.58it/s][A
+ 48%|████▊     | 11/23 [00:01<00:02,  5.46it/s][A
+ 52%|█████▏    | 12/23 [00:02<00:02,  5.46it/s][A
+ 57%|█████▋    | 13/23 [00:02<00:01,  5.39it/s][A
+ 61%|██████    | 14/23 [00:02<00:01,  5.34it/s][A
+ 65%|██████▌   | 15/23 [00:02<00:01,  5.36it/s][A
+ 70%|██████▉   | 16/23 [00:02<00:01,  5.32it/s][A
+ 74%|███████▍  | 17/23 [00:02<00:01,  5.30it/s][A
+ 78%|███████▊  | 18/23 [00:03<00:00,  5.41it/s][A
+ 83%|████████▎ | 19/23 [00:03<00:00,  5.50it/s][A
+ 87%|████████▋ | 20/23 [00:03<00:00,  5.64it/s][A
+ 91%|█████████▏| 21/23 [00:03<00:00,  5.59it/s][A
+ 96%|█████████▌| 22/23 [00:03<00:00,  5.54it/s][A
+100%|██████████| 23/23 [00:04<00:00,  5.51it/s][A                                                
+                                               [A 26%|██▌       | 40/156 [01:47<04:51,  2.51s/it]
+100%|██████████| 23/23 [00:04<00:00,  5.51it/s][A
+                                               [A 26%|██▋       | 41/156 [01:50<07:20,  3.83s/it] 27%|██▋       | 42/156 [01:53<06:35,  3.47s/it] 28%|██▊       | 43/156 [01:55<06:06,  3.24s/it] 28%|██▊       | 44/156 [01:58<05:44,  3.08s/it] 29%|██▉       | 45/156 [02:01<05:29,  2.97s/it]                                                 29%|██▉       | 45/156 [02:01<05:29,  2.97s/it] 29%|██▉       | 46/156 [02:03<05:16,  2.87s/it] 30%|███       | 47/156 [02:06<05:05,  2.80s/it] 31%|███       | 48/156 [02:09<04:57,  2.76s/it] 31%|███▏      | 49/156 [02:11<04:54,  2.76s/it] 32%|███▏      | 50/156 [02:14<04:48,  2.72s/it]                                                 32%|███▏      | 50/156 [02:14<04:48,  2.72s/it] 33%|███▎      | 51/156 [02:17<04:44,  2.70s/it] 33%|███▎      | 52/156 [02:19<04:19,  2.49s/it] 34%|███▍      | 53/156 [02:21<04:20,  2.53s/it] 35%|███▍      | 54/156 [02:24<04:21,  2.56s/it] 35%|███▌      | 55/156 [02:27<04:21,  2.59s/it]                                                 35%|███▌      | 55/156 [02:27<04:21,  2.59s/it] 36%|███▌      | 56/156 [02:29<04:21,  2.61s/it] 37%|███▋      | 57/156 [02:32<04:19,  2.62s/it] 37%|███▋      | 58/156 [02:35<04:17,  2.63s/it] 38%|███▊      | 59/156 [02:37<04:17,  2.66s/it] 38%|███▊      | 60/156 [02:40<04:15,  2.66s/it]                                                 38%|███▊      | 60/156 [02:40<04:15,  2.66s/it] 39%|███▉      | 61/156 [02:43<04:14,  2.68s/it] 40%|███▉      | 62/156 [02:45<04:14,  2.71s/it] 40%|████      | 63/156 [02:48<04:11,  2.70s/it] 41%|████      | 64/156 [02:51<04:06,  2.68s/it] 42%|████▏     | 65/156 [02:54<04:06,  2.71s/it]                                                 42%|████▏     | 65/156 [02:54<04:06,  2.71s/it] 42%|████▏     | 66/156 [02:56<04:02,  2.69s/it] 43%|████▎     | 67/156 [02:59<03:58,  2.68s/it] 44%|████▎     | 68/156 [03:02<03:55,  2.68s/it] 44%|████▍     | 69/156 [03:04<03:53,  2.68s/it] 45%|████▍     | 70/156 [03:07<03:49,  2.67s/it]                                                 45%|████▍     | 70/156 [03:07<03:49,  2.67s/it] 46%|████▌     | 71/156 [03:10<03:46,  2.66s/it] 46%|████▌     | 72/156 [03:12<03:48,  2.72s/it] 47%|████▋     | 73/156 [03:15<03:44,  2.70s/it] 47%|████▋     | 74/156 [03:18<03:40,  2.69s/it] 48%|████▊     | 75/156 [03:20<03:36,  2.67s/it]                                                 48%|████▊     | 75/156 [03:20<03:36,  2.67s/it] 49%|████▊     | 76/156 [03:23<03:33,  2.67s/it] 49%|████▉     | 77/156 [03:26<03:30,  2.66s/it] 50%|█████     | 78/156 [03:28<03:13,  2.48s/it] 51%|█████     | 79/156 [03:30<03:15,  2.54s/it] 51%|█████▏    | 80/156 [03:33<03:15,  2.58s/it]                                                 51%|█████▏    | 80/156 [03:33<03:15,  2.58s/it][INFO|trainer.py:2668] 2026-11-25 20:53:59,734 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2670] 2026-11-25 20:53:59,734 >>   Num examples = 23
+[INFO|trainer.py:2673] 2026-11-25 20:53:59,734 >>   Batch size = 1
+{'eval_loss': '0.3463', 'eval_runtime': '4.267', 'eval_samples_per_second': '5.39', 'eval_steps_per_second': '5.39', 'epoch': '1.544'}
+{'loss': '0.2627', 'grad_norm': '3.461', 'learning_rate': '9.045e-05', 'epoch': '1.738'}
+{'loss': '0.2698', 'grad_norm': '2.871', 'learning_rate': '8.691e-05', 'epoch': '1.932'}
+{'loss': '0.1371', 'grad_norm': '1.689', 'learning_rate': '8.29e-05', 'epoch': '2.117'}
+{'loss': '0.1072', 'grad_norm': '1.777', 'learning_rate': '7.847e-05', 'epoch': '2.311'}
+{'loss': '0.104', 'grad_norm': '3.385', 'learning_rate': '7.369e-05', 'epoch': '2.505'}
+{'loss': '0.08307', 'grad_norm': '1.079', 'learning_rate': '6.861e-05', 'epoch': '2.699'}
+{'loss': '0.09669', 'grad_norm': '1.76', 'learning_rate': '6.33e-05', 'epoch': '2.893'}
+{'loss': '0.07971', 'grad_norm': '0.6961', 'learning_rate': '5.782e-05', 'epoch': '3.078'}
+
+  0%|          | 0/23 [00:00<?, ?it/s][A
+  9%|▊         | 2/23 [00:00<00:01, 10.91it/s][A
+ 17%|█▋        | 4/23 [00:00<00:02,  6.89it/s][A
+ 22%|██▏       | 5/23 [00:00<00:02,  6.48it/s][A
+ 26%|██▌       | 6/23 [00:00<00:02,  6.23it/s][A
+ 30%|███       | 7/23 [00:01<00:02,  6.07it/s][A
+ 35%|███▍      | 8/23 [00:01<00:02,  5.78it/s][A
+ 39%|███▉      | 9/23 [00:01<00:02,  5.68it/s][A
+ 43%|████▎     | 10/23 [00:01<00:02,  5.54it/s][A
+ 48%|████▊     | 11/23 [00:01<00:02,  5.43it/s][A
+ 52%|█████▏    | 12/23 [00:02<00:02,  5.44it/s][A
+ 57%|█████▋    | 13/23 [00:02<00:01,  5.38it/s][A
+ 61%|██████    | 14/23 [00:02<00:01,  5.32it/s][A
+ 65%|██████▌   | 15/23 [00:02<00:01,  5.36it/s][A
+ 70%|██████▉   | 16/23 [00:02<00:01,  5.25it/s][A
+ 74%|███████▍  | 17/23 [00:02<00:01,  5.38it/s][A
+ 78%|███████▊  | 18/23 [00:03<00:00,  5.48it/s][A
+ 83%|████████▎ | 19/23 [00:03<00:00,  5.55it/s][A
+ 87%|████████▋ | 20/23 [00:03<00:00,  5.52it/s][A
+ 91%|█████████▏| 21/23 [00:03<00:00,  5.57it/s][A
+ 96%|█████████▌| 22/23 [00:03<00:00,  5.62it/s][A
+100%|██████████| 23/23 [00:04<00:00,  5.64it/s][A                                                
+                                               [A 51%|█████▏    | 80/156 [03:37<03:15,  2.58s/it]
+100%|██████████| 23/23 [00:04<00:00,  5.64it/s][A
+                                               [A 52%|█████▏    | 81/156 [03:40<04:50,  3.87s/it] 53%|█████▎    | 82/156 [03:43<04:19,  3.51s/it] 53%|█████▎    | 83/156 [03:45<03:57,  3.25s/it] 54%|█████▍    | 84/156 [03:48<03:42,  3.08s/it] 54%|█████▍    | 85/156 [03:51<03:32,  3.00s/it]                                                 54%|█████▍    | 85/156 [03:51<03:32,  3.00s/it] 55%|█████▌    | 86/156 [03:53<03:23,  2.90s/it] 56%|█████▌    | 87/156 [03:56<03:15,  2.83s/it] 56%|█████▋    | 88/156 [03:59<03:10,  2.80s/it] 57%|█████▋    | 89/156 [04:02<03:08,  2.81s/it] 58%|█████▊    | 90/156 [04:04<03:06,  2.82s/it]                                                 58%|█████▊    | 90/156 [04:04<03:06,  2.82s/it] 58%|█████▊    | 91/156 [04:07<03:01,  2.80s/it] 59%|█████▉    | 92/156 [04:10<02:57,  2.77s/it] 60%|█████▉    | 93/156 [04:13<02:53,  2.76s/it] 60%|██████    | 94/156 [04:15<02:49,  2.74s/it] 61%|██████    | 95/156 [04:18<02:47,  2.75s/it]                                                 61%|██████    | 95/156 [04:18<02:47,  2.75s/it] 62%|██████▏   | 96/156 [04:21<02:44,  2.73s/it] 62%|██████▏   | 97/156 [04:24<02:41,  2.74s/it] 63%|██████▎   | 98/156 [04:26<02:39,  2.75s/it] 63%|██████▎   | 99/156 [04:29<02:35,  2.73s/it] 64%|██████▍   | 100/156 [04:32<02:35,  2.78s/it]                                                  64%|██████▍   | 100/156 [04:32<02:35,  2.78s/it] 65%|██████▍   | 101/156 [04:35<02:31,  2.75s/it] 65%|██████▌   | 102/156 [04:37<02:27,  2.73s/it] 66%|██████▌   | 103/156 [04:40<02:25,  2.74s/it] 67%|██████▋   | 104/156 [04:42<02:11,  2.52s/it] 67%|██████▋   | 105/156 [04:45<02:13,  2.61s/it]                                                  67%|██████▋   | 105/156 [04:45<02:13,  2.61s/it] 68%|██████▊   | 106/156 [04:48<02:12,  2.66s/it] 69%|██████▊   | 107/156 [04:50<02:11,  2.67s/it] 69%|██████▉   | 108/156 [04:53<02:08,  2.67s/it] 70%|██████▉   | 109/156 [04:56<02:05,  2.67s/it] 71%|███████   | 110/156 [04:58<02:02,  2.67s/it]                                                  71%|███████   | 110/156 [04:58<02:02,  2.67s/it] 71%|███████   | 111/156 [05:01<02:00,  2.67s/it] 72%|███████▏  | 112/156 [05:04<01:59,  2.71s/it] 72%|███████▏  | 113/156 [05:07<01:57,  2.73s/it] 73%|███████▎  | 114/156 [05:09<01:54,  2.72s/it] 74%|███████▎  | 115/156 [05:12<01:53,  2.76s/it]                                                  74%|███████▎  | 115/156 [05:12<01:53,  2.76s/it] 74%|███████▍  | 116/156 [05:15<01:49,  2.75s/it] 75%|███████▌  | 117/156 [05:18<01:46,  2.73s/it] 76%|███████▌  | 118/156 [05:20<01:44,  2.75s/it] 76%|███████▋  | 119/156 [05:23<01:41,  2.75s/it] 77%|███████▋  | 120/156 [05:26<01:40,  2.78s/it]                                                  77%|███████▋  | 120/156 [05:26<01:40,  2.78s/it][INFO|trainer.py:2668] 2026-11-25 20:55:52,671 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2670] 2026-11-25 20:55:52,671 >>   Num examples = 23
+[INFO|trainer.py:2673] 2026-11-25 20:55:52,671 >>   Batch size = 1
+{'eval_loss': '0.07339', 'eval_runtime': '4.216', 'eval_samples_per_second': '5.455', 'eval_steps_per_second': '5.455', 'epoch': '3.078'}
+{'loss': '0.04656', 'grad_norm': '1.25', 'learning_rate': '5.224e-05', 'epoch': '3.272'}
+{'loss': '0.03614', 'grad_norm': '0.8222', 'learning_rate': '4.664e-05', 'epoch': '3.466'}
+{'loss': '0.03979', 'grad_norm': '2.621', 'learning_rate': '4.107e-05', 'epoch': '3.66'}
+{'loss': '0.03498', 'grad_norm': '1.039', 'learning_rate': '3.562e-05', 'epoch': '3.854'}
+{'loss': '0.02307', 'grad_norm': '0.289', 'learning_rate': '3.035e-05', 'epoch': '4.039'}
+{'loss': '0.02009', 'grad_norm': '0.7404', 'learning_rate': '2.532e-05', 'epoch': '4.233'}
+{'loss': '0.02013', 'grad_norm': '0.6096', 'learning_rate': '2.061e-05', 'epoch': '4.427'}
+{'loss': '0.0123', 'grad_norm': '0.7096', 'learning_rate': '1.627e-05', 'epoch': '4.621'}
+
+  0%|          | 0/23 [00:00<?, ?it/s][A
+  9%|▊         | 2/23 [00:00<00:01, 10.91it/s][A
+ 17%|█▋        | 4/23 [00:00<00:02,  6.66it/s][A
+ 22%|██▏       | 5/23 [00:00<00:02,  6.15it/s][A
+ 26%|██▌       | 6/23 [00:00<00:02,  5.75it/s][A
+ 30%|███       | 7/23 [00:01<00:02,  5.36it/s][A
+ 35%|███▍      | 8/23 [00:01<00:02,  5.25it/s][A
+ 39%|███▉      | 9/23 [00:01<00:02,  5.38it/s][A
+ 43%|████▎     | 10/23 [00:01<00:02,  5.40it/s][A
+ 48%|████▊     | 11/23 [00:01<00:02,  5.42it/s][A
+ 52%|█████▏    | 12/23 [00:02<00:01,  5.66it/s][A
+ 57%|█████▋    | 13/23 [00:02<00:01,  5.85it/s][A
+ 61%|██████    | 14/23 [00:02<00:01,  6.16it/s][A
+ 65%|██████▌   | 15/23 [00:02<00:01,  6.30it/s][A
+ 70%|██████▉   | 16/23 [00:02<00:01,  6.32it/s][A
+ 74%|███████▍  | 17/23 [00:02<00:00,  6.40it/s][A
+ 78%|███████▊  | 18/23 [00:02<00:00,  6.48it/s][A
+ 83%|████████▎ | 19/23 [00:03<00:00,  6.53it/s][A
+ 87%|████████▋ | 20/23 [00:03<00:00,  6.36it/s][A
+ 91%|█████████▏| 21/23 [00:03<00:00,  6.45it/s][A
+ 96%|█████████▌| 22/23 [00:03<00:00,  6.42it/s][A
+100%|██████████| 23/23 [00:03<00:00,  6.49it/s][A                                                 
+                                               [A 77%|███████▋  | 120/156 [05:30<01:40,  2.78s/it]
+100%|██████████| 23/23 [00:03<00:00,  6.49it/s][A
+                                               [A 78%|███████▊  | 121/156 [05:33<02:18,  3.96s/it] 78%|███████▊  | 122/156 [05:35<02:01,  3.58s/it] 79%|███████▉  | 123/156 [05:38<01:50,  3.33s/it] 79%|███████▉  | 124/156 [05:41<01:42,  3.20s/it] 80%|████████  | 125/156 [05:44<01:35,  3.08s/it]                                                  80%|████████  | 125/156 [05:44<01:35,  3.08s/it] 81%|████████  | 126/156 [05:47<01:30,  3.01s/it] 81%|████████▏ | 127/156 [05:50<01:25,  2.96s/it] 82%|████████▏ | 128/156 [05:52<01:21,  2.89s/it] 83%|████████▎ | 129/156 [05:55<01:17,  2.86s/it] 83%|████████▎ | 130/156 [05:57<01:08,  2.64s/it]                                                  83%|████████▎ | 130/156 [05:57<01:08,  2.64s/it] 84%|████████▍ | 131/156 [06:00<01:06,  2.67s/it] 85%|████████▍ | 132/156 [06:03<01:04,  2.68s/it] 85%|████████▌ | 133/156 [06:06<01:03,  2.74s/it] 86%|████████▌ | 134/156 [06:08<01:00,  2.75s/it] 87%|████████▋ | 135/156 [06:11<00:57,  2.73s/it]                                                  87%|████████▋ | 135/156 [06:11<00:57,  2.73s/it] 87%|████████▋ | 136/156 [06:14<00:53,  2.68s/it] 88%|████████▊ | 137/156 [06:16<00:51,  2.70s/it] 88%|████████▊ | 138/156 [06:19<00:48,  2.70s/it] 89%|████████▉ | 139/156 [06:22<00:46,  2.71s/it] 90%|████████▉ | 140/156 [06:24<00:43,  2.69s/it]                                                  90%|████████▉ | 140/156 [06:24<00:43,  2.69s/it] 90%|█████████ | 141/156 [06:27<00:40,  2.71s/it] 91%|█████████ | 142/156 [06:30<00:37,  2.67s/it] 92%|█████████▏| 143/156 [06:32<00:34,  2.66s/it] 92%|█████████▏| 144/156 [06:35<00:31,  2.65s/it] 93%|█████████▎| 145/156 [06:37<00:28,  2.61s/it]                                                  93%|█████████▎| 145/156 [06:37<00:28,  2.61s/it] 94%|█████████▎| 146/156 [06:40<00:26,  2.61s/it] 94%|█████████▍| 147/156 [06:43<00:23,  2.61s/it] 95%|█████████▍| 148/156 [06:45<00:20,  2.59s/it] 96%|█████████▌| 149/156 [06:48<00:17,  2.57s/it] 96%|█████████▌| 150/156 [06:50<00:15,  2.57s/it]                                                  96%|█████████▌| 150/156 [06:50<00:15,  2.57s/it] 97%|█████████▋| 151/156 [06:53<00:12,  2.55s/it] 97%|█████████▋| 152/156 [06:55<00:10,  2.53s/it] 98%|█████████▊| 153/156 [06:58<00:07,  2.51s/it] 99%|█████████▊| 154/156 [07:00<00:05,  2.52s/it] 99%|█████████▉| 155/156 [07:03<00:02,  2.51s/it]                                                  99%|█████████▉| 155/156 [07:03<00:02,  2.51s/it]100%|██████████| 156/156 [07:05<00:00,  2.32s/it][INFO|trainer.py:2668] 2026-11-25 20:57:31,319 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2670] 2026-11-25 20:57:31,319 >>   Num examples = 23
+[INFO|trainer.py:2673] 2026-11-25 20:57:31,319 >>   Batch size = 1
+{'eval_loss': '0.03252', 'eval_runtime': '3.959', 'eval_samples_per_second': '5.809', 'eval_steps_per_second': '5.809', 'epoch': '4.621'}
+{'loss': '0.01469', 'grad_norm': '0.9074', 'learning_rate': '1.235e-05', 'epoch': '4.816'}
+{'loss': '0.0119', 'grad_norm': '0.5298', 'learning_rate': '8.9e-06', 'epoch': '5'}
+{'loss': '0.01207', 'grad_norm': '0.2204', 'learning_rate': '5.97e-06', 'epoch': '5.194'}
+{'loss': '0.008284', 'grad_norm': '0.1557', 'learning_rate': '3.594e-06', 'epoch': '5.388'}
+{'loss': '0.007585', 'grad_norm': '0.2149', 'learning_rate': '1.802e-06', 'epoch': '5.583'}
+{'loss': '0.009826', 'grad_norm': '0.3524', 'learning_rate': '6.156e-07', 'epoch': '5.777'}
+{'loss': '0.00777', 'grad_norm': '0.1766', 'learning_rate': '5.035e-08', 'epoch': '5.971'}
+
+  0%|          | 0/23 [00:00<?, ?it/s][A
+  9%|▊         | 2/23 [00:00<00:01, 13.16it/s][A
+ 17%|█▋        | 4/23 [00:00<00:02,  8.45it/s][A
+ 22%|██▏       | 5/23 [00:00<00:02,  7.79it/s][A
+ 26%|██▌       | 6/23 [00:00<00:02,  7.39it/s][A
+ 30%|███       | 7/23 [00:00<00:02,  7.13it/s][A
+ 35%|███▍      | 8/23 [00:01<00:02,  6.95it/s][A
+ 39%|███▉      | 9/23 [00:01<00:02,  6.95it/s][A
+ 43%|████▎     | 10/23 [00:01<00:01,  6.84it/s][A
+ 48%|████▊     | 11/23 [00:01<00:01,  6.76it/s][A
+ 52%|█████▏    | 12/23 [00:01<00:01,  6.81it/s][A
+ 57%|█████▋    | 13/23 [00:01<00:01,  6.74it/s][A
+ 61%|██████    | 14/23 [00:01<00:01,  6.69it/s][A
+ 65%|██████▌   | 15/23 [00:02<00:01,  6.55it/s][A
+ 70%|██████▉   | 16/23 [00:02<00:01,  6.26it/s][A
+ 74%|███████▍  | 17/23 [00:02<00:00,  6.36it/s][A
+ 78%|███████▊  | 18/23 [00:02<00:00,  6.42it/s][A
+ 83%|████████▎ | 19/23 [00:02<00:00,  6.57it/s][A
+ 87%|████████▋ | 20/23 [00:02<00:00,  6.57it/s][A
+ 91%|█████████▏| 21/23 [00:03<00:00,  6.57it/s][A
+ 96%|█████████▌| 22/23 [00:03<00:00,  6.68it/s][A
+100%|██████████| 23/23 [00:03<00:00,  6.65it/s][A                                                 
+                                               [A100%|██████████| 156/156 [07:08<00:00,  2.32s/it]
+100%|██████████| 23/23 [00:03<00:00,  6.65it/s][A
+                                               [A[INFO|trainer.py:3815] 2026-11-25 20:57:34,823 >> Saving model checkpoint to E:/work/test4/output/company-policy-lora-v3-repro\checkpoint-156
+[INFO|configuration_utils.py:769] 2026-11-25 20:57:34,855 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 20:57:34,863 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|tokenization_utils_base.py:3278] 2026-11-25 20:57:34,999 >> chat template saved in E:/work/test4/output/company-policy-lora-v3-repro\checkpoint-156\chat_template.jinja
+[INFO|tokenization_utils_base.py:2111] 2026-11-25 20:57:34,999 >> tokenizer config file saved in E:/work/test4/output/company-policy-lora-v3-repro\checkpoint-156\tokenizer_config.json
+[INFO|trainer.py:1823] 2026-11-25 20:57:35,511 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+                                                 100%|██████████| 156/156 [07:09<00:00,  2.32s/it]100%|██████████| 156/156 [07:09<00:00,  2.75s/it]
+[INFO|trainer.py:3815] 2026-11-25 20:57:35,519 >> Saving model checkpoint to E:/work/test4/output/company-policy-lora-v3-repro
+[INFO|configuration_utils.py:769] 2026-11-25 20:57:35,543 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 20:57:35,551 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|tokenization_utils_base.py:3278] 2026-11-25 20:57:35,663 >> chat template saved in E:/work/test4/output/company-policy-lora-v3-repro\chat_template.jinja
+[INFO|tokenization_utils_base.py:2111] 2026-11-25 20:57:35,663 >> tokenizer config file saved in E:/work/test4/output/company-policy-lora-v3-repro\tokenizer_config.json
+{'eval_loss': '0.02935', 'eval_runtime': '3.504', 'eval_samples_per_second': '6.564', 'eval_steps_per_second': '6.564', 'epoch': '6'}
+{'train_runtime': '429.4', 'train_samples_per_second': '2.879', 'train_steps_per_second': '0.363', 'train_loss': '0.4315', 'epoch': '6'}
+***** train metrics *****
+  epoch                    =        6.0
+  total_flos               =   234098GF
+  train_loss               =     0.4315
+  train_runtime            = 0:07:09.36
+  train_samples_per_second =      2.879
+  train_steps_per_second   =      0.363
+Figure saved at: E:/work/test4/output/company-policy-lora-v3-repro\training_loss.png
+Figure saved at: E:/work/test4/output/company-policy-lora-v3-repro\training_eval_loss.png
+[WARNING|2026-11-25 20:57:36] llamafactory.extras.ploting:149 >> No metric eval_accuracy to plot.
+[INFO|trainer.py:2668] 2026-11-25 20:57:36,167 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2670] 2026-11-25 20:57:36,167 >>   Num examples = 23
+[INFO|trainer.py:2673] 2026-11-25 20:57:36,167 >>   Batch size = 1
+  0%|          | 0/23 [00:00<?, ?it/s]  9%|▊         | 2/23 [00:00<00:01, 12.50it/s] 17%|█▋        | 4/23 [00:00<00:02,  7.46it/s] 22%|██▏       | 5/23 [00:00<00:02,  7.30it/s] 26%|██▌       | 6/23 [00:00<00:02,  7.07it/s] 30%|███       | 7/23 [00:00<00:02,  6.92it/s] 35%|███▍      | 8/23 [00:01<00:02,  6.81it/s] 39%|███▉      | 9/23 [00:01<00:02,  6.85it/s] 43%|████▎     | 10/23 [00:01<00:01,  6.66it/s] 48%|████▊     | 11/23 [00:01<00:01,  6.74it/s] 52%|█████▏    | 12/23 [00:01<00:01,  6.69it/s] 57%|█████▋    | 13/23 [00:01<00:01,  6.55it/s] 61%|██████    | 14/23 [00:02<00:01,  6.46it/s] 65%|██████▌   | 15/23 [00:02<00:01,  6.50it/s] 70%|██████▉   | 16/23 [00:02<00:01,  6.52it/s] 74%|███████▍  | 17/23 [00:02<00:00,  6.54it/s] 78%|███████▊  | 18/23 [00:02<00:00,  6.55it/s] 83%|████████▎ | 19/23 [00:02<00:00,  6.56it/s] 87%|████████▋ | 20/23 [00:02<00:00,  6.57it/s] 91%|█████████▏| 21/23 [00:03<00:00,  6.57it/s] 96%|█████████▌| 22/23 [00:03<00:00,  6.57it/s]100%|██████████| 23/23 [00:03<00:00,  6.68it/s]100%|██████████| 23/23 [00:03<00:00,  6.80it/s]
+[INFO|modelcard.py:263] 2026-11-25 20:57:39,742 >> Dropping the following result as it does not have all the necessary fields:
+{'task': {'name': 'Causal Language Modeling', 'type': 'text-generation'}}
+***** eval metrics *****
+  epoch                   =        6.0
+  eval_loss               =     0.0293
+  eval_runtime            = 0:00:03.57
+  eval_samples_per_second =      6.432
+  eval_steps_per_second   =      6.432

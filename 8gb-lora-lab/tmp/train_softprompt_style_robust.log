@@ -1,0 +1,34 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6635.11it/s]
+可训练参数: 262144（256×1024，随机初始化）
+数据 80 行 = 训练 72 + 验证 8；前置领域样本 277 条
+epoch 1/30  train_loss 5.8289  val_loss 4.5431  (33s)
+epoch 2/30  train_loss 4.6677  val_loss 4.0557  (71s)
+epoch 3/30  train_loss 4.2252  val_loss 3.7914  (103s)
+epoch 4/30  train_loss 3.9828  val_loss 3.6658  (139s)
+epoch 5/30  train_loss 3.8686  val_loss 3.5984  (175s)
+epoch 6/30  train_loss 3.7882  val_loss 3.5945  (214s)
+epoch 7/30  train_loss 3.7202  val_loss 3.5742  (249s)
+epoch 8/30  train_loss 3.6555  val_loss 3.5510  (284s)
+epoch 9/30  train_loss 3.6323  val_loss 3.5579  (323s)
+epoch 10/30  train_loss 3.5338  val_loss 3.5747  (361s)
+epoch 11/30  train_loss 3.4908  val_loss 3.5532  (398s)
+epoch 12/30  train_loss 3.4288  val_loss 3.5626  (437s)
+epoch 13/30  train_loss 3.3813  val_loss 3.5829  (465s)
+epoch 14/30  train_loss 3.3239  val_loss 3.5542  (500s)
+epoch 15/30  train_loss 3.2951  val_loss 3.5481  (541s)
+epoch 16/30  train_loss 3.2028  val_loss 3.5230  (579s)
+epoch 17/30  train_loss 3.1409  val_loss 3.5788  (609s)
+epoch 18/30  train_loss 3.1438  val_loss 3.5348  (649s)
+epoch 19/30  train_loss 3.0495  val_loss 3.6648  (691s)
+epoch 20/30  train_loss 2.9929  val_loss 3.5765  (734s)
+epoch 21/30  train_loss 2.9606  val_loss 3.6320  (768s)
+epoch 22/30  train_loss 2.8924  val_loss 3.7629  (804s)
+epoch 23/30  train_loss 2.8923  val_loss 3.6695  (849s)
+epoch 24/30  train_loss 2.8411  val_loss 3.7541  (888s)
+epoch 25/30  train_loss 2.7520  val_loss 3.6727  (921s)
+epoch 26/30  train_loss 2.7395  val_loss 3.8360  (963s)
+epoch 27/30  train_loss 2.7385  val_loss 3.7304  (1004s)
+epoch 28/30  train_loss 2.6708  val_loss 3.6961  (1062s)
+epoch 29/30  train_loss 2.5839  val_loss 3.7928  (1112s)
+epoch 30/30  train_loss 2.5995  val_loss 3.7185  (1166s)
+已保存 output\style-softprompt-robust\prompt_embeddings.safetensors  总耗时 1166s

@@ -1,0 +1,19 @@
+PCIe: gen3 x16（理论 15.75 GB/s）  RAM 64GB  VRAM 8GB
+模型: 26B ~2-bit = 7.26 GB / 64 专家 × 113.4 MB；每 token 活跃 8 个 = 0.91 GB
+
+H2D pageable :   5.0 GB/s
+H2D pinned   :  12.2 GB/s
+
+专家库分配: 7.3 GB (pageable) 于 0.0s（RAM 63.9GB 装得下）
+
+场景A 全卸载（每 token 全拷 0.91 GB）:  187.5 ms/token →   5.3 tok/s
+场景B 热缓存 LRU(40/64) + Zipf: 命中率 90.3%，平均 miss 拷贝    88 MB/token →  25.5 ms/token →  36.2 tok/s
+场景C 全驻显存（0.91 GB 纯读）      :    2.1 ms/token →   477 tok/s  [实际塞不下，参考上限]
+
+============================================================
+ 26B ~2-bit MoE 在「8GB 显存 + 64GB 内存 + PCIe3 x16」上的三档:
+   全卸载（每次换页）    ~  5.3 tok/s
+   热缓存 LRU + Zipf     ~ 36.2 tok/s   （命中率 90%）
+   全驻显存（不可能）    ~  477 tok/s
+ 墙在哪里: H2D 5.0 GB/s(pageable) / 12.2(pinned) vs 显存 448
+============================================================

@@ -1,0 +1,4 @@
+A 4B/4lane        0.32 ms    130.3 GB/s  err 4.7e-04
+B uint4/block     1.36 ms     30.9 GB/s  err 7.7e-04
+C 2B/8lane        0.26 ms    160.5 GB/s  err 4.7e-04
+D C+float4x       0.20 ms    213.9 GB/s  err 4.8e-04

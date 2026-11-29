@@ -1,0 +1,544 @@
+[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+[INFO|2026-11-25 09:36:13] llamafactory.hparams.parser:523 >> Process rank: 0, world size: 1, device: cuda:0, distributed training: False, compute dtype: torch.bfloat16
+[INFO|configuration_utils.py:769] 2026-11-25 09:36:13,671 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 09:36:13,680 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-25 09:36:14,502 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 09:36:14,504 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:769] 2026-11-25 09:36:14,505 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 09:36:14,507 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|2026-11-25 09:36:15] llamafactory.data.loader:144 >> Loading dataset company_policy_sft.json...
+Converting format of dataset:   0%|          | 0/264 [00:00<?, ? examples/s]Converting format of dataset: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 264/264 [00:00<00:00, 7807.26 examples/s]
+Running tokenizer on dataset:   0%|          | 0/237 [00:00<?, ? examples/s]Running tokenizer on dataset: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 237/237 [00:00<00:00, 1843.14 examples/s]Running tokenizer on dataset: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 237/237 [00:00<00:00, 1784.31 examples/s]
+training example:
+input_ids:
+[151644, 872, 198, 104388, 73670, 100242, 101437, 99436, 11319, 151645, 198, 151644, 77091, 198, 100345, 26940, 101903, 108750, 25067, 12881, 99838, 99436, 10429, 9909, 29437, 24, 38989, 48272, 101903, 102076, 104028, 99838, 99436, 16, 18, 35727, 9909, 95312, 102992, 99838, 99436, 18, 35727, 81217, 73218, 105085, 99436, 16, 15, 35727, 48272, 100360, 18493, 106576, 104388, 33477, 33447, 16, 106069, 106856, 37029, 1773, 151645, 198]
+inputs:
+<|im_start|>user
+½á»é¿ÉÒÔĞİ¼¸Ìì¼Ù£¿<|im_end|>
+<|im_start|>assistant
+¸ù¾İ¡¶Ô±¹¤ÊÖ²á¡·¡¸»é¼Ù¡¹£¨µÚ9Ìõ£©£¬Ô±¹¤ÒÀ·¨ÏíÊÜ»é¼Ù13Ìì£¨º¬·¨¶¨»é¼Ù3Ìì¼°¹«Ë¾¸£Àû¼Ù10Ìì£©£¬ĞëÔÚÁìÈ¡½á»éÖ¤ºó1ÄêÄÚÒ»´ÎĞÔÊ¹ÓÃ¡£<|im_end|>
+
+label_ids:
+[-100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, 100345, 26940, 101903, 108750, 25067, 12881, 99838, 99436, 10429, 9909, 29437, 24, 38989, 48272, 101903, 102076, 104028, 99838, 99436, 16, 18, 35727, 9909, 95312, 102992, 99838, 99436, 18, 35727, 81217, 73218, 105085, 99436, 16, 15, 35727, 48272, 100360, 18493, 106576, 104388, 33477, 33447, 16, 106069, 106856, 37029, 1773, 151645, 198]
+labels:
+¸ù¾İ¡¶Ô±¹¤ÊÖ²á¡·¡¸»é¼Ù¡¹£¨µÚ9Ìõ£©£¬Ô±¹¤ÒÀ·¨ÏíÊÜ»é¼Ù13Ìì£¨º¬·¨¶¨»é¼Ù3Ìì¼°¹«Ë¾¸£Àû¼Ù10Ìì£©£¬ĞëÔÚÁìÈ¡½á»éÖ¤ºó1ÄêÄÚÒ»´ÎĞÔÊ¹ÓÃ¡£<|im_end|>
+
+Running tokenizer on dataset:   0%|          | 0/27 [00:00<?, ? examples/s]Running tokenizer on dataset: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 27/27 [00:00<00:00, 1346.55 examples/s]
+[INFO|configuration_utils.py:769] 2026-11-25 09:36:20,112 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 09:36:20,114 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+eval example:
+input_ids:
+[151644, 872, 198, 100522, 51232, 99436, 105555, 100242, 11319, 151645, 198, 151644, 77091, 198, 100345, 26940, 101903, 108750, 25067, 12881, 51232, 99436, 57218, 100522, 51232, 99436, 10429, 9909, 29437, 16, 15, 38989, 48272, 57750, 101156, 102076, 104028, 51232, 99436, 16, 20, 23, 35727, 9909, 95312, 102992, 24, 23, 35727, 81217, 104463, 99436, 21, 15, 35727, 7552, 24968, 70108, 101156, 104028, 100522, 51232, 99436, 16, 20, 35727, 3837, 100360, 18493, 115140, 99426, 105551, 16, 112579, 100242, 46306, 1773, 151645, 198]
+inputs:
+<|im_start|>user
+Åã²ú¼ÙÊ²Ã´Ê±ºòĞİ£¿<|im_end|>
+<|im_start|>assistant
+¸ù¾İ¡¶Ô±¹¤ÊÖ²á¡·¡¸²ú¼ÙÓëÅã²ú¼Ù¡¹£¨µÚ10Ìõ£©£¬Å®Ö°¹¤ÒÀ·¨ÏíÊÜ²ú¼Ù158Ìì£¨º¬·¨¶¨98Ìì¼°½±Àø¼Ù60Ìì£©£»ÄĞÖ°¹¤ÏíÊÜÅã²ú¼Ù15Ìì£¬ĞëÔÚÅäÅ¼Éú²úÇ°ºó1¸öÔÂÄÚĞİÍê¡£<|im_end|>
+
+label_ids:
+[-100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, 100345, 26940, 101903, 108750, 25067, 12881, 51232, 99436, 57218, 100522, 51232, 99436, 10429, 9909, 29437, 16, 15, 38989, 48272, 57750, 101156, 102076, 104028, 51232, 99436, 16, 20, 23, 35727, 9909, 95312, 102992, 24, 23, 35727, 81217, 104463, 99436, 21, 15, 35727, 7552, 24968, 70108, 101156, 104028, 100522, 51232, 99436, 16, 20, 35727, 3837, 100360, 18493, 115140, 99426, 105551, 16, 112579, 100242, 46306, 1773, 151645, 198]
+labels:
+¸ù¾İ¡¶Ô±¹¤ÊÖ²á¡·¡¸²ú¼ÙÓëÅã²ú¼Ù¡¹£¨µÚ10Ìõ£©£¬Å®Ö°¹¤ÒÀ·¨ÏíÊÜ²ú¼Ù158Ìì£¨º¬·¨¶¨98Ìì¼°½±Àø¼Ù60Ìì£©£»ÄĞÖ°¹¤ÏíÊÜÅã²ú¼Ù15Ìì£¬ĞëÔÚÅäÅ¼Éú²úÇ°ºó1¸öÔÂÄÚĞİÍê¡£<|im_end|>
+
+[INFO|2026-11-25 09:36:20] llamafactory.model.model_utils.kv_cache:144 >> KV cache is disabled during training.
+[INFO|modeling_utils.py:748] 2026-11-25 09:36:21,130 >> loading weights file E:/work/test4/models/Qwen3-0.6B\model.safetensors
+[INFO|modeling_utils.py:821] 2026-11-25 09:36:21,130 >> Will use dtype=torch.bfloat16 as defined in model's config object
+[INFO|configuration_utils.py:1027] 2026-11-25 09:36:21,131 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": false
+}
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<01:21,  3.79it/s]Loading weights:   1%|          | 2/311 [00:00<01:16,  4.03it/s]Loading weights:  15%|¨€¨„        | 48/311 [00:00<00:02, 119.11it/s]Loading weights:  30%|¨€¨€¨       | 93/311 [00:00<00:01, 206.45it/s]Loading weights:  47%|¨€¨€¨€¨€¨ƒ     | 146/311 [00:00<00:00, 293.95it/s]Loading weights:  66%|¨€¨€¨€¨€¨€¨€¨„   | 204/311 [00:00<00:00, 372.67it/s]Loading weights:  83%|¨€¨€¨€¨€¨€¨€¨€¨€¨† | 258/311 [00:01<00:00, 419.78it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 311/311 [00:01<00:00, 450.61it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 311/311 [00:01<00:00, 280.93it/s]
+[INFO|configuration_utils.py:978] 2026-11-25 09:36:22,544 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\generation_config.json
+[INFO|configuration_utils.py:1027] 2026-11-25 09:36:22,545 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.95
+}
+
+[INFO|dynamic_module_utils.py:406] 2026-11-25 09:36:22,545 >> Could not locate the custom_generate/generate.py inside E:/work/test4/models/Qwen3-0.6B.
+[INFO|2026-11-25 09:36:22] llamafactory.model.model_utils.checkpointing:144 >> Gradient checkpointing enabled.
+[INFO|2026-11-25 09:36:22] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.
+[INFO|2026-11-25 09:36:22] llamafactory.model.adapter:144 >> Upcasting trainable params to float32.
+[INFO|2026-11-25 09:36:22] llamafactory.model.adapter:144 >> Fine-tuning method: LoRA
+[INFO|2026-11-25 09:36:22] llamafactory.model.model_utils.misc:144 >> Found linear modules: o_proj,q_proj,down_proj,k_proj,v_proj,gate_proj,up_proj
+[INFO|2026-11-25 09:36:23] llamafactory.model.loader:144 >> trainable params: 20,185,088 || all params: 616,235,008 || trainable%: 3.2756
+[INFO|trainer.py:680] 2026-11-25 09:36:23,330 >> max_steps is given, it will override any value given in num_train_epochs
+[WARNING|trainer_utils.py:1238] 2026-11-25 09:36:23,338 >> The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+[INFO|trainer.py:1469] 2026-11-25 09:36:23,682 >> ***** Running training *****
+[INFO|trainer.py:1470] 2026-11-25 09:36:23,682 >>   Num examples = 237
+[INFO|trainer.py:1471] 2026-11-25 09:36:23,682 >>   Num Epochs = 1
+[INFO|trainer.py:1472] 2026-11-25 09:36:23,682 >>   Num update steps per epoch = 30
+[INFO|trainer.py:1473] 2026-11-25 09:36:23,682 >>   Instantaneous batch size per device = 2
+[INFO|trainer.py:1476] 2026-11-25 09:36:23,682 >>   Total train batch size (w. parallel, distributed & accumulation) = 8
+[INFO|trainer.py:1477] 2026-11-25 09:36:23,682 >>   Gradient Accumulation steps = 4
+[INFO|trainer.py:1478] 2026-11-25 09:36:23,682 >>   Total optimization steps = 30
+[INFO|trainer.py:1479] 2026-11-25 09:36:23,686 >>   Number of trainable parameters = 20,185,088
+  0%|          | 0/30 [00:00<?, ?it/s]  3%|¨†         | 1/30 [00:03<01:34,  3.27s/it]  7%|¨ƒ         | 2/30 [00:05<01:19,  2.85s/it] 10%|¨€         | 3/30 [00:08<01:13,  2.71s/it] 13%|¨€¨†        | 4/30 [00:10<01:09,  2.67s/it] 17%|¨€¨ƒ        | 5/30 [00:13<01:08,  2.73s/it]                                               17%|¨€¨ƒ        | 5/30 [00:13<01:08,  2.73s/it] 20%|¨€¨€        | 6/30 [00:16<01:04,  2.70s/it] 23%|¨€¨€¨†       | 7/30 [00:19<01:01,  2.66s/it] 27%|¨€¨€¨ƒ       | 8/30 [00:21<00:57,  2.64s/it] 30%|¨€¨€¨€       | 9/30 [00:24<00:54,  2.62s/it] 33%|¨€¨€¨€¨†      | 10/30 [00:26<00:52,  2.61s/it]                                                33%|¨€¨€¨€¨†      | 10/30 [00:26<00:52,  2.61s/it] 37%|¨€¨€¨€¨ƒ      | 11/30 [00:29<00:49,  2.61s/it] 40%|¨€¨€¨€¨€      | 12/30 [00:32<00:47,  2.63s/it] 43%|¨€¨€¨€¨€¨†     | 13/30 [00:34<00:44,  2.60s/it] 47%|¨€¨€¨€¨€¨ƒ     | 14/30 [00:37<00:42,  2.63s/it] 50%|¨€¨€¨€¨€¨€     | 15/30 [00:39<00:39,  2.63s/it]                                                50%|¨€¨€¨€¨€¨€     | 15/30 [00:39<00:39,  2.63s/it] 53%|¨€¨€¨€¨€¨€¨†    | 16/30 [00:42<00:36,  2.62s/it] 57%|¨€¨€¨€¨€¨€¨ƒ    | 17/30 [00:45<00:34,  2.62s/it] 60%|¨€¨€¨€¨€¨€¨€    | 18/30 [00:47<00:31,  2.67s/it] 63%|¨€¨€¨€¨€¨€¨€¨†   | 19/30 [00:50<00:29,  2.64s/it] 67%|¨€¨€¨€¨€¨€¨€¨ƒ   | 20/30 [00:53<00:26,  2.67s/it]                                                67%|¨€¨€¨€¨€¨€¨€¨ƒ   | 20/30 [00:53<00:26,  2.67s/it] 70%|¨€¨€¨€¨€¨€¨€¨€   | 21/30 [00:55<00:23,  2.67s/it] 73%|¨€¨€¨€¨€¨€¨€¨€¨†  | 22/30 [00:58<00:21,  2.67s/it] 77%|¨€¨€¨€¨€¨€¨€¨€¨ƒ  | 23/30 [01:01<00:18,  2.65s/it] 80%|¨€¨€¨€¨€¨€¨€¨€¨€  | 24/30 [01:03<00:15,  2.63s/it] 83%|¨€¨€¨€¨€¨€¨€¨€¨€¨† | 25/30 [01:06<00:13,  2.61s/it]                                                83%|¨€¨€¨€¨€¨€¨€¨€¨€¨† | 25/30 [01:06<00:13,  2.61s/it] 87%|¨€¨€¨€¨€¨€¨€¨€¨€¨ƒ | 26/30 [01:08<00:10,  2.61s/it] 90%|¨€¨€¨€¨€¨€¨€¨€¨€¨€ | 27/30 [01:11<00:07,  2.66s/it] 93%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨†| 28/30 [01:14<00:05,  2.68s/it] 97%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨ƒ| 29/30 [01:17<00:02,  2.68s/it]100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 30/30 [01:19<00:00,  2.50s/it]                                               100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 30/30 [01:19<00:00,  2.50s/it][INFO|trainer.py:2668] 2026-11-25 09:37:42,916 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2670] 2026-11-25 09:37:42,916 >>   Num examples = 27
+[INFO|trainer.py:2673] 2026-11-25 09:37:42,916 >>   Batch size = 1
+{'loss': '3.086', 'grad_norm': '5.932', 'learning_rate': '9.966e-05', 'epoch': '0.1681'}
+{'loss': '1.706', 'grad_norm': '4.694', 'learning_rate': '8.83e-05', 'epoch': '0.3361'}
+{'loss': '1.188', 'grad_norm': '3.684', 'learning_rate': '6.434e-05', 'epoch': '0.5042'}
+{'loss': '1.034', 'grad_norm': '3.589', 'learning_rate': '3.566e-05', 'epoch': '0.6723'}
+{'loss': '0.8806', 'grad_norm': '2.95', 'learning_rate': '1.17e-05', 'epoch': '0.8403'}
+{'loss': '0.8656', 'grad_norm': '3.76', 'learning_rate': '3.381e-07', 'epoch': '1'}
+
+  0%|          | 0/27 [00:00<?, ?it/s][A
+  7%|¨ƒ         | 2/27 [00:00<00:01, 13.12it/s][A
+ 15%|¨€¨…        | 4/27 [00:00<00:02,  7.68it/s][A
+ 19%|¨€¨‚        | 5/27 [00:00<00:03,  7.12it/s][A
+ 22%|¨€¨€¨‡       | 6/27 [00:00<00:03,  6.95it/s][A
+ 26%|¨€¨€¨„       | 7/27 [00:00<00:02,  6.86it/s][A
+ 30%|¨€¨€¨       | 8/27 [00:01<00:02,  6.79it/s][A
+ 33%|¨€¨€¨€¨†      | 9/27 [00:01<00:02,  6.70it/s][A
+ 37%|¨€¨€¨€¨ƒ      | 10/27 [00:01<00:02,  6.57it/s][A
+ 41%|¨€¨€¨€¨€      | 11/27 [00:01<00:02,  6.55it/s][A
+ 44%|¨€¨€¨€¨€¨…     | 12/27 [00:01<00:02,  6.56it/s][A
+ 48%|¨€¨€¨€¨€¨‚     | 13/27 [00:01<00:02,  6.59it/s][A
+ 52%|¨€¨€¨€¨€¨€¨‡    | 14/27 [00:02<00:01,  6.63it/s][A
+ 56%|¨€¨€¨€¨€¨€¨„    | 15/27 [00:02<00:01,  6.61it/s][A
+ 59%|¨€¨€¨€¨€¨€¨    | 16/27 [00:02<00:01,  6.62it/s][A
+ 63%|¨€¨€¨€¨€¨€¨€¨†   | 17/27 [00:02<00:01,  6.64it/s][A
+ 67%|¨€¨€¨€¨€¨€¨€¨ƒ   | 18/27 [00:02<00:01,  6.63it/s][A
+ 70%|¨€¨€¨€¨€¨€¨€¨€   | 19/27 [00:02<00:01,  6.59it/s][A
+ 74%|¨€¨€¨€¨€¨€¨€¨€¨…  | 20/27 [00:02<00:01,  6.57it/s][A
+ 78%|¨€¨€¨€¨€¨€¨€¨€¨‚  | 21/27 [00:03<00:00,  6.59it/s][A
+ 81%|¨€¨€¨€¨€¨€¨€¨€¨€¨‡ | 22/27 [00:03<00:00,  6.59it/s][A
+ 85%|¨€¨€¨€¨€¨€¨€¨€¨€¨„ | 23/27 [00:03<00:00,  6.59it/s][A
+ 89%|¨€¨€¨€¨€¨€¨€¨€¨€¨ | 24/27 [00:03<00:00,  6.45it/s][A
+ 93%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨†| 25/27 [00:03<00:00,  6.42it/s][A
+ 96%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨ƒ| 26/27 [00:03<00:00,  6.46it/s][A
+100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 27/27 [00:04<00:00,  6.38it/s][A                                               
+                                               [A100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 30/30 [01:23<00:00,  2.50s/it]
+100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 27/27 [00:04<00:00,  6.38it/s][A
+                                               [A[INFO|trainer.py:3815] 2026-11-25 09:37:47,108 >> Saving model checkpoint to E:/work/test4/output/probe-vram\checkpoint-30
+[INFO|configuration_utils.py:769] 2026-11-25 09:37:47,143 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 09:37:47,145 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|tokenization_utils_base.py:3278] 2026-11-25 09:37:47,292 >> chat template saved in E:/work/test4/output/probe-vram\checkpoint-30\chat_template.jinja
+[INFO|tokenization_utils_base.py:2111] 2026-11-25 09:37:47,293 >> tokenizer config file saved in E:/work/test4/output/probe-vram\checkpoint-30\tokenizer_config.json
+[INFO|trainer.py:1823] 2026-11-25 09:37:47,849 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+                                               100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 30/30 [01:24<00:00,  2.50s/it]100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 30/30 [01:24<00:00,  2.81s/it]
+[INFO|trainer.py:3815] 2026-11-25 09:37:47,851 >> Saving model checkpoint to E:/work/test4/output/probe-vram
+[INFO|configuration_utils.py:769] 2026-11-25 09:37:47,884 >> loading configuration file E:/work/test4/models/Qwen3-0.6B\config.json
+[INFO|configuration_utils.py:847] 2026-11-25 09:37:47,886 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.6.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|tokenization_utils_base.py:3278] 2026-11-25 09:37:48,011 >> chat template saved in E:/work/test4/output/probe-vram\chat_template.jinja
+[INFO|tokenization_utils_base.py:2111] 2026-11-25 09:37:48,012 >> tokenizer config file saved in E:/work/test4/output/probe-vram\tokenizer_config.json
+{'eval_loss': '0.9205', 'eval_runtime': '4.195', 'eval_samples_per_second': '6.436', 'eval_steps_per_second': '6.436', 'epoch': '1'}
+{'train_runtime': '84.16', 'train_samples_per_second': '2.852', 'train_steps_per_second': '0.356', 'train_loss': '1.46', 'epoch': '1'}
+***** train metrics *****
+  epoch                    =        1.0
+  total_flos               =    43244GF
+  train_loss               =       1.46
+  train_runtime            = 0:01:24.16
+  train_samples_per_second =      2.852
+  train_steps_per_second   =      0.356
+Figure saved at: E:/work/test4/output/probe-vram\training_loss.png
+Figure saved at: E:/work/test4/output/probe-vram\training_eval_loss.png
+[WARNING|2026-11-25 09:37:48] llamafactory.extras.ploting:149 >> No metric eval_accuracy to plot.
+[INFO|trainer.py:2668] 2026-11-25 09:37:48,467 >> 
+***** Running Evaluation *****
+[INFO|trainer.py:2670] 2026-11-25 09:37:48,467 >>   Num examples = 27
+[INFO|trainer.py:2673] 2026-11-25 09:37:48,467 >>   Batch size = 1
+  0%|          | 0/27 [00:00<?, ?it/s]  7%|¨ƒ         | 2/27 [00:00<00:02, 11.56it/s] 15%|¨€¨…        | 4/27 [00:00<00:03,  7.07it/s] 19%|¨€¨‚        | 5/27 [00:00<00:03,  6.74it/s] 22%|¨€¨€¨‡       | 6/27 [00:00<00:03,  6.60it/s] 26%|¨€¨€¨„       | 7/27 [00:01<00:03,  6.51it/s] 30%|¨€¨€¨       | 8/27 [00:01<00:02,  6.47it/s] 33%|¨€¨€¨€¨†      | 9/27 [00:01<00:02,  6.42it/s] 37%|¨€¨€¨€¨ƒ      | 10/27 [00:01<00:02,  6.40it/s] 41%|¨€¨€¨€¨€      | 11/27 [00:01<00:02,  6.37it/s] 44%|¨€¨€¨€¨€¨…     | 12/27 [00:01<00:02,  6.35it/s] 48%|¨€¨€¨€¨€¨‚     | 13/27 [00:01<00:02,  6.36it/s] 52%|¨€¨€¨€¨€¨€¨‡    | 14/27 [00:02<00:02,  6.38it/s] 56%|¨€¨€¨€¨€¨€¨„    | 15/27 [00:02<00:01,  6.37it/s] 59%|¨€¨€¨€¨€¨€¨    | 16/27 [00:02<00:01,  6.36it/s] 63%|¨€¨€¨€¨€¨€¨€¨†   | 17/27 [00:02<00:01,  6.36it/s] 67%|¨€¨€¨€¨€¨€¨€¨ƒ   | 18/27 [00:02<00:01,  6.06it/s] 70%|¨€¨€¨€¨€¨€¨€¨€   | 19/27 [00:02<00:01,  5.69it/s] 74%|¨€¨€¨€¨€¨€¨€¨€¨…  | 20/27 [00:03<00:01,  5.46it/s] 78%|¨€¨€¨€¨€¨€¨€¨€¨‚  | 21/27 [00:03<00:01,  5.29it/s] 81%|¨€¨€¨€¨€¨€¨€¨€¨€¨‡ | 22/27 [00:03<00:00,  5.22it/s] 85%|¨€¨€¨€¨€¨€¨€¨€¨€¨„ | 23/27 [00:03<00:00,  5.14it/s] 89%|¨€¨€¨€¨€¨€¨€¨€¨€¨ | 24/27 [00:03<00:00,  5.03it/s] 93%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨†| 25/27 [00:04<00:00,  4.96it/s] 96%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨ƒ| 26/27 [00:04<00:00,  4.86it/s]100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 27/27 [00:04<00:00,  4.85it/s]100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 27/27 [00:04<00:00,  5.85it/s]
+[INFO|modelcard.py:263] 2026-11-25 09:37:53,268 >> Dropping the following result as it does not have all the necessary fields:
+{'task': {'name': 'Causal Language Modeling', 'type': 'text-generation'}}
+***** eval metrics *****
+  epoch                   =        1.0
+  eval_loss               =     0.9205
+  eval_runtime            = 0:00:04.80
+  eval_samples_per_second =      5.623
+  eval_steps_per_second   =      5.623

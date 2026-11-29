@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1e222a; }
+.wrap { padding: 22px 26px 24px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f57; } .yel { background: #febc2e; } .grn { background: #28c840; }
+.tag { margin-left: 8px; color: #8b94a6; font: 13px Consolas, 'Microsoft YaHei', monospace; }
+pre { color: #e7e9ee; font: 16.5px/27px Consolas, 'Microsoft YaHei', monospace; white-space: pre; }
+.k { color: #9cdcfe; font-weight: bold; } .s { color: #e8b86d; } .c { color: #77b07a; } .dim { color: #768399; }
+</style></head>
+<body><div class="wrap">
+  <div class="bar">
+    <div class="dot red"></div><div class="dot yel"></div><div class="dot grn"></div>
+    <div class="tag"><b>build_dataset_vl.py：口径写进断言，跑不过就不出数据</b></div>
+  </div>
+  <pre><span class="k">assert</span> len(train_flat) == <span class="s">20</span> == len(set(train_flat))   <span class="c"># 训练图恰好 20 张唯一图</span>
+<span class="k">assert</span> <span class="k">not</span> set(train_flat) &amp; set(eval_flat)            <span class="c"># 训练 / 评测零泄漏</span>
+<span class="k">assert</span> q <span class="k">not in</span> train_qs                               <span class="c"># 评测问法与训练逐字不重复</span>
+
+<span class="dim">"20 张图片"指训练图；评测那 30 张是数据集官方留出的考卷——口径先写死，免得评论区问</span></pre>
+</div></body></html>

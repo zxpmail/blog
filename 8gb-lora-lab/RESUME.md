@@ -1,0 +1,202 @@
+# Qwen3-0.6B LoRA 微调环境（2026-11-25 已搭建完成 ✅）
+
+## 当前状态：全流程跑通
+
+- venv（Python 3.12）
+- **torch 2.9.1+cu128 / torchvision 0.24.1+cu128 / torchaudio 2.9.1+cu128**（CUDA 12.8，RTX 3070 Laptop 8GB 可用）
+- LLaMA-Factory 0.9.5（transformers 5.6.0、peft 0.18.1、trl 0.24.0、datasets 4.0.0、accelerate 1.11.0）
+- 基座模型：`models/Qwen3-0.6B/`（1.5GB）
+- 数据：`data/demo_sft.json`（30 条演示数据）、`data/dataset_info.json`
+- 配置：`qwen3-0.6b-lora.yaml`；启动：`train.bat`（双击）/ `train.sh`
+
+**冒烟训练**（`./train.sh max_steps=20`）：train_loss 1.487，eval_loss 1.606，46s
+**正式训练**（`./train.sh`，3 epoch / 12 步）：train_loss 1.761，eval_loss 1.669，29s
+产物：`output/qwen3-0.6b-lora/`（adapter_model.safetensors 41MB、loss 曲线 PNG）
+
+## 真实任务实验：公司制度问答（2026-11-25）
+
+- 数据：`data/company_policy.md`（虚构员工手册，29 条制度）→ `scripts/build_dataset.py` 生成
+  `data/company_policy_sft.json`（**264 条 = 192 制度问答 + 72 负样本**，9:1 切分）；
+  评测集 `data/eval_questions.json`（20 道新问法 = 17 制度内 + 3 制度外拒答）
+- 配置：`company-policy-lora.yaml`（r=32 / alpha=64 / qwen3_nothink / 6 epoch）；
+  启动 `train-policy.sh/.bat`；评测 `scripts/test_chat.py [adapter路径] [报告路径]`
+- **当前最佳 r=32 运行**（文章口径）：180 步 / 8 分 27 秒 / train_loss 0.388 / eval_loss 0.040 /
+  adapter 80,792,456 字节 → `output/company-policy-lora/`；评测 **基座 0/20 → 微调 18/20**
+  → `output/eval_results.txt`。败的两题：9点40 语义边界（引错条款）、装游戏过度拒答
+- **历史轮次**：r=16（229 条 / 156 步 / 40MB / 15/20）→ `output/company-policy-lora-r16/`、
+  `output/eval_results_r16.txt`；迭代路径 1/20（137条）→ 11/20（扩同义问法）→ 16/20（标题在前格式）
+  → 18/20（负样本 12 类）
+- 峰值显存：正式轮 4580 MiB、同配置 30 步探针 4730 MiB（**≈4.6GB**，每 2 秒采样，
+  日志 `tmp/vram.log` / `tmp/vram_probe.log`）
+- ⚠️ Windows 坑：数据集多进程预处理偶发 `WinError 1224`（文件映射锁），
+  加 `preprocessing_num_workers=1` 解决
+
+## 2026-11-26：Atomic Engine 核实 + 搬运实测（第三、六篇收尾）
+
+- **核实**：Atomic Engine 真实存在（`AtomicBot-ai/atomic-engine`，MIT，Developer Preview，llama.cpp 上的 SSD 专家流 + <0.5GB 投机解码）。模型 Inkling 2 Mini：26.4B MoE / 128 专家 / top-8 / 3.4B 唯一激活（循环层使等效 5.4B/token）。**122 tok/s 是 M5 Max 成绩**；"8GB"是**引擎内存预算**不是整机，官方建议 16GB+；8GB 预算下 2-bit ~68 / 4-bit ~42 / 4GB 预算 ~18 tok/s。
+- **实测** `kernels/dense_stream_probe.py`（日志 `tmp/dense_stream.log`）：5.2GB 整块 H2D，pageable **5.1 GB/s = 0.98 tok/s**、pinned **12.4 GB/s = 2.38 tok/s**——和"5.2÷5≈1"对上。本机系统盘是 **SATA SSD**（HEORIADY 1TB），绕缓存顺序读仅 **0.25~0.50 GB/s = 0.05~0.1 tok/s**，比按 NVMe 规格估的 1 tok/s 低一个数量级。
+- **模拟脚本** `kernels/offload_sim.py` 加 `--pageable`（默认 pinned）并修正量化标签：7.26GB ≈ 2.2 bit/参数（IQ2 同档），**不是 Q4**（26B 4-bit 是 16.5GB）。两版重跑：pageable 全卸载 5.3 / 热缓存 36.2，pinned 13.0 / 107.0，全驻 472~477（笔记本时钟抖动）。日志 `tmp/offload_sim{,_pinned}.log` 与正文同源。
+- **文章回写**：第三篇已点名 Atomic Engine 并修正"8GB=引擎预算"口径；第六篇把 122 拆成"搬运 × 投机解码"两笔账，全部数字已同步。
+- 环境提示：gstack 的 `/browse` skill 在本机不存在，核实改用 WebSearch/WebFetch；`E:\work\test4` 的 python 进程退出时偶发卡住（torch teardown），会锁住大文件，必要时 `taskkill`。
+
+## 2026-11-27：四项待办全部完成
+
+1. **第七篇贴图**：fig1~4 已贴进 `zhihu-article-7.md`（图1+图3=第二节、图2=第三节、图4=第四节），checklist 全绿。顺带修了 `scripts/moe_toy_lab.py` 的 `E1_top1` 引用 bug（旧图注释/熵曲线是 top-1 旧数据），重跑后 results.json 与基线 **byte 级一致**，四张图数字与正文逐项对上。
+2. **公众号版 2~7 篇全部完成**：`wechat-article-{2..7}.md` + `assets/wechat/` 新增 13 张图（渲染脚本 `scripts/render_wechat_htmls.py`）。标题/首屏反差/代码转图/卡片图/CTA（训坏/带宽/NVRTC/量化/卸载/训练场）按各篇 checklist 执行；图片引用、CTA、核心数字抽查通过。第 2 篇按其 checklist 做了四块节选版。
+3. **两道错题修复 → 20/20**：数据 264→274（第2条加 5 个"迟到"边界问法、第26条加 5 个"装游戏"问法），fix1 19/20（修好两题、"下午茶"回归）；再加"下午茶"负样本 3 条 → 277 条，**fix2 = 20/20**（基座仍 0/20，eval_loss 0.0211）。产物 `output/company-policy-lora-fix1/`、`-fix2/`、`output/eval_results_fix{1,2}.txt`、`company-policy-lora-fix{1,2}.yaml`（原 18/20 adapter 未动，仍是文章口径）。
+4. **推理验证**：`scripts/verify_inference.py` —— ChatModel+adapter 与 peft `merge_and_unload` 合并模型（`output/merged-policy-model/`）各答 3 道代表题，均 3/3 命中（第2条/第26条/未找到），两路字面一致。坑：合并后裸 prompt 不套 chat template 会胡言乱语，必须 `apply_chat_template(enable_thinking=False)`。
+
+**遗留决策（2026-11-27 已全部处理）**：
+- **20/20 与文章 18/20 口径的冲突**：用户决定**保持 18/20 叙事**，文章 1/2 不回写（18/20 + "两道错题"是当时的诚实边界；20/20/fix2 只作后话）。已核实两篇正文无 20/20/fix2/277 混入，19/20 是过拟合实验的独立数字、口径正确。
+- 第 5 篇"改了五版 vs 六次迭代"：已统一为**"迭代了六版"**（表 6 行：v1/v2/v3/v4a/v4b/v5；memory 与 checklist 均记六次）。`zhihu-article-5.md` §3 开头与 §5 金字塔、`wechat-article-5.md` §3 同步改毕，checklist 标绿。
+- 第 4 篇"七次尝试"：已核实——`%TEMP%\NvidiaLogging\` 恰好 **7 个** `Log.*setup.exe.log`（5 大日志死在 relocate config 后 + 1 个 setup.CFG missing + 1 个二级引擎早退），与正文"七种姿势"吻合，**数字保留**。两篇 checklist 均标绿。
+
+## 2026-11-27（下午场）：口径三项 + 第 8 篇双版
+
+1. **18/20 口径已定**：保持 18/20 叙事不回写（决策见上"遗留决策"）。文章 1/2 无 20/20/fix2/277 混入。
+2. **第 5 篇口径统一为"六次迭代"**：zhihu/wechat 两版 §3"改了五版"→"迭代了六版"、§5"5 个版本"→"6 个版本"，checklist 标绿。
+3. **第 4 篇"七次尝试"核实成立**：`%TEMP%\NvidiaLogging\` 恰好 7 个安装器日志（5 大日志死在 relocate config 后 + setup.CFG missing + 二级引擎早退），两篇 checklist 标绿，数字保留。
+4. **第 8 篇「背下来 vs 学会」双版完成**：
+   - **新实验** `scripts/test_application.py`：16 道套用题（规则见过、选档/卡边界/换算没见过），三模型 + 结论前置 prompt 变体。结果：**基座 0/16；normal 引用 15/16、套用 10/16；overfit 16/16、11/16；normal+结论前置 prompt 16/16、11/16 且 15/16 答案逐字不变**。
+   - **两个失败模式**：①多档位整条倾倒（问 7 年年假把 5/10/15 全背出，不选 10 天）——两版失败组完全相同；②**数字拼接**：条文"30分钟"被问题里的 10/20/45 顶掉，句式是记的数字是抄的（训练集该条出现 6 次）。
+   - **探针 B 悬案部分回答**：+20 条结论样本（数据侧）与结论前置 prompt（指令侧）都没焊开格式——能力边界 vs 格式锁定仍分不开，照实写"这条我没解决"。
+   - **产物**：`zhihu-article-8.md`（含 checklist 全绿）、`wechat-article-8.md`、`output/application_results.txt`、`output/application_prompt_variant.txt`、配图 `scripts/plot_application.py` → `output/fig_application_{bars,heatmap}.png`、公众号图 `assets/wechat/code-{apply-judge,splice}.{html,png}`（已注册 `render_wechat_htmls.py`）。
+   - 10 vs 11 不作过拟合优势论据（单次运行噪声内）；迟到题 ✓ 成色打折已双重披露。
+
+## 2026-11-29 下午：第 9/10 篇复核 + 发布清单（用户指令"1 2 3 4"全做）
+
+- **第 10 篇双版数字全核**（五份报告 `===` 行、六份训练日志、八条引文逐字）——headline 全对；**改了 4 处口径**：①Pr 15 道错题条号聚集 12×7/23×4/21×2 = 13/15 = **87%**（旧 73% 是只算 12+23）；②Pr40 第 33 轮起 val **0.08~0.22**、train 0.05~0.14（ep35 val 0.079）；③朴素 S 的 val 区间 **3.3~4.4**（ep6 3.34 / ep30 4.45）；④软提示第 4 道条号错题（补卡 14→5）内容只有**大意对**（"当月10日前/直属主管"手册里没有，原文"当日18:00前/OA系统"），正文与 `code-prompt-mismatch.png` 底注都改成"3 道逐字对、补卡那道大意对"，图已重渲染。另：S|P 条号分布实为 18×7/12×2/10×1，"大多是 18 和 10"→"大多是 18（7 次），零星 12、10"；`fig_compose.png` 标题"各 20 轮预算"→"政策提示各 20 轮"（Sr 是 30 轮），`plot_compose.py` 改后重出图。
+- **第 9 篇公众号版复核**：130 份报告重新解析（50/60+1/5、55/60+5/5、16/14/20→16/20/19、`_87`/`_74`/`_244`）、`train_results.json`（8454s、0.104）、adapter 119,809,088 B、可训练 29,933,568 全对；**显存峰值要按训练窗口截日志**：`vram_vl.log` 前 4230 行 max 7947、`vram_vl_smoke.log` 前 300 行 7937，日志尾部的 7960/7961 是 20 点评测进程的。**改 1 处口径**：§五"死法二：直接拒给品种"→"落到三选一之外——一张不给品种，一张咬定别的品种"（`_74` 基座答"缅甸猫"不是拒答），知乎版 + `code-base-wrong.png` 同步，图已重渲染。三张图逐张看过无裁切。
+- **发布前待办汇总成 `PUBLISH-CHECKLIST.md`**（根目录）：10 篇标题 / 回复关键词 / 36 张图顺序（9 张不在 assets/wechat：第 7 篇 4 张 `tmp/moe_lab/`，第 8/9/10 篇 5 张 `output/`）/ 24 张需转表格的位置 / 各篇其他事项。36 张图全部存在且逐张看过无裁切。第 2/3/6/7 篇 checklist 里"PNG 未渲染"的旧状态改为已渲染。
+- **发现并修了一个系统性旧引用**：第 1/3/4/5/6/7 篇（知乎+公众号双版，共 12 处）引用第 2 篇用的还是旧计划标题《300 条样本之后，它才真的学会说话》——这篇不存在。知乎版改成《我故意把模型训坏了：loss 降到 0.00016，评测分数反而涨了》，公众号版改成《我以为教会了它答题，其实它学会了编》；第 3 篇"也是最后一篇"→"第三篇：第一轮闭环了"。`grep "300 条样本之后" *.md` 已为 0。
+- **第 11 篇选题**：四个候选已提给用户（LoRA 合并 / RAG vs 微调 / 数据量 scaling / 遗忘一条），**未定、未开跑**。用户原则：没实验不写文章。
+
+## 2026-11-29 晚：第 11 篇（权重合并）实验 + 双版成稿
+
+用户选定选题 A"拼接是竞赛，权重相加呢？"，当日完成实验与双版。
+
+- **风格 LoRA 新训**：`company-policy-lora-style.yaml`（fix2 换 style_sft 数据集），60 步 / 158.6s / train_loss 2.923 / eval_loss 3.62（高熵正常）→ `output/company-policy-lora-style/`（80,792,456 B）
+- **合并方法**：peft `add_weighted_adapter` 非 SVD 版在 **A/B 因子空间**做 √ 加权（含交叉项 B1A2+B2A1，非 ΔW 平均；merged `lora_alpha=new_rank`→scaling=1）→ 改**手动 ΔW 合并**：fp32 算 Δ=(α/r)·B@A、按规则加进 base、`unload()`（不是 merge_and_unload）。规则用 peft `merge_utils` 的 task_arithmetic/ties/dare_ties（文献口径，不压 rank）
+- **23 个评测配置**（5 份报告全在 `output/eval_lora_merge{,_controls,_ties,_curve,_aux}.txt`）：
+  - 主 8 配置：policy 17·15 / style 0·0（风格活）/ lin5050 1·3 / lin7030 6·9 / lin3070 0·0 / ties050 0·0 / dareties03 0·0 / sum11 1·1
+  - 纯幅度曲线：**1.0→17、0.9→17、0.7→8（格式 16）、0.5→1、0.3→0、0.1→0**；纯风格对称：1.0/0.9 活、0.7 半、0.5 死（base 化）
+  - 混合点贴纯曲线（差 0~2 分）：(0.9,0.1)=16、(0.7,0.3)=6、(0.5,0.5)=1、(0.3,0.7)=0、(0.1,0.9)=0 风格活
+  - **判决：低权重死于稀释**（lin5050 = lin050_0 = 1，风格加不加无所谓）；**满额死于干扰**（sum11 同政策权重 1.0，加满风格 17→1，非线性：风格0.1扣1、0.3扣2、1.0扣16）
+  - TIES/DARE 密度 0.5/0.9/1.0 五配置全 0 + base 化（ties100 只选符号也 0）——病是幅度阈值不是符号冲突
+  - Δ范数 policy:style = 0.000185:0.000107 = **1:0.58**
+- **管线双校验**：lin100_0 与 policy 单独命中**完全同一批 17 题**（脚本比集合）；lin000_1 ≈ style 单独
+- **核心结论（配额定律）**：满血要 0.9、半血要 0.7、死亡线 0.5，两侧对称 → 0.9+0.9=1.8>1、0.7+0.7=1.4>1 连半血凑不齐、0.5+0.5=1 双死——**没有一个权重点两边同时及格**
+- **产物**：`zhihu-article-11.md`（标题 A《权重相加也不是组合：每个能力要 0.9 的配额，而配额只有 1》）+ `wechat-article-11.md`（备选《0.9+0.9>1：…》）+ 配图 `scripts/plot_merge.py` → `output/fig_merge_{main,curve}.png` + 转图 `assets/wechat/code-{peft,sum11}` + `card-quota`（已注册 TARGETS 并渲染）
+- **判据清单 v5**（6 条：ΔW 空间 / 拆稀释vs干扰 / 两端校验查命中集合 / 量规第三次翻车 / 药方扫密度 / 贪心对数值路径敏感）；数字与引文已全部脚本化对过报告
+- **环境坑（新）**：①读图工具**会话级**缓存 bug——不同路径也返回旧图，核图用 PIL 尺寸+像素占比（柱状 8% 色块 vs 折线 0.7%）；②贪心续写对**加载路径**敏感（from_pretrained 直载 vs load_adapter+set_adapter，近平局 token 确定性分叉；同脚本重跑逐字一致）；③后台命令 `grep "^==="` 无匹配=exit1 会把成功脚本误报为失败；④`get_delta_weight` 在 GPU 上是 bf16 精度，手动合并要自己 fp32 算
+
+## 下一步（用户需自行决定）
+
+- **第 1 篇已发布（用户 2026-11-29 告知），冻结不再修改**——审稿里对第 1 篇的修改建议（前向指针、"命中"定义、torchaudio 口径）全部作废
+- **2026-11-29 晚审稿修改已全部落地（第 2–11 篇双版）**，细节见各篇文末 checklist 的"审稿后"条目：第 2 篇探针 C 统一为 4 道（`scripts/probes.py` 为准）、format/fact 两分法缺陷加括注、三刀砍长但被诚实括注抵平（11,136 字，要再降得动代码块）；第 3 篇 0.5B 是真实 Ollama tag 不是笔误、加脚注，1.4GB 余量按 KV 150KB/token 只够 9K，13 倍/1.4 倍加 Q4-vs-bf16 口径；第 4/5 篇 83.1 vs 87 加体积假设脚注，第 5 篇加 v1 40 GB/s 未热机括注；第 3/5/6/7 篇删"完结/最后一篇/下个系列见"；第 6 篇 448 规格值 vs 432 实测、107 vs 122 不并排；第 7 篇 E2 专家是 16→64→2（`MoE(H=64)`，§一已注）、参数 5K–1 万不是 4 万、熵三列口径加定义、"相互反馈"加定义；第 8 篇修正分 7/13、8/13 回填表和省流、"应用教不动"收窄到多档位、判据 #4 与第六节对齐；第 9 篇"视觉塔冻结=改不了它看见什么"改为"视觉编码器没变、语言侧怎么读是学出来的"、"标签对齐"收窄到孟加拉、图难 vs 数据少不可分；**第 10 篇 CSPD 框架重写**（论文主张 compose well，prefix-robust 是稳定增强 87→99.9，与本文正面冲突；"保险丝"全部改掉；观点三→二；fig_compose 图例和 card-ledger 重渲染）；**第 11 篇第五/六节重写**——补跑 `scripts/eval_lora_merge_supp.py` → `output/eval_lora_merge_supp.txt`：纯 2.0·Δp=8（过冲，sum11 的 17→1 = 9 分过冲 + 7 分干扰）、TIES 满额 1.0/1.0 = 6（密度 0.5/0.2 同分同题，**之前 0.5/0.5 全灭是稀释死、对照无效**）、DARE 满额 0、双挂实测 1/1 与 sum11 同分同题（逐字 1/5）——"药方全灭"反转为"对照组权重先过存活线"；fig_merge_curve 加 2.0 过冲点（1725×840）、card-quota 重渲染（1580×1316）。未动的：第 2 篇标题（用户修订稿）、第 11 篇标题（用户选 A，备选降级标题记在 checklist）、第 1 篇 torchaudio 口径（已发布）。**第二轮复审（专门查第 10/11 篇改后一致性）又修了一批**：第 10 篇去掉"不满足交换律"（实测两序同分）、§四"鲁棒拼接=崩塌"限定 20 轮、§五标题改"9 分里 7 分是初始化的、剩下 2 分在噪声里"（6→4 那笔三种归属统一为"分不开"）、"谁赢"的改变不再单独归给前缀鲁棒训练（三变量同动）、候选原因补上自己实现的两条差异、MOPD 加解释；第 11 篇**"9 分过冲"改为上界估计**（sum11 总范数只 1.6 倍，Δs=0.58Δp）、TIES 6 < 纯 2.0 的 8 标为剪枝代价未拆、"药不对症"反转限定到 TIES（DARE 满额仍 0）、sum11 改为"互殖民"（原文前后矛盾）、"审稿后补/审稿人"等内部流程词全部清出正文、§三标题加"低权重区间"、"地板"双义消除、写在最后"拼接留个全尸"（与第 10 篇矛盾）改写；省流两条重复合并。`card-ledger.png`/`card-quota.png` 再次重渲染。
+- **2026-11-29 晚系列审稿（4 位独立审稿人 + 本地核实）的待修项**：①第 10 篇 CSPD 框架搭反——论文主张"独立训练的提示直接拼接 compose well"，prefix-robust 只是稳定增强（Table 5：不加恢复 87%→加 99.9%，"+12.9" 是这个增量不是"部分恢复"），来源标注"公开摘要"应为 §2.2/附录 A、C，arXiv 全文用 web reader 可打开；第 10 篇"观点二"不存在；②第 11 篇 TIES/DARE 跑在 w=0.5/0.5 是稀释死非机制死，须补 (1.0,1.0) 的 TIES/DARE + 纯 2.0·Δp 对照 + 双挂实测；③第 9 篇"视觉塔冻结=改不了它看见什么"概念错，应为"改不了视觉编码器的输出"，"标签对齐"+6 全来自孟加拉一个品种；④第 2 篇探针 C "5 道"（L227）vs "C 1/4"（L205）矛盾；⑤第 4/5 篇 8B 等效 83.1 vs 87 分母不同未交代；⑥第 7 篇熵 0.465 是逐种子熵均值、展示向量是三种子均值向量（归一化熵 0.90），并排无定义。审稿人说错的：第 3 篇 0.5B 不是笔误（bench 日志 tag 就是 qwen3:0.5b）；第 8 篇迟到 ✓ 有脚注披露。第 2 篇 11,068 字是中位数两倍，§五 一个章节 3,527 字占 32%
+- **第 11 篇双版成稿待审：`zhihu-article-11.md` + `wechat-article-11.md`**（2026-11-29 晚）
+- 第 10 篇双版已复核（见上节），待用户审阅：`zhihu-article-10.md` + `wechat-article-10.md`公众号版：备选标题《14/20 的软提示，拼起来全是 0：拼接不是组合，是竞赛》，首图 `fig_compose_controls.png`，新增 5 张转图 `assets/wechat/code-{prompt-mismatch,colonise,collapse}.{html,png}` + `card-{ledger,modes}.{html,png}`（已注册 `render_wechat_htmls.py` TARGETS；卡片表格样式是新加的，三类"病"有色标），`fig_compose.png` 不入公众号版。提纲 `zhihu-article-10-outline.md` 已标为历史草稿。成文时定稿的口径：标题 A《拼接不是组合，是竞赛：软提示单任务 14/20，拼起来 8 个配置全是 0》；三层脆弱性（表面有时留 > 条号基本丢 > 事实全丢）；14 vs 13 写"追平"；失败模式三类（殖民 P|S/Pr40|Sr、混杂 S|P/Sr|Pr/Sr|Pr40/S|P-xavier、崩塌 Pr|Sr/P-xavier|S）；**软提示 7 败核实为 4 道纯条号错 + 1 道编号差一 + 2 道语义错（旧口径"6 道"已弃）**；LoRA vs 软提示参数比 77 倍；鲁棒每轮 106 s vs 70 s ≈ 1.5 倍；论文出处经搜索核实 CSPD = arXiv 2611.27376、BaseRSI = arXiv 2611.24578（全文被网络策略拦，"同域前缀"据公开摘要，已在诚实边界披露；论文消融里保险丝也只是 +12.9% 部分恢复）。
+- 发布时事项已汇总到根目录 **`PUBLISH-CHECKLIST.md`**（2026-11-29），发布时只看那一份：36 张图顺序、24 张需转表格、9 张不在 assets/wechat 的图、11-29 复核改动清单
+- 知乎 10 篇 / 公众号 **10 篇**全部成稿，待发布（第 9 篇公众号版 2026-11-29 补齐：`wechat-article-9.md`，备选标题《基线 50/60：我以为要从零教它认猫，结果它本来就会看》，新图 `assets/wechat/code-{asserts,base-wrong}.{html,png}` + `card-ft-cost.{html,png}`，已注册 TARGETS；loss 曲线不入公众号版）
+- ~~欠账：第 9 篇~~ → 已完成，见下节
+
+## 2026-11-28：第 9 篇《20 张图片教模型认你家猫》实验 + 文章完成
+
+- **实验**：Qwen2.5-VL-3B-Instruct（权重 7.1G 早已在 `models/`，RESUME 旧说法"未下载"过时）+ LoRA r16，Oxford-IIIT Pet 数据集（`tmp/dl/pets-images.tar.gz` 791,918,971 字节 + annotations，已解压 `data/pets/`，7393 jpg）
+- **数据**：`scripts/build_dataset_vl.py` → 训练 **20 张唯一图**（英短8/孟加拉6/俄蓝6）×3 问法 + 8 特征行 = 68 行（`data/cat_breed_20_sft.json`），评测官方 test 留出 30 图 ×2 问法 + 5 特征 = 65 项（`data/cat_breed_eval.json`）；断言：20 张唯一、零泄漏、问法不重复；`dataset_info.json` 已注册 `cat_breed_20`（images 列，`<image>` 占位符必须有）
+- **训练**：`qwen25vl-cat-lora.yaml` + `train-cat.sh/.bat`，96 步 / 12 epoch / **2:20:54** / train_loss 0.104 / 末次 eval_loss 6.9e-05（7 条 val）/ 可训练 29,933,568 / adapter 119,809,088 B → `output/qwen25vl-cat-lora/`；**峰值显存 7947/8192**（冒烟 7937，`tmp/vram_vl{,_smoke}.log`）；图片中位数 16.7 万像素 < 默认 768²，`image_max_pixels` 降级杠杆无效；`train-cat.sh` 已加 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`
+- **评测**：`scripts/test_chat_vl.py`（首匹配判分）→ `output/eval_vl_results.txt`：**基座多分类 50/60 + 特征 1/5，微调 55/60 + 5/5**；逐品种 基座 16/14/20 → 微调 16/20/19（孟加拉 +6 是中文标签对齐，俄蓝 -1 是小数据回退）；微调 5 败全是"孟加拉豹猫"，`BS_87`/`_74` 两模型都栽（图难）；130 份答案零多键命中；配图 `scripts/plot_eval_vl.py` → `output/fig_eval_vl{,_breed}.png`
+- **文章**：`zhihu-article-9.md`（checklist 全绿）；核心叙事"基座本来就会认（83%），微调买到的是中文标签对齐 + 输出格式 + 特征词表"；公众号版后补
+- **三个新环境坑（venv 本地补丁，重装 llamafactory/accelerate 会丢）**：
+  1. LLaMA-Factory 0.9.5 在 torch 2.9.x 见 Conv3d（Qwen2.5-VL 视觉塔）直接 raise → 已把 `venv/.../llamafactory/model/loader.py` 的 raise 改 warning（pytorch#166122 是性能回退非正确性）
+  2. transformers 5.6 把 `_no_split_modules` 变 **set** → peft 0.18.1 直传 → accelerate 1.11 `get_balanced_memory` 包成 `[set]` → `TypeError: unhashable type: 'set'`；**只在模型部分卸载到 CPU 时触发**（文本小模型不会）。已在 `venv/.../accelerate/utils/modeling.py` 两处 guard 加 set/frozenset 分支
+  3. VL 模板必须 `qwen2_vl`（没有 `qwen2_5_vl` 名）；`hf_engine.chat` 会自动补 `<image>`，手插会重复
+
+## 2026-11-28 晚：第 10 篇选题实验进行中（观点一/观点三，软提示 vs LoRA 搬运账）
+
+**选题**（源自 CSPD/BaseRSI 两篇论文的讨论，用户已认可"没实验不写文章"原则）：
+观点一「格式靠 prompt 搬得动，事实靠权重才稳」+ 观点三「能力组合不满足交换律/拼接即殖民」。
+
+**已完成的实验与数字**（全部可 grep）：
+
+- **可行性**：LLaMA-Factory 0.9.5 **无 prefix tuning**（finetuning_type 只有 lora/oft/freeze/full）→ 走 peft 0.18.1 原生 PromptTuning + 自写循环。`scripts/train_prompt_smoke.py` 60 步 54s 全链路通（保存/加载/生成）；意外信号：60 步即学会引用格式但条号/内容乱编。
+- **正式训练** `scripts/train_softprompt.py`（peft 路线）：政策软提示 `output/policy-softprompt/`（277 行 90/10，20 epoch 23 分钟，val 0.0795）+ 风格软提示 `output/style-softprompt/`（80 行 30 epoch 6 分钟，val ~4.2 高熵正常）。
+- **三方评测** `scripts/test_softprompt.py` → `output/eval_softprompt.txt`：**基座引用 0/20 格式 0/17；LoRA fix2 引用 17/20 格式 15/17；软提示引用 13/20 格式 16/17**——格式分反超、引用分差 4 题，观点一主证据。错题签名：软提示 7 败中 6 个是"格式对、内容常对、**条号错位**"（爷爷去世内容全对却标第14条/应11）；LoRA 3 败全是语义边界族、零条号错位。⚠️ LoRA fix2 在本评测路径（raw transformers+贪心）17/20，与 llamafactory 路径的 20/20 差 3 题=评测路径敏感性，文章要披露。
+- **朴素拼接** `scripts/compose_eval.py` → `output/compose_eval.txt`：单P 13/20 → **P|S 0/20、S|P 1/20，拼接=殖民**：[P|S] 连"怎么坚持早起"都被答成《员工手册》格式+编造条款（「早起打卡」「减肥」章节）。**这复现了 CSPD 必须发明前缀鲁棒训练的原因**。
+- **量规教训**：风格 v1 标记词量规 0/5 判错——单风格提示实际学会了风格（答案短促口语"别把办公椅当训练架"），是量规不匹配，compose_eval2.py 已加 v2 结构量规（≤100字·无换行·无markdown）。
+
+## 2026-11-29 早上：第 10 篇判决实验完成 —— **保险丝没起作用，还有代价**
+
+上次实际跑到 epoch 10（非 4，日志 `tmp/train_softprompt_policy_robust_aborted.log`），未存盘，本次从头重跑。
+
+- **鲁棒训练**：政策 20 epoch / **2130s** / train 0.2660 / **val 0.3112**（朴素版 0.0795）→ `output/policy-softprompt-robust/`；风格 30 epoch / 1166s / train 2.5995 / val 3.7185 → `output/style-softprompt-robust/`。日志 `tmp/train_softprompt_{policy,style}_robust.log`（**GBK 编码**，读法 `iconv -f GBK -t UTF-8 <log> | tr '\r' '\n' | grep -a -E "^epoch"`）。
+- **八配置评测** `output/compose_eval2.txt`（修了 `compose_eval2.py` 一个 device bug：safetensors 读出的 W 没上 cuda）：
+
+  | 配置 | 政策引用 /20 | 政策格式 /17 | 风格v1 | 风格v2 |
+  |---|---|---|---|---|
+  | 朴素 P | **13** | 16 | 0 | 5 |
+  | 朴素 S | 0 | 0 | 0 | 5 |
+  | 朴素 P\|S | 0 | 0 | 1 | 5 |
+  | 朴素 S\|P | 0（v1 路径 1） | 0 | 0 | 3 |
+  | 鲁棒 Pr | **4** | **17** | 0 | 5 |
+  | 鲁棒 Sr | 0 | 0 | 0 | 5 |
+  | 鲁棒 Pr\|Sr | **0** | 0 | 0 | 4 |
+  | 鲁棒 Sr\|Pr | **0** | 1 | 2 | 3 |
+
+- **路径一致性**：朴素四配置与 `compose_eval.txt` 三项全同，仅 S|P 引用 1→0（1 分抖动；**同 seed 重跑不逐位复现**——训练日志也如此，epoch1 2.69/1.91 vs 中断轮 2.83/2.02；Qwen3 无 dropout，是 GPU 内核非确定性被随机初始化的混沌前期放大。单次运行的几分差距当噪声）。
+- **判决：Pr|Sr 0/20、Sr|Pr 0/20——前缀鲁棒训练（本实现）没有让拼接恢复；单任务还掉了 9 分（13→4）。**
+- **失败模式变了**：朴素拼接=殖民（一方吞掉另一方）；鲁棒拼接=**崩塌成基座噪声**——复读问题（"如何坚持早起？"）、客服 boilerplate（"关于《员工手册》的更新，我们会在官网第一时间发布"）、英文短句（"A week or two."）、重复循环（"从头到尾"×6）——两个能力都没活下来。
+- **Pr 单任务错题签名**：格式 17/17 满分，但 15 道错题条号聚集 **第12条×7、第23条×4、第21条×2**（73%），标题-内容配对是编的（「补卡」（第12条）"年度保养费"）；朴素 P 的 7 道错题条号分散（14×2/3/18/27/2），是"内容对、编号错"。→ 鲁棒版只学到格式、没学到事实（val 0.31 vs 0.08，欠拟合）。这反而是观点一的又一证据。
+- **风格量规两把都失效**：v1 标记词对 Sr 判 0/5（实际学会了风格："早起是坚持，不是你懒惰…坚持就是硬撑着"）；v2 结构量规对所有配置 5/5（≤100 字的单句正式回答也满足）。风格侧只能人工读答案，不入图。
+- **混杂因素（写文章必须披露）**：①随机初始化 vs 朴素版 TEXT 初始化——13→4 掉的是"前置训练"还是"初始化"分不开；②欠训练：val 0.31 在 epoch 20 还在降；③我的 prefix-robust 前置的是**裸文本**（其他领域问题），不是**另一个软提示的向量**——训练时 Pr 从没见过"前面是软提示"的分布，拼接时却是；④单次运行。
+- **可选对照（用户 2026-11-29 选定跑 (a)+(b)，链式后台执行，日志 `tmp/*_xavier.log` / `tmp/*_robust40.log` / `tmp/eval_controls_{a,b}.log`）**：
+  - (a) **已跑完（2026-11-29 09:26）**：`scripts/train_softprompt.py` 新增第 7 参 `init=xavier`（覆写 peft TEXT 初始化，与鲁棒脚本同分布 std 0.0395；peft 自带 RANDOM 是 N(0,1) 不可比）→ `output/policy-softprompt-xavier/`，20ep / 1265s / train 0.1555 / **val 0.2215**。评测 → `output/eval_controls_a.txt`：**P-xavier 引用 6/20、格式 17/17；P-xavier|S 0/20；S|P-xavier 0/20**。
+    **2×2 读法**：13→4 的 9 分里，**初始化占 7 分（P 13 → P-xavier 6），前置训练占 2 分（6 → Pr 4，单次运行噪声内）**——"保险丝有代价"主要是错的，代价是随机初始化的。**拼接在四种变体下全部 0/20**（TEXT/xavier × 朴素/鲁棒），初始化和鲁棒训练都救不了。P-xavier 错题签名：标题全是合理的制度主题、条号轻度聚集 31×4/32×3（50%），介于 P（内容对编号错、条号分散）和 Pr（条号 12/23 聚集 73%、内容编造）之间。
+  - (b) **已跑完（2026-11-29 10:54）**：`train_softprompt_robust.py ... output/policy-softprompt-robust-40 40`，40ep / 5316s / train 0.1068 / **val 0.1274**（ep33 起 val 在 0.13~0.22 震荡、train 已 0.07~0.14）。评测 → `output/eval_controls_b.txt`：**Pr40 引用 14/20、格式 17/17；Pr40|Sr 0/20；Sr|Pr40 0/20**。→ **"欠训练"质疑被消掉：训够了单任务反超 P（14 vs 13），拼接照样 0。**
+- **最终 2×2 + 拼接（观点三收口）**：
+
+  | 提示 | 初始化 | epoch | 单任务引用 /20 | 格式 /17 | val | 与风格提示拼接（两序） |
+  |---|---|---|---|---|---|---|
+  | P | TEXT | 20 | 13 | 16 | 0.080 | 0 / 0 |
+  | P-xavier | xavier | 20 | 6 | 17 | 0.222 | 0 / 0 |
+  | Pr | xavier+鲁棒 | 20 | 4 | 17 | 0.311 | 0 / 0 |
+  | **Pr40** | xavier+鲁棒 | 40 | **14** | 17 | 0.127 | **0 / 0** |
+
+  **结论**：单任务分能从 4 追到 14，拼接 8 个配置（4 对 × 两序）引用分全是 0。**拼接不是组合，是竞赛——总有一方赢、另一方的能力消失。** 前缀鲁棒训练改变的是**谁赢**（朴素 P|S 是政策殖民风格；Pr40|Sr 风格殖民政策，政策题被答成"年假天数，总要付出…这叫人情操"），不改变**有赢家**这件事。Pr40 的 6 道错题签名与 P 相同（内容对、编号错、条号分散），Pr 的"条号 12/23 聚集 + 内容编造"是欠训练签名。
+- 配图 `scripts/plot_controls.py` → `output/fig_compose_controls.png`（四提示 × 单任务/拼接两柱）；`fig_compose.png` 标题已改为中性口径。
+  - 评测脚本 `scripts/eval_prompts.py <报告> name=W路径[+W路径]...`（import compose_eval2 复用生成/判分路径，报告格式相同）。
+- 配图 `scripts/plot_compose.py`（解析报告，不手抄）→ `output/fig_compose.png`（八配置 × 引用/格式两柱，朴素/鲁棒分底色）。
+- 工具坑：MSYS bash 里 `taskkill /F` 的 `/F` 会被转成路径 `F:/`，要写 `taskkill //F`。
+
+**原始计划**：
+
+1. 鲁棒训练（约 38+15 分钟，115s/epoch 比朴素慢 1.75 倍属正常：序列更长+手动 embed 路径+前置采样）：
+   ```bash
+   ./venv/Scripts/python.exe scripts/train_softprompt_robust.py data/company_policy_sft.json data/style_sft.json output/policy-softprompt-robust 20
+   ./venv/Scripts/python.exe scripts/train_softprompt_robust.py data/style_sft.json data/company_policy_sft.json output/style-softprompt-robust 30
+   ```
+2. 八配置组合评测 `scripts/compose_eval2.py`（朴素4+鲁棒4，全手动 inputs_embeds 路径，朴素组数字须与 compose_eval.txt 交叉一致）→ `output/compose_eval2.txt`
+3. 判决：CSPD 保险丝（prefix-robust）是否让拼接恢复 → 观点三收口；之后画图 + 决定第 10 篇成文。
+
+## 环境坑（已踩过，别再踩）
+
+1. **python 进程是 Low 完整性级别**——`E:\work\test4` 已整体
+   `icacls ... /setintegritylevel (OI)(CI)L`，**不要改回 Medium**，否则 pip/训练全部 Permission denied。
+2. **C 盘紧张**，所有 pip 命令必须 `TEMP/TMP=E:\work\test4\tmp`、`PIP_CACHE_DIR=E:\work\test4\pipcache`。
+3. **装 llamafactory 会偷换 CPU 版 torch！**（本次事故根因）llamafactory 依赖 `torchaudio`，
+   而 `--no-deps` 装 torch 时没有 torchaudio；PyPI 的 CPU 版 torchaudio 2.11.1 硬绑 `torch>=2.11`，
+   连带把 torch/torchvision 升级成 CPU 版。
+   **正确做法**：三个 cu128 wheel 一起装（`tmp/dl/` 里已有）：
+   ```bash
+   ./venv/Scripts/python.exe -m pip install --no-deps --force-reinstall \
+     tmp/dl/torch-2.9.1+cu128-cp312-cp312-win_amd64.whl \
+     tmp/dl/torchvision-0.24.1+cu128-cp312-cp312-win_amd64.whl \
+     'tmp/dl/torchaudio-2.9.1+cu128-cp312-cp312-win_amd64.whl'
+   ```
+   以后**任何** pip 安装后都要复查 `torch.cuda.is_available()`。
+4. **下载源**：交大 `mirror.sjtu.edu.cn/pytorch-wheels/cu128/` 单连接 ~6MB/s，首选；
+   torch wheel 2862033275 字节 / torchvision 9630268 / torchaudio 2216960，装前用 `python -m zipfile -t` 校验。
+5. cu128 索引里 cp312 Windows 的 torch 最高 2.9.1（torchvision 0.24.1 / torchaudio 2.9.1 配套）。
+6. 本机显卡是魔改 3070 Laptop + 621.24 改 INF 驱动，依赖 testsigning；nvidia-smi 报错先查
+   `bcdedit /enum {current}`。当前驱动正常（07:06 验证过）。
