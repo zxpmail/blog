@@ -234,3 +234,4 @@ w=0.5/0.5 下扫密度，五个配置全 0，看着像"药不对症"。但**纯 
 实验脚本 `scripts/eval_lora_merge.py`（主 8 配置）、`eval_lora_merge_controls.py`（幅度对照）、`eval_lora_merge_ties.py`（0.5 密度扫描）、`eval_lora_merge_supp.py`（纯 2.0 / 满额 TIES·DARE / 双挂）、`eval_lora_merge_grid.py`（a+b>1 两个混合点）、`delta_geometry.py`（余弦与范数）、`merge_aux_probes.py`（Δ 范数 + base 探针）、`plot_merge.py`（配图）。逐题报告 `output/eval_lora_merge{,_controls,_ties,_curve,_supp,_grid,_aux}.txt` 与 `eval_lora_merge_geometry.txt`，风格 LoRA 训练日志 `tmp/train_lora_style.log`。31 个评测配置的数字全能 grep 到，跑一遍就知道对不对。
 
 ---
+

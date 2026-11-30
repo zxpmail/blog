@@ -1,0 +1,36 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5980.08it/s]
+前置模式：软提示向量 (256, 1024)（冻结），来自 output/policy-softprompt-robust/prompt_embeddings.safetensors
+可训练参数: 262144（256×1024，随机初始化）
+数据 80 行 = 训练 72 + 验证 8；前置领域样本 277 条
+epoch 1/30  train_loss 5.9089  val_loss 4.6179  (40s)
+epoch 2/30  train_loss 4.7705  val_loss 4.0739  (82s)
+epoch 3/30  train_loss 4.4178  val_loss 3.8973  (117s)
+epoch 4/30  train_loss 4.2686  val_loss 3.7915  (154s)
+epoch 5/30  train_loss 4.0784  val_loss 3.7398  (192s)
+epoch 6/30  train_loss 3.9746  val_loss 3.7024  (233s)
+epoch 7/30  train_loss 4.0202  val_loss 3.6850  (272s)
+epoch 8/30  train_loss 3.9699  val_loss 3.7544  (311s)
+epoch 9/30  train_loss 3.8751  val_loss 3.7276  (357s)
+epoch 10/30  train_loss 3.7999  val_loss 3.6744  (396s)
+epoch 11/30  train_loss 3.7514  val_loss 3.6371  (436s)
+epoch 12/30  train_loss 3.7717  val_loss 3.6460  (480s)
+epoch 13/30  train_loss 3.7050  val_loss 3.7129  (519s)
+epoch 14/30  train_loss 3.6538  val_loss 3.6206  (558s)
+epoch 15/30  train_loss 3.5825  val_loss 3.7026  (591s)
+epoch 16/30  train_loss 3.5813  val_loss 3.5726  (628s)
+epoch 17/30  train_loss 3.5334  val_loss 3.6242  (670s)
+epoch 18/30  train_loss 3.4651  val_loss 3.6111  (710s)
+epoch 19/30  train_loss 3.4193  val_loss 3.6259  (740s)
+epoch 20/30  train_loss 3.3685  val_loss 3.6432  (781s)
+epoch 21/30  train_loss 3.3320  val_loss 3.6835  (814s)
+epoch 22/30  train_loss 3.2734  val_loss 3.6199  (855s)
+epoch 23/30  train_loss 3.2749  val_loss 3.6541  (891s)
+epoch 24/30  train_loss 3.2767  val_loss 3.6511  (923s)
+epoch 25/30  train_loss 3.2154  val_loss 3.5996  (957s)
+epoch 26/30  train_loss 3.1288  val_loss 3.6892  (994s)
+epoch 27/30  train_loss 3.0779  val_loss 3.7403  (1035s)
+epoch 28/30  train_loss 3.1135  val_loss 3.7032  (1075s)
+epoch 29/30  train_loss 3.0996  val_loss 3.6743  (1114s)
+epoch 30/30  train_loss 3.0202  val_loss 3.7134  (1153s)
+已保存 output\style-softprompt-robust-spvec\prompt_embeddings.safetensors  总耗时 1153s
+train exit=0
