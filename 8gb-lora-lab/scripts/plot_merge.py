@@ -34,7 +34,7 @@ def parse_all():
     data = {}
     for f in ["eval_lora_merge.txt", "eval_lora_merge_controls.txt",
               "eval_lora_merge_ties.txt", "eval_lora_merge_curve.txt",
-              "eval_lora_merge_supp.txt"]:
+              "eval_lora_merge_supp.txt", "eval_lora_merge_grid.txt"]:
         p = OUT / f
         if p.exists():
             for name, cite, fmt in sections(p):
@@ -119,16 +119,28 @@ def fig_curve(data):
                     arrowprops=dict(arrowstyle="->", color="#8e44ad"))
     ax.plot([p[0] for p in mpts], [p[1] for p in mpts], "s--", color="#E6834A",
             lw=1.8, ms=6, alpha=0.9, label="加风格凑满权重和=1（w·Δp + (1-w)·Δs）")
+    # a+b>1 两边同权的混合点：标题算术的直接检验
+    over1 = {"lin090_09（0.9·Δp + 0.9·Δs，标题算术的直接检验）": 0.9,
+             "lin070_07（0.7·Δp + 0.7·Δs，双半血）": 0.7}
+    opts = sorted((w, data[k][0]) for k, w in over1.items() if k in data)
+    if opts:
+        ax.plot([p[0] for p in opts], [p[1] for p in opts], "^", ls="none",
+                color="#16a085", ms=10, zorder=4, label="两边同权 a+b>1（w·Δp + w·Δs）")
+        if (0.7, 5) in opts:
+            ax.annotate("(0.7,0.7) = 5\n风格半活", xy=(0.7, 5), xytext=(0.75, 4.1),
+                        fontsize=9.5, color="#16a085")
+        if any(w == 0.9 for w, _ in opts):
+            c9 = dict(opts)[0.9]
+            ax.annotate(f"(0.9,0.9) = {c9}\n≡ sum11 同分同题", xy=(0.9, c9),
+                        xytext=(0.57, 1.15), fontsize=9.5, color="#16a085")
 
     # sum11 干扰离群点
     if "sum11（= 双 adapter 同挂）" in data:
         c = data["sum11（= 双 adapter 同挂）"][0]
         ax.plot([1.0], [c], "*", ms=22, color="#c0392b", zorder=5)
-        ax.annotate(f"sum11（Δp+Δs 满额相加）= {c}\n政策权重同为 1.0，"
-                    "加满风格后 17 → "
-                    f"{c}：这是干扰",
-                    xy=(1.0, c), xytext=(0.62, 6.5),
-                    arrowprops=dict(arrowstyle="->", color="#c0392b"),
+        ax.annotate(f"sum11（Δp+Δs 满额相加）= {c}\n政策方向分量 1.04×，不是过冲——\n"
+                    "是正交方向的干扰（cos 0.06）",
+                    xy=(1.0, c), xytext=(1.06, 1.9),
                     fontsize=10, color="#c0392b")
 
     ax.annotate("0.9 → 满血 17（与 1.0 持平）", xy=(0.9, 17), xytext=(0.52, 18.6),

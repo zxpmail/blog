@@ -9,7 +9,12 @@ peft 的 PromptTuning 包装器只会把虚拟 token 插在最前，无法表达
 位置 0"，故本脚本绕开 peft：W 为裸 nn.Parameter，forward 走 inputs_embeds
 拼接 [prefix_emb | W | chat_emb]。
 
-用法：train_softprompt_robust.py <dataset> <other_dataset> <out_dir> [epochs=20]
+用法：train_softprompt_robust.py <dataset> <other_dataset> <out_dir> [epochs=20] [prefix_w=<safetensors>]
+  other_dataset 传同一份数据 = 论文口径的"同域其他问题"前置（采样时排除当前问题）；
+  传另一领域 = 本文第一版的跨领域裸文本前置。
+  prefix_w=<path> = 第 5 参，前置不再是文本而是另一个软提示的 256 个向量（冻结、
+  loss 不算），训练布局 [W_other | W | chat] 与拼接 Sr|Pr 完全一致——用来分辨
+  "训练时从没见过前面是软提示向量"这条实现差异。给了 prefix_w 时 other_dataset 不再用于前置。
 """
 import json
 import pathlib
@@ -32,12 +37,15 @@ def set_seed(seed: int) -> None:
     torch.manual_seed(seed)
 
 
-def sample_prefix(other_rows, tok, rng):
-    """从其他领域问题采 128~256 token 的前置文本（无模板、裸文本）。"""
+def sample_prefix(other_rows, tok, rng, exclude: str | None = None):
+    """从其他领域问题采 128~256 token 的前置文本（无模板、裸文本）。
+    同域模式下 exclude=当前问题，避免把答案所在的题目垫进前缀。"""
     target = rng.randint(PREFIX_MIN, PREFIX_MAX)
     parts, n = [], 0
     while n < target:
         q = rng.choice(other_rows)["instruction"]
+        if exclude is not None and q == exclude:
+            continue
         ids = tok(q, add_special_tokens=False)["input_ids"]
         parts.extend(ids)
         n += len(ids)
@@ -55,23 +63,31 @@ def render(tok, instruction: str, output: str | None) -> list[int]:
 
 
 def forward_batch(model, emb_layer, tok, rows, other_rows, W, device,
-                  rng, train: bool, batch: int = 4):
-    """拼 [prefix | W | chat] 的 embeds，loss 只算 assistant 段。"""
+                  rng, train: bool, batch: int = 4, prefix_W=None):
+    """拼 [prefix | W | chat] 的 embeds，loss 只算 assistant 段。
+    prefix_W 给了的话，带前置的样本前置就是这组冻结的软提示向量，不再采文本。"""
     embeds_list, labels_list, lens = [], [], []
     for item in rows:
         chat = render(tok, item["instruction"], item["output"])
         n_prompt = len(render(tok, item["instruction"], None))
-        prefix = sample_prefix(other_rows, tok, rng) if train and \
-            rng.random() < PREFIX_PROB else []
-        labels = [-100] * (len(prefix) + NUM_VIRTUAL_TOKENS) + \
+        use_prefix = train and rng.random() < PREFIX_PROB
+        if use_prefix and prefix_W is not None:
+            prefix_emb = prefix_W.to(emb_layer.weight.dtype)          # (256, h)
+        else:
+            prefix = sample_prefix(other_rows, tok, rng, exclude=item["instruction"]) \
+                if use_prefix else []
+            prefix_emb = emb_layer(
+                torch.tensor(prefix, dtype=torch.long, device=device))  # (n, h)
+        n_prefix = prefix_emb.shape[0]
+        labels = [-100] * (n_prefix + NUM_VIRTUAL_TOKENS) + \
             [-100] * n_prompt + chat[n_prompt:]
-        we = W.to(emb_layer.weight.dtype).unsqueeze(0)        # (1, 256, h)
+        we = W.to(emb_layer.weight.dtype)                            # (256, h)
         embeds_list.append(torch.cat(
-            [emb_layer(torch.tensor(prefix, dtype=torch.long, device=device)),
-             we[0],
+            [prefix_emb,
+             we,
              emb_layer(torch.tensor(chat, dtype=torch.long, device=device))], dim=0))
         labels_list.append(labels)
-        lens.append(len(prefix) + NUM_VIRTUAL_TOKENS + len(chat))
+        lens.append(n_prefix + NUM_VIRTUAL_TOKENS + len(chat))
     maxlen = max(lens)
     h = embeds_list[0].shape[-1]
     embeds = torch.zeros(len(embeds_list), maxlen, h,
@@ -92,6 +108,9 @@ def main() -> None:
     other_path = pathlib.Path(sys.argv[2])
     out_dir = pathlib.Path(sys.argv[3])
     epochs = int(sys.argv[4]) if len(sys.argv) > 4 else 20
+    # 第 5 参 prefix_w=<safetensors>：前置改成另一软提示的向量（冻结）
+    prefix_w_path = next((a.split("=", 1)[1] for a in sys.argv[5:]
+                          if a.startswith("prefix_w=")), None)
 
     set_seed(42)
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -102,6 +121,14 @@ def main() -> None:
     for p in model.parameters():
         p.requires_grad_(False)
     emb_layer = model.get_input_embeddings()
+
+    prefix_W = None
+    if prefix_w_path:
+        from safetensors.torch import load_file
+        prefix_W = load_file(str(ROOT / prefix_w_path))["prompt_embeddings"].to(device)
+        prefix_W.requires_grad_(False)
+        print(f"前置模式：软提示向量 {tuple(prefix_W.shape)}（冻结），来自 {prefix_w_path}",
+              flush=True)
 
     # 与 peft PromptTuning 对齐：TEXT 初始化用首 token 重复的朴素替代——
     # 这里直接随机初始化（xavier），与 CSPD 从零训一致
@@ -131,7 +158,8 @@ def main() -> None:
         ep_loss, n = 0.0, 0
         for i in range(0, len(order), 4):
             out = forward_batch(model, emb_layer, tok, order[i:i + 4],
-                                other_rows, W, device, rng, train=True)
+                                other_rows, W, device, rng, train=True,
+                                prefix_W=prefix_W)
             out.loss.backward()
             opt.step()
             opt.zero_grad()
@@ -142,7 +170,8 @@ def main() -> None:
             v_loss, v_n = 0.0, 0
             for i in range(0, len(val_rows), 4):
                 out = forward_batch(model, emb_layer, tok, val_rows[i:i + 4],
-                                    other_rows, W, device, rng, train=False)
+                                    other_rows, W, device, rng, train=False,
+                                    prefix_W=prefix_W)
                 v_loss += out.loss.item()
                 v_n += 1
         print(f"epoch {ep+1}/{epochs}  train_loss {ep_loss/n:.4f}  "

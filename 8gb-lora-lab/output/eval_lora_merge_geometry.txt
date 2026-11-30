@@ -1,0 +1,37 @@
+Δ 几何：Δp（政策 fix2）vs Δs（风格）
+
+Δ = (α/r)·B@A 全程 fp32，逐层累加用 float64
+
+## 全局（196 个同时挂 p/s 的 LoRA 层）
+‖Δp‖² = 2.797396e+01   ‖Δs‖² = 8.848005e+00   <Δp,Δs> = 1.010825e+00
+L2 范数比 ‖Δs‖/‖Δp‖ = 0.5624（mean|Δ| 口径是 0.58）
+全局余弦 cos(Δp, Δs) = +0.0643
+逐层余弦：min -0.005 / 中位 +0.070 / 均值 +0.078 / max +0.205；cos>0.5 的层 0/196，cos<0 的层 1/196
+
+## 合并后的范数倍数（相对 ‖Δp‖；纯幅度曲线 1.0→17、2.0→8）
+sum11    (1.0,1.0)：1.178×   （同向上界 1+r = 1.562，正交下界 √(1+r²) = 1.147）
+lin090_09 (0.9,0.9)：1.061×
+lin070_07 (0.7,0.7)：0.825×
+lin5050   (0.5,0.5)：0.589×
+lin7030   (0.7,0.3)：0.731×
+
+## 按目标模块（余弦 / 范数比 ‖Δs‖/‖Δp‖ / 层数）
+down_proj    cos +0.072   ratio 0.598   28 层
+gate_proj    cos +0.041   ratio 0.497   28 层
+k_proj       cos +0.090   ratio 0.617   28 层
+o_proj       cos +0.077   ratio 0.634   28 层
+q_proj       cos +0.079   ratio 0.603   28 层
+up_proj      cos +0.058   ratio 0.556   28 层
+v_proj       cos +0.114   ratio 0.649   28 层
+
+## 逐层余弦最高 5 层 / 最低 5 层
+高  layers.18.self_attn.k_proj               cos +0.205   ‖Δp‖ 0.2400   ‖Δs‖ 0.1688
+高  layers.10.self_attn.v_proj               cos +0.197   ‖Δp‖ 0.2375   ‖Δs‖ 0.1628
+高  layers.9.self_attn.v_proj                cos +0.189   ‖Δp‖ 0.2378   ‖Δs‖ 0.1498
+高  layers.21.self_attn.k_proj               cos +0.184   ‖Δp‖ 0.2579   ‖Δs‖ 0.1673
+高  layers.14.self_attn.k_proj               cos +0.180   ‖Δp‖ 0.2443   ‖Δs‖ 0.1696
+低  layers.22.self_attn.q_proj               cos -0.005   ‖Δp‖ 0.3870   ‖Δs‖ 0.2284
+低  layers.26.self_attn.k_proj               cos +0.002   ‖Δp‖ 0.2859   ‖Δs‖ 0.1635
+低  layers.27.self_attn.k_proj               cos +0.002   ‖Δp‖ 0.3085   ‖Δs‖ 0.1553
+低  layers.12.self_attn.k_proj               cos +0.008   ‖Δp‖ 0.2544   ‖Δs‖ 0.1467
+低  layers.25.mlp.up_proj                    cos +0.015   ‖Δp‖ 0.6437   ‖Δs‖ 0.3024

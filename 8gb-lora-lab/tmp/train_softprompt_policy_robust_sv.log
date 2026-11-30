@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5149.19it/s]
+前置模式：软提示向量 (256, 1024)（冻结），来自 output/style-softprompt-robust/prompt_embeddings.safetensors
+可训练参数: 262144（256×1024，随机初始化）
+数据 277 行 = 训练 250 + 验证 27；前置领域样本 80 条
+epoch 1/20  train_loss 2.5370  val_loss 1.9818  (212s)
+epoch 2/20  train_loss 1.7484  val_loss 1.7045  (422s)
+epoch 3/20  train_loss 1.5434  val_loss 1.5481  (639s)
+epoch 4/20  train_loss 1.4086  val_loss 1.3940  (850s)
+epoch 5/20  train_loss 1.3044  val_loss 1.3223  (1059s)
+epoch 6/20  train_loss 1.1972  val_loss 1.2351  (1268s)
+epoch 7/20  train_loss 1.1625  val_loss 1.1280  (1463s)
+epoch 8/20  train_loss 1.0908  val_loss 1.0628  (1673s)
+epoch 9/20  train_loss 0.9923  val_loss 1.0146  (1886s)
+epoch 10/20  train_loss 0.9724  val_loss 0.9200  (2101s)
+epoch 11/20  train_loss 0.8794  val_loss 0.9764  (2310s)
+epoch 12/20  train_loss 0.8397  val_loss 0.8645  (2522s)
+epoch 13/20  train_loss 0.8094  val_loss 0.8106  (2726s)
+epoch 14/20  train_loss 0.7636  val_loss 0.8114  (2939s)
+epoch 15/20  train_loss 0.7017  val_loss 0.7585  (3139s)
+epoch 16/20  train_loss 0.6521  val_loss 0.6605  (3353s)
+epoch 17/20  train_loss 0.6348  val_loss 0.6897  (3562s)
+epoch 18/20  train_loss 0.5681  val_loss 0.5642  (3770s)
+epoch 19/20  train_loss 0.5009  val_loss 0.5557  (3983s)
+epoch 20/20  train_loss 0.4660  val_loss 0.5170  (4194s)
+已保存 output\policy-softprompt-robust-spvec\prompt_embeddings.safetensors  总耗时 4194s
+train exit=0
