@@ -1,12 +1,12 @@
 ---
-title: "Concatenation Is Not Composition, It's a Contest: Soft Prompts Score 14/20 Alone and 0 in Every Combination"
+title: "Concatenation Is a Contest, Not a Composition: 14/20 Alone, 0 Together"
 published: false
 description: "Two soft prompts that each work alone score 0 in all 8 concatenations. Colonization, mixing, collapse — and a morning conclusion that lived two and a half hours."
-tags: ai, machinelearning, llm, peft
+tags: python, machinelearning, pytorch, peft
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 
-# Concatenation Is Not Composition, It's a Contest: Soft Prompts Score 14/20 Alone and 0 in Every Combination
+# Concatenation Is a Contest, Not a Composition: 14/20 Alone, 0 Together
 
 The idea for this post came out of a discussion of two papers. [BaseRSI](https://arxiv.org/abs/2611.24578) "writes back" the abilities of an external harness into the weights; [CSPD](https://arxiv.org/abs/2611.27376) goes the other direction — it distills each RL expert into a soft prompt of 256 vectors, and at inference time you concatenate them. At the time I offered two takes: **format travels by prompt; facts only hold steady in the weights**, and **two prompts that each work on their own don't compose when you concatenate them — "concatenation is colonization."**
 

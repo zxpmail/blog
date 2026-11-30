@@ -2,7 +2,7 @@
 title: "I Built a Training Ground for MoE: Routing Collapse, the Balance Tax, and Feedback"
 published: false
 description: "A toy MoE lab in minutes on a CPU: collapse is real (2.7 of 8 experts starve), the balance tax is near zero at toy scale, and identical experts never specialize on their own."
-tags: ai, machinelearning, llm, evaluation
+tags: python, machinelearning, pytorch, cuda
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 

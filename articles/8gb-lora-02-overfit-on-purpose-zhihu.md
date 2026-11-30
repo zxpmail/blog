@@ -1,10 +1,10 @@
 # 我故意把模型训坏了：loss 降到 0.00016，评测分数反而涨了
 
-上一篇欠了三个问题：数据怎么洗、怎么判断"学会了"而不是"背下来了"、过拟合长什么样。
+train loss 0.00016，20 道题答对 19 道，eval loss 比正常版还低。按所有常规指标，这是一个"更好"的模型——直到我问了它一句手册里根本没写的问题。
 
-这篇用一次对照实验回答。同数据、同超参，只把 6 轮改成 30 轮。
+同数据、同超参，我只把 6 轮改成了 30 轮。结论有点难受：它坏掉的时候，所有常规指标都在说"没事"。
 
-结论有点难受：它坏掉的时候，所有常规指标都在说"没事"。
+（上一篇欠了三个问题——数据怎么洗、怎么判断"学会了"而不是"背下来了"、过拟合长什么样——这篇用一次对照实验一起还。）
 
 ---
 
@@ -91,17 +91,8 @@ seen_norm = {norm(r["instruction"]) for r in rows}
 for q, _ in EVAL:
     assert norm(q) not in seen_norm, f"归一化后重复: {q}"
 
-# 层2：字符 3-gram Jaccard，超阈值人工复核（不 assert，打印）
-def grams(s, n=3):
-    s = norm(s); return {s[i:i+n] for i in range(len(s)-n+1)}
-
-for q, _ in EVAL:
-    gq = grams(q)
-    hits = [(len(gq & grams(r["instruction"])) / len(gq | grams(r["instruction"])),
-             r["instruction"]) for r in rows]
-    top = max(hits)
-    if top[0] > 0.7:
-        print(f"⚠️ 疑似近重复 {top[0]:.2f} | 评测:{q} | 训练:{top[1]}")
+# 层2：字符 3-gram Jaccard > 0.7 只打印、不 assert，疑似近重复交人工复核
+# （十来行，完整脚本和三道闸一起评论区置顶）
 ```
 
 "怎么判断学会了"这个问题，一半答案在这几行里：先保证考题没教过，分数才有意义。

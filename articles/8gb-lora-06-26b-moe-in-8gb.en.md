@@ -2,7 +2,7 @@
 title: "Fitting 26B Into 8GB: A 64GB-RAM Simulation"
 published: false
 description: "A 26B MoE at ~2-bit is 7.26GB. Put the experts in 64GB of RAM and the capacity wall disappears, replaced by a PCIe wall. Measured: 5.3 to 107 tok/s."
-tags: ai, cuda, llm, performance
+tags: python, cuda, machinelearning, performance
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 

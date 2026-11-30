@@ -2,7 +2,7 @@
 title: "Move Fewer Bytes: Quantization and MoE on an 8GB Card — But the Kernel Has to Deliver"
 published: false
 description: "fp16 doubles speed for free. q4 should give 6.4x and gives 3.1x, because the dequant kernel only reaches 48% of bandwidth. Six iterations later: 211 GB/s."
-tags: ai, cuda, llm, performance
+tags: python, cuda, machinelearning, performance
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 

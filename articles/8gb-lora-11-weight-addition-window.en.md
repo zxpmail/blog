@@ -1,12 +1,12 @@
 ---
-title: "Weight Addition Isn't Composition Either: Each Ability Lives in a 0.9–1× Window, and There's Only One Share"
+title: "Weight Addition Isn't Composition Either: Every Ability Wants 0.9×, and There's Only 1"
 published: false
 description: "Adding two LoRA deltas is not composition either: each ability needs a 0.9–1× share of weight, shares sum to 1, and full-strength addition goes 17→1. TIES gets back to 6."
-tags: ai, machinelearning, llm, peft
+tags: python, machinelearning, pytorch, peft
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 
-# Weight Addition Isn't Composition Either: Each Ability Lives in a 0.9–1× Window, and There's Only One Share
+# Weight Addition Isn't Composition Either: Every Ability Wants 0.9×, and There's Only 1
 
 At the end of Part 10 I dug a hole for myself: "if you really want abilities to compose, you most likely have to go back to the weights side — that's a different ledger." This post is that ledger. The answer up front: **the weights side can't compose either.** But the way it loses is completely different from concatenation. Concatenation is a positional contest (who swallows whom); addition is a **contest for shares**: each ability insists on close to one full share of weight — no more, no less — before it will live (less is dilution, more is overshoot), and the weights only sum to 1. 0.9 + 0.9 = 1.8 — it never adds up from the start.
 

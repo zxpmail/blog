@@ -2,7 +2,7 @@
 title: "It Finds the Clause but Can't Use It: 16 Application Questions"
 published: false
 description: "A fine-tuned 0.6B model cites the right clause 15/16 times but applies it only 10/16. 16 application questions, a two-layer score, and two controls that failed to move the wall."
-tags: ai, machinelearning, llm, evaluation
+tags: python, machinelearning, llm, evaluation
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 

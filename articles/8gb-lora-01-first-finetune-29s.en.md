@@ -2,7 +2,7 @@
 title: "29 Seconds to a Fine-Tune: What an 800-Yuan GPU Can Actually Do"
 published: false
 description: "Two days of debugging, a 29-second pipeline check, and 8 minutes of training that turned a 0/20 base model into 18/20 on an 8GB RTX 3070 Laptop."
-tags: ai, machinelearning, llm, cuda
+tags: python, tutorial, machinelearning, pytorch
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 
@@ -19,7 +19,7 @@ Every number here matches a screenshot on my disk; every command copies as-is.
 - **Pipeline check:** 12 steps / 29 seconds — which learn nothing; it only proves the plumbing is connected
 - **Actual learning:** 264 samples / 180 steps / 8 min 27 sec, peak VRAM 4.6 GB
 - **Artifact:** adapter_model.safetensors, 80 MB
-- **Result:** on 20 new question phrasings, base model 0/20, fine-tuned **18/20**
+- **Result:** on 20 new question phrasings, base model 0/20, fine-tuned **18/20** ("correct" means the answer cites the right article number — scoring looks at the citation, not the content. That's the metric; stated up front.)
 - **The biggest trap:** pip swapped my CUDA build of torch for the CPU build without telling me
 
 If you have a gaming card gathering dust, this should let you skip my two days.

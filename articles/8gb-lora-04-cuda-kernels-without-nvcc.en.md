@@ -2,7 +2,7 @@
 title: "CUDA Kernels Without nvcc: From 37 to 83 tok/s"
 published: false
 description: "CUDA Toolkit refused to install 7 times on this machine — so I compiled GEMV kernels through the NVRTC DLL hiding in a pip package. 192 vs 432 GB/s, same hardware."
-tags: ai, cuda, llm, performance
+tags: python, tutorial, cuda, performance
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 

@@ -2,7 +2,7 @@
 title: "Twenty Photos to Teach a Model Your Cat: It Could Already See"
 published: false
 description: "20 training images, Qwen2.5-VL-3B + LoRA on an 8GB GPU. The base model already scored 50/60 — fine-tuning to 55/60 bought Chinese labels and output format, not 'seeing the cat'."
-tags: ai, machinelearning, llm, evaluation
+tags: python, machinelearning, pytorch, tutorial
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 
@@ -136,10 +136,8 @@ One table sums up the ledger: Bengal +6, Russian Blue −1, British Shorthair ±
 
 1. **Measure the base model before talking about "teaching".** I walked in with the "0 → taught" assumption, and base 50/60 taught me a lesson. A multimodal base model's zero-shot prior is far stronger than a text model's — **no baseline, and your delta is fiction**
 2. **Definitions like "20 images" belong in assertions, not prose.** `assert len(train_flat) == 20` in code is harder than writing it a hundred times in the article
-3. **Scoring key lists must be mutually exclusive, and must guard against "negated mentions".** An answer like "not a British Shorthair, it's a Bengal" would be judged the wrong way by first-match — the zero multi-key hits across 130 answers here were verified, not assumed
-4. **Keyword hit ≠ ability.** The base model's feature-question ✓ was a breed name colliding with the vocabulary; one human look at the answer tells you its quality — **automated scoring handles pass/fail, humans handle quality**
-5. **When both models sink on the same image, suspect the image first, not the training.** `_87`/`_74` are the test: data difficulty and model capability need separate ledgers — but at small sample sizes "hard image" and "data doesn't cover it" can't be separated, so suspecting isn't concluding
-6. **Record regressions separately.** Russian Blue 20 → 19 is invisible inside the 55 total; it only shows up when you break it out per breed — **aggregate scores lie, broken-out tables don't**
+3. **Keyword scoring has two blind spots: direction and quality.** Key lists must be mutually exclusive and guard against "negated mentions" — an answer like "not a British Shorthair, it's a Bengal" would be judged the wrong way by first-match; the zero multi-key hits across 130 answers here were verified, not assumed. And a keyword hit ≠ ability: the base model's feature-question ✓ was a breed name colliding with the vocabulary — one human look at the answer tells you its quality. **Automated scoring handles pass/fail, humans handle quality**
+4. **Keep separate ledgers: image difficulty vs. training, and regressions on their own.** When both models sink on the same image (`_87`/`_74`), suspect the image first, not the training — though at small sample sizes "hard image" and "data doesn't cover it" can't be separated, so suspecting isn't concluding. And record regressions separately: Russian Blue 20 → 19 is invisible inside the 55 total; it only shows up when you break it out per breed — **aggregate scores lie, broken-out tables don't**
 
 ## 8. Honest limits
 

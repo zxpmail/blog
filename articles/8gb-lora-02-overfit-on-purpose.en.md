@@ -2,7 +2,7 @@
 title: "I Trained My Model on Purpose Until It Broke — and Every Metric Said 'Fine'"
 published: false
 description: "Same data, same hyperparameters, 6 epochs vs 30. Train loss hit 0.00016, the eval score went UP to 19/20 — and the model was more broken than ever."
-tags: ai, machinelearning, llm, cuda
+tags: python, machinelearning, pytorch, evaluation
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 
@@ -99,17 +99,8 @@ seen_norm = {norm(r["instruction"]) for r in rows}
 for q, _ in EVAL:
     assert norm(q) not in seen_norm, f"duplicate after normalization: {q}"
 
-# Layer 2: character 3-gram Jaccard, manual review above threshold (print, don't assert)
-def grams(s, n=3):
-    s = norm(s); return {s[i:i+n] for i in range(len(s)-n+1)}
-
-for q, _ in EVAL:
-    gq = grams(q)
-    hits = [(len(gq & grams(r["instruction"])) / len(gq | grams(r["instruction"])),
-             r["instruction"]) for r in rows]
-    top = max(hits)
-    if top[0] > 0.7:
-        print(f"⚠️ suspected near-duplicate {top[0]:.2f} | eval:{q} | train:{top[1]}")
+# Layer 2: character 3-gram Jaccard > 0.7 — print only, don't assert; a human reviews the flagged pairs
+# (about ten lines; the full script ships with the three gates in the pinned comment)
 ```
 
 Make sure the exam was never taught; only then does the score mean anything. Ceiling: phrasings isolate, knowledge doesn't — hence "closed task."

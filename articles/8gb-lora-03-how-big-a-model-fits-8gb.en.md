@@ -2,7 +2,7 @@
 title: "How Big a Model Fits on 8GB? Three Models, One Question, and the Arithmetic"
 published: false
 description: "One 8GB RTX 3070 Laptop, three Ollama models, one identical question, nvidia-smi every second. The answer is a division: tok/s ≈ effective bandwidth ÷ model size."
-tags: ai, machinelearning, llm, cuda
+tags: python, machinelearning, cuda, performance
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 
