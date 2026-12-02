@@ -1,0 +1,20 @@
+物理显存 8.00 GB；计时 63 步/配置（= 1 epoch 批数），warmup 2 步不计
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 132/311 [00:00<00:00, 1316.95it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1699.97it/s]
+平均序列长度（40 样本推算）：
+  text: 409 tokens
+  vector: 414 tokens
+text   b=4  mean=2.922s  win[1-10]=3.499  [26-36]=2.664  [53-63]=2.597  alloc=9.32G resid=15.89G
+       最近8采样 temp 55~60C sm 1860~1980MHz power 69~83W
+vector b=4  mean=4.201s  win[1-10]=3.834  [26-36]=4.390  [53-63]=4.426  alloc=9.62G resid=20.03G
+       最近8采样 temp 67~69C sm 1950~1965MHz power 71~80W
+vector b=2  mean=0.723s  win[1-10]=0.797  [26-36]=0.713  [53-63]=0.663  alloc=5.36G resid=20.03G
+       最近8采样 temp 70~72C sm 1770~1950MHz power 76~87W
+text   b=2  mean=0.734s  win[1-10]=0.727  [26-36]=0.766  [53-63]=0.715  alloc=5.25G resid=20.03G
+       最近8采样 temp 71~73C sm 1695~1950MHz power 78~84W
+
+=== 汇总：vector/text 比值 ===
+b=4: text 2.922s  vector 4.201s  ratio 1.44x  | 窗口比 早期 1.10  末期 1.70
+       alloc text 9.32G / vector 9.62G (超售，物理 8.00G)
+b=2: text 0.734s  vector 0.723s  ratio 0.98x  | 窗口比 早期 1.10  末期 0.93
+       alloc text 5.25G / vector 5.36G (物理内，物理 8.00G)
+全程 GPU：gpu temp 36~73C sm 390~1980MHz power 43~87W
