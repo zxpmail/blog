@@ -1,22 +1,20 @@
 ---
-title: "Weight Addition Isn't Composition Either: Every Ability Wants 0.9×, and There's Only 1"
+title: "Weight Addition Isn't Composition Either: Abilities Live in a 0.9–1× Window, and the Quota Is Only 1"
 published: false
 description: "Adding two LoRA deltas is not composition either: each ability wants a 0.9–1× share of weight and the shares sum to 1 — measured at (0.9,0.9): 1/20. Full-strength addition 17→1 is almost entirely interference; TIES gets back to 6."
 tags: python, machinelearning, pytorch, peft
 series: "Fine-Tuning on an 800-Yuan GPU"
 ---
 
-# Weight Addition Isn't Composition Either: Every Ability Wants 0.9×, and There's Only 1
+# Weight Addition Isn't Composition Either: Abilities Live in a 0.9–1× Window, and the Quota Is Only 1
 
 At the end of Part 10 I dug a hole for myself: "if you really want abilities to compose, you most likely have to go back to the weights side — that's a different ledger." This post is that ledger. The answer up front: **the weights side can't compose either.** But the way it loses is completely different from concatenation. Concatenation is a positional contest (who swallows whom); addition is a **contest for shares**: each ability insists on close to one full share of weight — no more, no less — before it will live (less is dilution, more is overshoot), and the weights only sum to 1. 0.9 + 0.9 = 1.8 — it never adds up from the start.
 
 ## TL;DR
 
-- Both LoRAs work alone: policy fix2 **17/20**; the style LoRA (freshly trained, 2 min 38 s) passes every style probe
-- The main table's 8 configs (2 solo controls + 6 combinations, including "mount both adapters at once") — **not one keeps both sides alive**: policy citation tops out at 6/20 (lin7030, tied with full-strength TIES), style at best half-alive
+- **Two LoRAs that both work alone, yet not a single config keeps both sides alive when added together**: policy fix2 alone **17/20**, the style LoRA (freshly trained, 2 min 38 s) passes every style probe — but across the main table's 8 configs (2 solo controls + 6 combinations, including "mount both adapters at once"), policy citation tops out at 6/20 (lin7030, tied with full-strength TIES) and style is at best half-alive
 - The ledger proves the low-weight region dies of **dilution, not interference**: lin5050 and "pure 0.5 magnitude" both score **1/20** — whether style is present is irrelevant. Pure-magnitude curve **1.0→17, 0.9→17, 0.7→8, 0.5→1, 0.3→0**; the cliff sits between 0.9 and 0.7
-- **The share is a window**: full strength 0.9–1.0, half strength 0.7, death line 0.5, overshoot at 2.0. Two abilities can't both make half strength — **the two a+b>1 points were measured, not inferred: (0.9,0.9) policy 1/20 (same score and same question as full-strength addition); (0.7,0.7) policy 5/20 with style half-alive — the closest any config gets to "coexistence", still 3 below the solo-0.7 score of 8**
-- The share is a **window, not a floor**: 0.9→17, 1.0→17, **2.0→8** — the policy delta doubled on its own also gets halved; too little is dilution, too much is overshoot
+- **The share is a window, not a floor**: full strength 0.9–1.0, half strength 0.7, death line 0.5, overshoot at 2.0 (0.9→17, 1.0→17, **2.0→8** — the policy delta doubled on its own also gets halved; too little is dilution, too much is overshoot). Two abilities can't even make half strength — **the two a+b>1 points were measured, not inferred: (0.9,0.9) policy 1/20 (same score and same question as full-strength addition); (0.7,0.7) policy 5/20 with style half-alive — the closest any config gets to "coexistence", still 3 below the solo-0.7 score of 8**
 - Full-strength addition (sum11 = dual-mount, tested to the same score) **17→1, almost entirely interference**: the two deltas are nearly **orthogonal** (cosine 0.06) and the merged total norm is only 1.18× — nowhere near the 2.0× overshoot region. Two deltas that don't overlap in weight space still kill each other functionally; policy questions answered in the snarky coach's tone with fabricated clauses
 - The merging literature's remedy: **TIES at full strength (1.0/1.0) partially works, 1→6**; density 0.5 and 0.2 hit the same questions — but 6 is far from 17. The earlier "total wipeout" at 0.5/0.5 was dilution death, **that control was invalid**
 - Three-layer fragility: at 0.7 weight the format shell is still 16/17 while citations are down to 8/20 — the shell outlasts the facts
@@ -45,7 +43,7 @@ The cross terms are the same order as the main terms — **it isn't a weighted a
 
 Evaluation as in the previous part: the same 20 policy questions (17 in-policy + 3 refusals), same grading, same greedy parameters; on the style side 5 probes, scored by both the v1/v2 rubrics, **but the final call is by human reading** (reason in Checklist item 4).
 
-**Validate both ends of the pipeline first**: the manual merge at w=(1,0) must reproduce policy solo, and w=(0,1) must reproduce style solo — only then can the points in between be trusted. That validation later saved the whole article's credibility (Section 3). Three more control sets back Sections 4 through 6: pure 2.0·Δp, full-strength TIES/DARE and dual-mount (`output/eval_lora_merge_supp.txt`); the two a+b>1 mixed points (0.9,0.9) and (0.7,0.7) (`output/eval_lora_merge_grid.txt`); and the angle and norms of the two deltas (`output/eval_lora_merge_geometry.txt`).
+**Validate both ends of the pipeline first**: the manual merge at w=(1,0) must reproduce policy solo, and w=(0,1) must reproduce style solo — only then can the points in between be trusted. That validation is what makes the Section 3 ledger possible. Three more control sets back Sections 4 through 6: pure 2.0·Δp, full-strength TIES/DARE and dual-mount (`output/eval_lora_merge_supp.txt`); the two a+b>1 mixed points (0.9,0.9) and (0.7,0.7) (`output/eval_lora_merge_grid.txt`); and the angle and norms of the two deltas (`output/eval_lora_merge_geometry.txt`).
 
 ---
 
@@ -106,7 +104,7 @@ TIES and DARE outputs are uniform: long, with markdown, "以下是一些实用�
 
 ## 3. Splitting the ledger: the low-weight region dies of dilution, not interference
 
-"Merging fails" is too coarse a conclusion. Two suspects: **magnitude dilution** (the weight is discounted, the ability decays naturally) and **mutual interference** (two deltas fighting over shared weights). A third suspect, **magnitude overshoot**, doesn't take the stage until the full-strength region — Section 5. Split the ledger before concluding; run controls one at a time:
+"Merging fails" is too coarse a conclusion. Two suspects: **magnitude dilution** (the weight is discounted, the ability decays naturally) and **mutual interference** (two deltas fighting over shared weights). A third suspect, **magnitude overshoot** (the pure delta doubled — the 2.0 point in Section 4) — whether it can explain the full-strength region is settled in Section 5. Split the ledger before concluding; run controls one at a time:
 
 | Config | Policy citation | Policy format |
 |---|---|---|
@@ -152,7 +150,7 @@ Draw each side's survival line:
 - **Both at half strength: (0.7,0.7) measured policy 5/20, style half-alive** — the closest any config gets to "coexistence", both sides touched; but policy is 3 below the solo-0.7 score of 8, short of the half-strength line. (0.7,0.3) is policy half-strength, style dead; (0.3,0.7) the reverse — **nobody gets 70%**
 - Fifty-fifty: 0.5 + 0.5 = 1, looks fair, in practice both drop below the death line — lin5050 policy 1/20, style dead · mixed
 
-There's also an **upper** boundary, which I ran later: **pure 2.0·Δp = 8/20**, format shell 12/17, style questions answered with garbage shells like "「晨光」—— 每天在 08:00 起于第一片沙……" ("'Morning Light' — every day at 08:00, rising from the first patch of sand…"). The policy delta doubled on its own, with no style in sight, also gets halved. I tested the same point on the style side: **pure 2.0·Δs keeps the short-sentence shell, the style is even sharper, but the content starts rambling** ("减肥自救这招，练出两组底子：哑铃二十个一组力，举重三十一次成硬伤……别当哑巴" — "this self-rescue trick for weight loss builds two sets of foundations: twenty dumbbells per set of strength, thirty-one lifts into a hard injury… don't be a mute") — the two sides overshoot differently (policy loses facts, style loses coherence), but neither is "more is better". **The share isn't "the more the better"; it's a window**: 0.9–1.0 full strength, 2.0 overshoot. So the share arithmetic is tighter than "can't make the sum" — each ability wants "close to one share, no more, no less", and two windows added together far exceed 1. (Only one point, 2.0, was tested on each side's upper edge; where overshoot begins between 1.1 and 1.5 wasn't scanned.)
+There's also an **upper** boundary: **pure 2.0·Δp = 8/20**, format shell 12/17, style questions answered with garbage shells like "「晨光」—— 每天在 08:00 起于第一片沙……" ("'Morning Light' — every day at 08:00, rising from the first patch of sand…"). The policy delta doubled on its own, with no style in sight, also gets halved. I tested the same point on the style side: **pure 2.0·Δs keeps the short-sentence shell, the style is even sharper, but the content starts rambling** ("减肥自救这招，练出两组底子：哑铃二十个一组力，举重三十一次成硬伤……别当哑巴" — "this self-rescue trick for weight loss builds two sets of foundations: twenty dumbbells per set of strength, thirty-one lifts into a hard injury… don't be a mute") — the two sides overshoot differently (policy loses facts, style loses coherence), but neither is "more is better". **The share isn't "the more the better"; it's a window**: 0.9–1.0 full strength, 2.0 overshoot. So the share arithmetic is tighter than "can't make the sum" — each ability wants "close to one share, no more, no less", and two windows added together far exceed 1. (Only one point, 2.0, was tested on each side's upper edge; where overshoot begins between 1.1 and 1.5 wasn't scanned.)
 
 Three boundary points measured: **(0.9,0.1) policy 16/20 alive, style dead** (style questions answered as "加班费、绩效奖金等法定福利已通过工资卡发放，建议您联系 HR" — "overtime pay, performance bonuses and other statutory benefits have been paid via payroll card; please contact HR" — policy colonization); **(0.1,0.9) style alive, policy 0/20** ("工作累不放就垮，休息是身体的救火药……周末泡个温泉，身心一起松" — "work tired and never resting, you'll collapse; rest is the body's fire extinguisher… soak in a hot spring this weekend, body and mind together" — every probe passes); **(0.5,0.5) both dead**. Add the two a+b>1 points and **not one point lets both sides reach half strength at once — the closest, (0.7,0.7), has policy at 5 < 8.**
 
@@ -162,9 +160,19 @@ One possible objection: the two deltas aren't the same size. Measured — policy
 
 ## 5. Full-strength addition: 17 → 1 is almost entirely interference
 
-With the dilution ledger settled, one config remains unaccounted for: sum11 = Δp + Δs, both at full strength. It's simultaneously the mathematical equivalent of "mount both adapters" — the LoRA forward pass is linear, and base + Δp + Δs with each adapter carrying its own α/r=2 scaling is exactly the same expression. I later ran the dual-mount forward pass: **1/20, format 1/17, hits the same single question (housing fund), same score as sum11** — the equivalence holds at the score level; only 1/5 are verbatim identical, a fork in the numerical path (Checklist item 6).
+With the dilution ledger settled, one config remains unaccounted for: sum11 = Δp + Δs, both at full strength. It's simultaneously the mathematical equivalent of "mount both adapters" — the LoRA forward pass is linear, and base + Δp + Δs with each adapter carrying its own α/r=2 scaling is exactly the same expression. The dual-mount forward pass: **1/20, format 1/17, hits the same single question (housing fund), same score as sum11** — the equivalence holds at the score level; only 1/5 are verbatim identical, a fork in the numerical path (Checklist item 6).
 
 Result: **policy 1/20**. Policy's weight is again 1.0; pure policy is 17. The intuition says "all 16 points are interference," but another explanation has to be ruled out first: did the total magnitude overshoot? The last section's 2.0·Δp = 8 shows doubling on its own can halve an ability — if sum11's total norm were also near 2×, overshoot could explain most of it. So measure the geometry first (`scripts/delta_geometry.py`: per-layer fp32 deltas, accumulated over all 196 layers in float64):
+
+| Measurement | Value |
+|---|---|
+| cos(Δp, Δs), global | **+0.064** (per-layer max 0.205; no layer above 0.5) |
+| ‖Δs‖ / ‖Δp‖ | 0.56 |
+| ‖Δp + Δs‖ / ‖Δp‖ (sum11) | **1.18** (upper bound 1.56 if fully aligned, orthogonal lower bound 1.15) |
+| sum11's component along Δp | **1.04×** |
+| ‖0.9Δp + 0.9Δs‖ / ‖Δp‖ | 1.06 |
+
+The two deltas are **nearly orthogonal**. Decomposing sum11 along Δp's direction: the policy-direction component is only 1.04× — almost no overshoot; what gets added is a **0.56× perturbation perpendicular to it**. The merged total norm is only 1.18×, nowhere near the 2.0× overshoot region; interpolating linearly along the pure-magnitude curve (1.0→17, 2.0→8), at 1.18× it costs at most 2 points (1.1–1.5 wasn't scanned — that's interpolation, not measurement).
 
 | Config | Policy score | What this line item is |
 |---|---|---|
@@ -172,7 +180,7 @@ Result: **policy 1/20**. Policy's weight is again 1.0; pure policy is 17. The in
 | Pure 2.0·Δp (no style) | **8** | magnitude overshoot — but sum11's component along Δp is only 1.04×, it never gets here |
 | sum11 (Δp + Δs) | **1** | **interference: a 0.56×, nearly orthogonal perturbation** (netting out overshoot by interpolation, at least 14 points) |
 
-The style side gets hit too: style solo passes all 5 probes; under sum11 it's half-alive and colonized by policy ("周末不想出门正常吗？" → "根据《员工手册》「工作时间」（第1条）……每周双休" — "Is it normal not to want to go out on weekends?" → "Per the Employee Handbook's「Working Hours」(Art. 1)… two-day weekends").
+The style side gets hit too: style solo passes all 5 probes; under sum11 it's half-alive and colonized by policy ("周末不想出门正常吗？" → "根据《员工手册》「工作时间」（第1条）……每周双休" — "Is it normal not to want to go out on weekends?" → "Per the Employee Handbook's「Working Hours」(Art. 1)… two-day weekends"); (0.9,0.9)'s style questions look the same.
 
 So the complete cause-of-death distribution: **the low-weight region dies of dilution (same score as the control); the full-strength region dies of interference** — and interference from an orthogonal direction: two deltas that don't overlap in weight space still kill each other functionally. Overshoot is a matter on another axis; it shows up only for pure 2.0·Δp and cannot explain sum11. Dilution and interference meet at 0.5 — by then both sides are on the floor, and nobody can tell who struck the blow.
 
@@ -182,7 +190,7 @@ So the complete cause-of-death distribution: **the low-weight region dies of dil
 
 If the disease is "two tasks in sign conflict on shared parameters", then the literature's TIES (prune → elect signs → merge same-sign parameters only) and DARE (random drop + rescale) are the on-target medicine.
 
-In the first version I scanned density at w=0.5/0.5; five configs all 0, and I nearly wrote "wrong medicine". Later I realized: **pure 0.5·Δp on its own is 1/20** — that control died of dilution and never tested what TIES was supposed to test. The CSPD paper from Part 10 used scaling 1.0, density 0.2 for its own TIES baseline. Rerun at full weight:
+Scanning density at w=0.5/0.5 gives five configs all 0 — it looks like "wrong medicine". But **pure 0.5·Δp on its own is 1/20**: that control died of dilution and never tested what TIES was supposed to test. The CSPD paper from Part 10 used scaling 1.0, density 0.2 for its own TIES baseline. Rerun at full weight:
 
 | Config | Weights | Density | Policy citation | Style |
 |---|---|---|---|---|
@@ -194,7 +202,7 @@ In the first version I scanned density at w=0.5/0.5; five configs all 0, and I n
 
 **TIES does work in its designed scenario: 1→6.** Both densities hit the same 6 questions (弹性打卡 flex check-in, 公积金 housing fund, 报销 reimbursement, 远程办公 remote work, 丧假 bereavement leave, 夜间交通 night transport) — insensitive to density. But 6 is two-thirds short of 17, and the style side is still dead. How much it rescues and why only 6 — that layer wasn't dismantled — and Section 5's geometry adds a counter-intuitive footnote: TIES is designed for task vectors in **sign conflict** on shared parameters, yet these two deltas are nearly orthogonal (cos 0.06) — there was little conflict to resolve in the first place. Its 6 looks more like pruning diluting the perturbation (density 0.5 and 0.2 scoring the same on the same questions fits "sparse enough is enough") — an interpretation, not a measurement. DARE's random drop + rescale scatters the delta even harder: 0/20.
 
-The conclusion becomes one sentence: **TIES wasn't the wrong medicine — I fed the wrong dose in the first version. The control's weights must first clear the survival line (≥0.9); below it, a total wipeout says nothing at all.** DARE at full strength is still 0; this medicine doesn't work under this setup. Even at the right dose, TIES only pulls the "contest" back from a rout to 6 points — far from "composition."
+The conclusion becomes one sentence: **TIES wasn't the wrong medicine — the dose was wrong. The control's weights must first clear the survival line (≥0.9); below it, a total wipeout says nothing at all.** DARE at full strength is still 0; this medicine doesn't work under this setup. Even at the right dose, TIES only pulls the "contest" back from a rout to 6 points — far from "composition."
 
 ---
 
@@ -204,7 +212,7 @@ The conclusion becomes one sentence: **TIES wasn't the wrong medicine — I fed 
 2. **When addition fails, split the ledger — and measure the geometry before you split.** lin5050 and lin050_0 both 1/20 — that's dilution; sum11's 17→1 was at one point going to be "subtract the 2.0·Δp overshoot (17→8), the rest is interference" — measuring the two deltas' cosine revealed they're nearly orthogonal with a total norm of only 1.18×, so for sum11 the overshoot line item doesn't exist at all. Norm and angle are a one-line computation; skip them and you'll bolt a mechanism seen at one point onto another point. The (0.9,0.9)/(0.7,0.7) arithmetic in the title was also measured, not inferred
 3. **Validate the pipeline at both ends, and validate the hit set, not just the score.** w=1.0 reproduces solo and it's the same 17 questions; w=0 reproduces the other end; a "validation pass" with same score but different questions is fake
 4. **The rubric failed again; style can only be read by a human.** v1 scored fake style because "调整" ("adjust") matched the character "整"; v2 passed short generic answers — lin090_10's style was actually dead, and v2 still gave it 5/5
-5. **The control's weights must clear the survival line before you talk mechanism.** I scanned TIES density at 0.5/0.5, total wipeout, and nearly wrote "wrong medicine" — that group died of dilution and had nothing to do with TIES; rerun at full strength, 1→6, and the conclusion reversed. The control's conditions themselves have to be "able to live"; scanning density is secondary
+5. **The control's weights must clear the survival line before you talk mechanism.** Scanning TIES density at 0.5/0.5 gives a total wipeout that looks like "wrong medicine" — that group died of dilution and had nothing to do with TIES; rerun at full strength, 1→6, and the conclusion reversed. The control's conditions themselves have to be "able to live"; scanning density is secondary
 6. **Greedy continuation is sensitive to the numerical path.** Same weights, same question: the loading path (`from_pretrained` vs `load_adapter`) and "merging back to bf16" both flip near-tied tokens ("调到 2 点" vs "调成自动模式" — "set to 2 o'clock" vs "set to automatic mode"); but rerunning the same script is verbatim identical, and ability-level scores match. **Validate by score and hit set, not verbatim**
 
 ---
@@ -213,9 +221,10 @@ The conclusion becomes one sentence: **TIES wasn't the wrong medicine — I fed 
 
 - **Single run, greedy decoding, 0.6B, two LoRAs, 22 linear-weight configs** (pure-magnitude curve 7 points, including the 2.0 overshoot point; 3 mixed points with a+b>1: sum11, (0.9,0.9), (0.7,0.7)). "Full strength needs 0.9" is a reading on these 20 questions, not a universal constant; **the share is a window, not a floor** — only one point, 2.0, was tested on each side's upper edge, where overshoot begins between 1.1 and 1.5 wasn't scanned, the style side's overshoot is only human-read with no score; sum11's "overshoot costs at most 2 points" is a linear interpolation on the pure curve, not a measurement; the 0.7 format-16 > 0.9 format-15 little inversion is noise from limited questions
 - **"Style learned" is a human-read judgment** (n=5, unblinded; the style verdicts for (0.9,0.9)/(0.7,0.7) are read the same way). v1 is only 1/5 and doesn't count; the style task itself is light (80 rows), and a stronger style task might move the threshold
+- **Set-level interference and noise can't be separated.** (0.7,0.3) shares only 3 of its 6 hits with pure 0.7, (0.7,0.7) only 2 of its 5 — but the 0.7 slot is knife-edge and there's no second numerical path to replicate on; set-level changes aren't attributed
 - **sum11 = dual-mount tested to the same score** (1/20 · 1/17, same single hit question), but only 1/5 verbatim identical — different numerical paths, same score, different text; another instance of Checklist item 6
 - **The only valid TIES/DARE control is the full-strength group** (1.0/1.0, two density points 0.5 / 0.2); no 2-D grid over weight × density; density 0.5 and 0.2 score the same and hit the same questions, so sensitivity wasn't measured. The total wipeout at 0.5/0.5 has been judged dilution death, control invalid; Section 6 keeps it only to record the mistake
-- **The 1 : 0.58 norm asymmetry has no norm-matched control** (scaling both sides to the same norm before merging is another experiment)
+- **The 1 : 0.58 norm asymmetry has no norm-matched control** (scaling both sides to the same norm before merging is another experiment); the two deltas are nearly orthogonal (cos 0.06), and whether they'd still kill each other after norm-matching is also another experiment
 - **Numbers are comparable across parts, but the carriers differ.** This part and Part 10 share the same 20 questions, grading and generation parameters, but soft prompts (P 13, Pr40 14) and LoRA (17) are two different carriers; "13 < 17" can't be read as a strict "soft prompts are worse than LoRA"
 - **The numerical-path fork has been reproduced and archived**: for the same Δ, the adapter path and the merged path diverge on 3 of 5 questions (fp32 merged back to bf16 rounding), ability-level identical; same-script reruns are verbatim identical
 
@@ -231,6 +240,8 @@ For anyone hoping to compose abilities by "carrying them over", these two parts 
 Concatenation at least leaves a winner, but the winner's facts are lost too (Part 10); addition at 0.5 leaves no winner at all, both sides reverting to base; full strength leaves a stalemate of mutual colonization.
 
 So the practical advice gets an upgrade: **stop looking for "composition" at the carrying layer.** The way out is the scheduling layer — route by question to different adapters, ensemble one level up, or simply accept "one model, one ability", and let composition happen in the system rather than in the weights. That's another series' ledger.
+
+**Concatenation and addition are both contests. "Composition" lives neither in the weights nor in the prefix — it happens in the system.**
 
 **Reproducibility.** Scripts: `scripts/eval_lora_merge.py` (main 8 configs), `eval_lora_merge_controls.py` (magnitude controls), `eval_lora_merge_ties.py` (0.5 density scan), `eval_lora_merge_supp.py` (pure 2.0 / full-strength TIES·DARE / dual-mount), `eval_lora_merge_grid.py` (the two a+b>1 mixed points), `delta_geometry.py` (cosine and norms), `merge_aux_probes.py` (Δ norm + base probes), `plot_merge.py` (figures). Per-question reports: `output/eval_lora_merge{,_controls,_ties,_curve,_supp,_grid,_aux}.txt` and `eval_lora_merge_geometry.txt`; style LoRA training log `tmp/train_lora_style.log`. Every number across 31 evaluation configs can be grepped — run it yourself and see.
 
