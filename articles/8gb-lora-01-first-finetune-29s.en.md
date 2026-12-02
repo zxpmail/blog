@@ -1,6 +1,7 @@
 ---
 title: "29 Seconds to a Fine-Tune: What an 800-Yuan GPU Can Actually Do"
-published: false
+published: true
+canonical_url: "https://dev.to/zxpmail/29-seconds-to-a-fine-tune-what-an-800-yuan-gpu-can-actually-do-15do"
 description: "Two days of debugging, a 29-second pipeline check, and 8 minutes of training that turned a 0/20 base model into 18/20 on an 8GB RTX 3070 Laptop."
 tags: python, tutorial, machinelearning, pytorch
 series: "Fine-Tuning on an 800-Yuan GPU"

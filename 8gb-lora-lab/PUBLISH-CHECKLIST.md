@@ -69,4 +69,5 @@
 - **标题**：第 10 篇缩为「Concatenation Is a Contest, Not a Composition: 14/20 Alone, 0 Together」（72 字符）；第 11 篇缩为「Weight Addition Isn't Composition Either: Every Ability Wants 0.9×, and There's Only 1」（88 字符，冒号前 40 字符在 feed 里完整露出）。frontmatter + 正文 H1 已同步；标题表已同步。
 - **第 1 篇 EN**：省流 "correct" 补了判分定义（cites the right article number），与中文版同步。
 - **正文 H1 保留**——你的 dev.to 惯例（已发稿同样带 H1，dev.to 会处理）。贴完：`published: false` → `true`、回填 `canonical_url`；`../8gb-lora-lab/` 配图需先上传 dev.to 再改 URL。
+- **第 1 篇已发 dev.to（2026-12-01 09:17Z）**：https://dev.to/zxpmail/29-seconds-to-a-fine-tune-what-an-800-yuan-gpu-can-actually-do-15do ——线上正文（API `body_markdown`）与仓内 EN 逐行比对一致，差异仅编辑器格式化（表格补齐、``` → ```plaintext）；仓内 frontmatter 已翻 `published: true` + canonical_url。评论 1 条（Abdullah Naseer `#comment_3n9en`：18/20 拆 17+3？过拟合版条号是否编造？）→ **回稿拟好未贴**：notes `blog/working-notes/reply-abdullah-naseer-part1-eval-breakdown.md`。其余 10 篇未发。
 - **第 11 篇 EN 正文**落后于中文版 11-30 的网格补点改写（另一会话在做），**贴第 11 篇前要先同步 EN 正文**。

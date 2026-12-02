@@ -23,7 +23,7 @@
 - 公众号 7/9/10 标题 11-30 去术语（见各篇 checklist）；第 11 篇标题归另一会话、未动
 - **11-30 爆文通读改题**：知乎 4（补单位 tok/s）/ 5 / 6 / 7，公众号 5 / 6 / 8——每篇 checklist 有旧题→新题与理由。知乎 3–6 另补四张柱状图（`scripts/plot_infra_charts.py`）。第 11 篇两版标题不动（用户选 A；公众号"0.9+0.9>1"经 (0.9,0.9) 实测成立），只改了开头/省流/结尾
 - 公众号稿的图在 `8gb-lora-lab/assets/wechat/`、`8gb-lora-lab/output/`、`8gb-lora-lab/tmp/moe_lab/`，发布时下载再上传；Markdown 表格需在编辑器里转微信表格
-- 第 1 篇**知乎已发**（11-25 10:30，https://zhuanlan.zhihu.com/p/2108867335301883405 ）——**线上是 r=16 / 229 条 / 40 MB / 15/20 的旧版**，与仓内现行版（r=32 / 264 条 / 80 MB / 18/20，第 2–11 篇全按它写）数字不一致，「下一篇」还指向不存在的《300 条样本之后…》。**建议原地更新**（知乎可编辑已发文、URL 不变）：物料 `8gb-lora-lab/publish/zhihu-01-{paste,guide}.md`。dev.to 未发
+- 第 1 篇**知乎、公众号均已发 11-25 旧版**（r=16 / 229 条 / 40 MB / 15/20，下一篇指向不存在的《300 条样本之后…》），仓内现行版 r=32 / 264 条 / 80 MB / 18/20（第 2–11 篇全按它写）。知乎 https://zhuanlan.zhihu.com/p/2108867335301883405 ——**可原地更新**，物料 `8gb-lora-lab/publish/zhihu-01-{paste,guide}.md`；公众号 https://mp.weixin.qq.com/s/TBeC6jXplyXHl7uQ4Di1aw （账号「瓶子」，标题仍是「40MB」）——**群发后仅可改一次且限 ~20 字，原地更新不可行**。**用户定 B（11-30）：保留旧版，第 2 篇公众号版首屏金句后加一行勘误（已加、三处同步）**。dev.to **第 1 篇已发（12-01，其余 10 篇未发）**
 - dev.to 11 篇封面：`8gb-lora-lab/assets/devto/cover-NN.png`（11-30 生成，1000×420，脚本 `scripts/make_devto_covers.py`）；贴的时候在编辑器上传。标签/标题改动见 `8gb-lora-lab/PUBLISH-CHECKLIST.md` dev.to 节
 - 第 10/11 篇 dev.to 标题 11-30 缩短（原 105/100 字符 → 72/88），frontmatter + 正文 H1 已同步
 - 完整发布清单见 `8gb-lora-lab/PUBLISH-CHECKLIST.md`
