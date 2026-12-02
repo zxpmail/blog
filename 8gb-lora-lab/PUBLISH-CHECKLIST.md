@@ -66,8 +66,8 @@
 
 - **封面**：11 张已生成 `assets/devto/cover-01.png … cover-11.png`（1000×420，脚本 `scripts/make_devto_covers.py`，改标题/数字只改 `COVER_SPECS` 重跑）。**贴每篇时在编辑器右上 Cover image 上传对应文件。** dev.to 信息流是封面卡片；这个账号此前从未设过封面（已发 30 篇 reaction 中位 3、最高 20、最近 5 篇中位 0，API 实查），封面是单点最大的杠杆。
 - **标签**：11 篇统一去 `ai`、加 `python`；PyTorch 为核心的篇（1/2/7/9/10/11）加 `pytorch`；3–6 篇保留 `cuda` + `performance`；1/4/9 加 `tutorial`。frontmatter 已改，贴的时候编辑器读 frontmatter，确认一下即可。
-- **标题**：第 10 篇缩为「Concatenation Is a Contest, Not a Composition: 14/20 Alone, 0 Together」（72 字符）；第 11 篇缩为「Weight Addition Isn't Composition Either: Every Ability Wants 0.9×, and There's Only 1」（88 字符，冒号前 40 字符在 feed 里完整露出）。frontmatter + 正文 H1 已同步；标题表已同步。
+- **标题**：第 10 篇缩为「Concatenation Is a Contest, Not a Composition: 14/20 Alone, 0 Together」（72 字符）；第 11 篇 12-03 改窗口口径「Weight Addition Isn't Composition Either: Abilities Live in a 0.9–1× Window, and the Quota Is Only 1」（100 字符，冒号前 40 字符在 feed 里完整露出；旧 88 字符版是地板口径、与正文"窗口不是地板"矛盾）。frontmatter + 正文 H1 已同步；标题表已同步。
 - **第 1 篇 EN**：省流 "correct" 补了判分定义（cites the right article number），与中文版同步。
-- **正文 H1 保留**——你的 dev.to 惯例（已发稿同样带 H1，dev.to 会处理）。贴完：`published: false` → `true`、回填 `canonical_url`；`../8gb-lora-lab/` 配图需先上传 dev.to 再改 URL。
 - **第 1 篇已发 dev.to（2026-12-01 09:17Z）**：https://dev.to/zxpmail/29-seconds-to-a-fine-tune-what-an-800-yuan-gpu-can-actually-do-15do ——线上正文（API `body_markdown`）与仓内 EN 逐行比对一致，差异仅编辑器格式化（表格补齐、``` → ```plaintext）；仓内 frontmatter 已翻 `published: true` + canonical_url。评论 1 条（Abdullah Naseer `#comment_3n9en`：18/20 拆 17+3？过拟合版条号是否编造？）→ **回稿拟好未贴**：notes `blog/working-notes/reply-abdullah-naseer-part1-eval-breakdown.md`。其余 10 篇未发。
-- **第 11 篇 EN 正文**落后于中文版 11-30 的网格补点改写（另一会话在做），**贴第 11 篇前要先同步 EN 正文**。
+- **正文 H1 保留**——你的 dev.to 惯例（已发稿同样带 H1，dev.to 会处理）。贴完：`published: false` → `true`、回填 `canonical_url`；`../8gb-lora-lab/` 配图需先上传 dev.to 再改 URL。
+- **第 10/11 篇 EN 正文已同步**（2026-11-30 15:55，blog `32a8ce0`）：EN 10 补三组对照 + tied 口径；EN 11 补网格点 + 几何 + "almost entirely interference"。**EN 11 二次同步（12-03）**：标题改窗口口径、TL;DR 8→6 条（与中文合并口径一致）、§五补几何测量表 + 分解段 + 线性内插"至多 2 分"、诚实边界补"集合级干扰与噪声分不开"条 + norm-matched 延伸、结尾金句、流程词清零（first version / ran later / nearly wrote 等 6 处）。dev.to 标题/标签/frontmatter 以现行版为准。
