@@ -123,6 +123,8 @@
 - **镜像实验 Sr-sv 已出（12:35–13:00）**：风格提示训练时前置 Pr 向量（`output/policy-softprompt-robust/` 的 W，30 轮 / 1153s / train 3.02 / val 3.71）→ `output/style-softprompt-robust-spvec/`，日志 `tmp/train_softprompt_style_robust_sv.log`，评测 `output/eval_spvec_style.txt`：**Sr-sv 单独 政策 0/20、风格活 5/5；Pr|Sr-sv（训练见过的布局）0/20、风格活 5/5 = 单独用，政策题全答成毒舌；Sr-sv|Pr（没见过的顺序）0/20、风格死（"嗯，用户问的是……"推理口气、"答案：A"、"关于一个关于一个……"）**。**完全对称 → "谁在训练时当过前置，谁就被吃；被训练的那个活得和单独用一样；没见过的顺序两边都崩"闭环。** 已写进双版 §四（"镜像一下"段 + 三行表）/省流/判据 1/§七/训练时长（Sr-sv 19 分钟）/footer/checklist。
 - **本会话实验全部收口（13:05）**：第 10 篇今天共补 4 组对照（Pr-sd / Pr-sv / Pr-sv40 / Sr-sv），第 11 篇补网格 2 点 + 几何；双版正文、checklist、PUBLISH-CHECKLIST、memory 全部同步。**未做**：Pr-sd 40 轮版（暂缓，Pr-sv 线更有信息量）；向量前置慢一倍的坐实实验（小 batch 对比）；副本同步（notes / blog 的第 10/11 篇仍是旧口径——blog 仓另一会话有未提交改动，提交前合并）。
 
+- **副本同步 + EN 收口（15:32–15:58）**：①notes `eade0f9` 已 push（第 10 篇双版 + 清单 + 3 张重渲染图；第 11 篇另一会话上午已同步过）；②blog `8a71974`（未 push——工作区还留着另一会话的 CONTEXT/02 稿/ontology 等未提交改动）四稿重生成 + lab 补 3 报告/2 日志/5 提示产物；③**EN 10/11 同步完 `32a8ce0`**：EN 10 三组对照进 §四（"Control 1/2/3"三段 + 汇总表）+ tied 口径 + §七 ruled out + 训练时长；EN 11 网格点 + 几何表 + §五标题 "17→1 is almost entirely interference" + TIES 剪枝口径 + 判据 2 + 22 配置 + frontmatter。EN 用的标题/标签原样有效，dev.to 可直接贴。PUBLISH-CHECKLIST dev.to 节的"EN 落后"提示已清。**坑**：heredoc python 脚本中途 assert 退出 = 整个文件没写盘（前面所有 OK 都是内存里的）——多步替换要容错收集 + 最后统一写盘，或分小步。
+
 ## 2026-11-30 上午（resume 会话）：爆文检查 → dev.to 封面/标签/标题 + 第 1 篇解冻
 
 - **三平台爆文检查结论**（详见 blog `CONTEXT.md`）：知乎标题最强，但 10/11 篇开头是"上一篇欠了…"的连载记账——公众号版开头就是冷读者版，可搬回知乎当第一段；公众号结构最好，4 个术语标题待改（7/9/10/11）；dev.to **11 篇零封面**（账号已发 30 篇 reaction 中位 3、最高 20、最近 5 篇中位 0，API 实查），封面是最大杠杆。
@@ -139,6 +141,12 @@
 - **首条评论**（Abdullah Naseer @userxnom，`#comment_3n9en`，09:32Z）：①问 18/20 能否拆成 17 制度内 + 3 制度外拒答；②问 train loss 0.00016 的过拟合版条号引用是否开始编造（"记忆先腐蚀引用层？"）。**回稿拟好未贴**：notes `blog/working-notes/reply-abdullah-naseer-part1-eval-breakdown.md`。答案全部来自现有报告、无新实验：`output/eval_results.txt` 两道错题都在制度内（9:40 引第 3 条应第 2 条；装游戏过拒应第 26 条）→ **15/17 + 拒答 3/3**（拒答判分 = 答案含"未找到"，`test_chat.py` L44）；过拒那题拒答时**点对了主题**「设备管理」仍拒答 = 查找成功、拒答模板赢了；`output/eval_results_overfit.txt` **19/20**、唯一错题仍是 9:40、装游戏已正确引第 26 条、拒答 3/3（标签漂移「配发电车」「员工购房贷款」）→ **制度内引用层最后坏、不是最先坏**；坏在分布外且形态是标题/条号/正文三者脱钩（Part 2 §5.4 fact ppl 1.0002 / §5.5 237/237 逐字 / §5.7 年会→第 17 条 / §7 正则硬校验）。回稿未引 Part 2 章节号（dev.to 未发 Part 2）。
 - **环境备忘**：dev.to 评论 API `GET /api/comments?a_id=` 只返回 `body_html`（无 `body`/`url` 键），要剥标签；`GET /api/articles/zxpmail/<slug>` 可取 `body_markdown` 用于比对线上稿；urllib 直连可达。
 - 顺手清掉的过时状态：EN-10/11 已同步（`32a8ce0`）；本体系列已提交（`d36db81`）。
+
+## 2026-12-03：EN-11 二次同步 + 三副本账面归一
+
+- **EN-11 二次同步**（blog `b43e8a1`，07:09）：标题 frontmatter+H1 改窗口口径「…Abilities Live in a 0.9–1× Window, and the Quota Is Only 1」（100 字符；旧 88 字符版是地板口径、与正文"窗口不是地板"矛盾）；TL;DR 8→6 条（与中文爆文通读后的合并口径一致）；§五补几何测量表（cos +0.064 / 1.18× / 分量 1.04× / 0.9Δp 范数 1.06）+ 正交分解段 + 线性内插"至多 2 分"；诚实边界补"集合级干扰与噪声分不开"条 + norm-matched 延伸；结尾金句 "Composition happens in the system"；流程词清零 6 处。**教训：12-02 只 grep 数字的"已同步"会漏爆文期改动（标题/省流/金句/流程词都不含数字），要按段落结构对。** 标题表 `8gb-lora-series-titles.md` 已同步。
+- **三副本账面归一（07:20 resume 会话）**：发现 12-02 的 dev.to 条目只写进了 blog 副本、12-03 的 checklist 改动只写了 test4/notes——已把 `PUBLISH-CHECKLIST.md` 三处合并为同一版（md5 `54062fc0`，含 dev.to 第 1 篇已发条目 + EN-11 二次同步条目）；test4 `RESUME.md` 补回 12-02 节（此前只在 blog 副本）。**规则再确认：改 test4 后必须当场 cp 到两副本，"写在哪边"不留悬念。**
+- **两仓收口（12-03 完成）**：blog 分支 `cursor/xiao-man-epistemic-distance-reply` 领先 origin **6 提交**（`8a71974`/`32a8ce0`/`b43e8a1`/`ac0dc1f`/`a61469a` + 本节 RESUME，**均未 push**）——`ac0dc1f` 提交 dev.to 发布状态（01 EN frontmatter、02 勘误、CONTEXT、标题表状态行、lab checklist 的 dev.to 行；两个混合文件用「HEAD + 对方改动」构造第一提交版本拆开），`a61469a` 提交 EN-11 记录回写；工作区已清零。notes 仓 `a140365`（CONTEXT + 回稿）+ `ebd811c`（三合一版 checklist）已提交，**未 push**。
 
 ## 下一步（用户需自行决定）
 
