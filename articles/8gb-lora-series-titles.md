@@ -15,15 +15,17 @@
 | 9 | 20 张图片教模型认你家猫：它本来就会看，缺的是叫出名字 | 20 张图教模型认你家猫，结果它本来就会看 | Twenty Photos to Teach a Model Your Cat: It Could Already See | `8gb-lora-09-twenty-cat-photos` |
 | 10 | 拼接不是组合，是竞赛：软提示单任务 14/20，拼起来 8 个配置全是 0 | 拼接不是组合，是竞赛：14/20 的软提示，一拼就归零 | Concatenation Is a Contest, Not a Composition: 14/20 Alone, 0 Together | `8gb-lora-10-concatenation-is-a-contest` |
 | 11 | 权重相加也不是组合：能力住在 0.9~1 倍的窄窗里，而配额只有 1 | 0.9+0.9>1：两个单独都能用的 LoRA，为什么加不出一个都能用的模型 | Weight Addition Isn't Composition Either: Abilities Live in a 0.9–1× Window, and the Quota Is Only 1 | `8gb-lora-11-weight-addition-window` |
+| 12 | 贴手册 4/20，贴例子 14/20：知识进上下文，示范比文档值钱 | 贴手册它学不会，贴 3 个例子就会：4/20 → 14/20 | The Handbook Buys 4/20, Three Examples Buy 14/20: Knowledge Enters the Context as Demonstrations | `8gb-lora-12-handbook-vs-examples` |
 
 ## 发布顺序与注意事项
 
-- 按顺序 1→11 发；第 10、11 篇连着发（间隔 ≤ 一周）
+- 按顺序 1→12 发；第 10、11、12 篇连着发（间隔 ≤ 一周）
 - **知乎建议 9 提前**：1 → 2 → **9** → 3 → …（11-30 爆文检查）。理由：3–7 是推理基建弧，和 1–2/8–9 的 SFT/过拟合/猫图不是一个读者群，按原序看 SFT 的休闲读者会在 3–7 流失，等不到全系列最可转的第 9 篇；第 9 篇对前文唯一依赖（"Qwen3 是纯文本所以换 VL"）已自洽。公众号 / dev.to 维持原序（公众号按篇推、dev.to 有原生 series 框）
 - 公众号 7/9/10 标题 11-30 去术语（见各篇 checklist）；第 11 篇标题归另一会话、未动
 - **11-30 爆文通读改题**：知乎 4（补单位 tok/s）/ 5 / 6 / 7，公众号 5 / 6 / 8——每篇 checklist 有旧题→新题与理由。知乎 3–6 另补四张柱状图（`scripts/plot_infra_charts.py`）。第 11 篇两版标题不动（用户选 A；公众号"0.9+0.9>1"经 (0.9,0.9) 实测成立），只改了开头/省流/结尾
 - 公众号稿的图在 `8gb-lora-lab/assets/wechat/`、`8gb-lora-lab/output/`、`8gb-lora-lab/tmp/moe_lab/`，发布时下载再上传；Markdown 表格需在编辑器里转微信表格
 - 第 1 篇**知乎、公众号均已发 11-25 旧版**（r=16 / 229 条 / 40 MB / 15/20，下一篇指向不存在的《300 条样本之后…》），仓内现行版 r=32 / 264 条 / 80 MB / 18/20（第 2–11 篇全按它写）。知乎 https://zhuanlan.zhihu.com/p/2108867335301883405 ——**可原地更新**，物料 `8gb-lora-lab/publish/zhihu-01-{paste,guide}.md`；公众号 https://mp.weixin.qq.com/s/TBeC6jXplyXHl7uQ4Di1aw （账号「瓶子」，标题仍是「40MB」）——**群发后仅可改一次且限 ~20 字，原地更新不可行**。**用户定 B（11-30）：保留旧版，第 2 篇公众号版首屏金句后加一行勘误（已加，三处同步）**。dev.to **第 1 篇已发（12-01，其余 10 篇未发）**
-- dev.to 11 篇封面：`8gb-lora-lab/assets/devto/cover-NN.png`（11-30 生成，1000×420，脚本 `scripts/make_devto_covers.py`）；贴的时候在编辑器上传。标签/标题改动见 `8gb-lora-lab/PUBLISH-CHECKLIST.md` dev.to 节
+- dev.to 12 篇封面：`8gb-lora-lab/assets/devto/cover-NN.png`（11-30 生成 01–11，12-07 补 12；1000×420，脚本 `scripts/make_devto_covers.py`）；贴的时候在编辑器上传。标签/标题改动见 `8gb-lora-lab/PUBLISH-CHECKLIST.md` dev.to 节
+- **第 12 篇（12-04 成稿、12-07 复核定稿待审）**：是第 10/11 篇的直接续篇，放在第 11 篇之后发；知乎备选标题《手册贴脸它学不会，3 个例子就会》《"组合在系统里"测完了：知识靠示范，拼接判流放》，公众号备选《知识进上下文要例子不要文档》；dev.to 标题 96 字符（冒号前 48），备选短题《Paste the Handbook, Get 4/20; Add Three Examples, Get 14/20》（59）；标签 `python, machinelearning, llm, promptengineering`
 - 第 10/11 篇 dev.to 标题 11-30 缩短（原 105/100 字符 → 72/88），frontmatter + 正文 H1 已同步；**第 11 篇 12-03 再改窗口口径**（88 → 100 字符，地板口径"Every Ability Wants 0.9×"与正文"窗口不是地板"矛盾），frontmatter + H1 + 本表已同步
 - 完整发布清单见 `8gb-lora-lab/PUBLISH-CHECKLIST.md`
