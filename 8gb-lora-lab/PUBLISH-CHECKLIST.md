@@ -1,12 +1,13 @@
-# 发布清单：公众号 11 篇（2026-11-29 复核后）
+# 发布清单：公众号 12 篇（2026-11-29 复核后；第 12 篇 2026-12-07 加入）
 
 逐篇核对项：正文数字对源、41 张图全部存在且逐张看过无裁切、图片引用顺序、需转表格数、CTA 关键词。
 各篇文末 checklist 里的"发布时注意"已汇总到这里，发布时只看这一份。
 
 ## 全局
 
-- **图片**：41 张全部就位。30 张在 `assets/wechat/`；**11 张不在**（第 7 篇 4 张在 `tmp/moe_lab/`，第 8/9/10/11 篇 7 张在 `output/`），上传时从这些路径取。`★` 标记。
-- **表格**：正文共 **26 张 Markdown 表格**，微信编辑器不保留，逐篇数见下（知乎编辑器同样不保留，按各平台处理）。
+- **图片**：45 张全部就位（12-07 更新）。33 张在 `assets/wechat/`；**12 张不在**（第 7 篇 4 张在 `tmp/moe_lab/`，第 8/9/10/11/12 篇 8 张在 `output/`），上传时从这些路径取。`★` 标记。
+- **表格**：正文共 **26 张 Markdown 表格**（第 12 篇公众号版 0 张，三张表都做成了图），微信编辑器不保留，逐篇数见下（知乎编辑器同样不保留，按各平台处理）。
+- **2026-12-07 新增第 12 篇**（`wechat-article-12.md`，2026-12-04 成稿、12-07 复核改 6 处后待审）：4 张图（首图 `output/fig_rules.png` + 3 张新转图 `code-fewshot` / `card-ladder` / `card-death`，均已注册 TARGETS；**12-07 复核后四张图全部重出**）。知乎版 `zhihu-article-12.md` 需转表格 3 张（§一 装置表、§三 三轮迭代表、§五 拼接对照表）。第 12 篇紧跟第 10/11 篇发（它是那两篇结尾"组合发生在系统里"的下半句）。
 - **2026-11-29 晚新增第 11 篇**（`wechat-article-11.md`）：3 张新转图 `code-{peft,sum11}` + `card-quota` 已注册 TARGETS 渲染；其余全局数字随之更新（41 图 / 26 表）。
 - **2026-11-29 晚审稿修改（第 2–11 篇双版全部改过；第 1 篇当时按"已发布冻结"跳过——11-30 回补 2 处到源稿；知乎线上为 11-25 旧版、待原地更新，见下表第 1 行）**：若已复制进草稿箱，**第 1–11 篇全部需要重贴**。改动最大的三篇：第 9 篇（"视觉塔冻结"概念句）、第 10 篇（CSPD 框架重写，`card-ledger.png` 重渲染）、第 11 篇（补 5 个对照后第五/六节结论反转，`fig_merge_curve.png` 加过冲点、`card-quota.png` 重渲染）。其余是脚注和措辞。各篇文末 checklist 都有"审稿后"条目列明改了什么。
 - **2026-11-30 第 11 篇网格补点后改写**（双版）：若已复制进草稿箱，**第 11 篇需要重贴**。§五"先过冲，再干扰"→"17→1 几乎全是干扰"（两条 delta 余弦 0.06、总范数 1.18×，"9 分过冲 + 7 分干扰"全部删掉）；§四加两个实测点 (0.9,0.9)=1（与 sum11 同分同题）、(0.7,0.7)=5·风格半活；`fig_merge_curve.png` 加 a+b>1 两个点重出图（1725×840）、`card-quota.png` 重渲染（1580×1492）。知乎版多一张几何小表（§五）。
@@ -33,10 +34,13 @@
 | 9 | 20 张图教模型认你家猫，结果它本来就会看 | 认猫 | ★fig_eval_vl → code-asserts → **code-base-wrong（11-29 重渲染）** → ★fig_eval_vl_breed → card-ft-cost | 2：§二 数据口径表、§四 结果表 | 2 张实验图在 `output/`；§三 yaml 块保留文本 |
 | 10 | 拼接不是组合，是竞赛：14/20 的软提示，一拼就归零 | 拼接 | ★fig_compose_controls → **code-prompt-mismatch（11-29 重渲染）** → code-colonise → code-collapse → card-ledger → card-modes | 1：§二 三方对比表（3 行，可改三行文字） | 首图在 `output/`；§六 判据清单保留文本；系列回顾只列 3 篇，可加《20 张图片教模型认你家猫》 |
 | 11 | 0.9+0.9>1：两个单独都能用的 LoRA，为什么加不出一个都能用的模型 | 合并 | ★fig_merge_curve（首图）→ code-peft → ★fig_merge_main → code-sum11 → card-quota | 2：§二 主表、§三 对照表 | 两张实验图在 `output/`；判据清单保留文本；系列回顾可加《拼接不是组合，是竞赛》（本篇前传） |
+| 12 | 贴手册它学不会，贴 3 个例子就会：4/20 → 14/20 | 示范 | ★fig_rules（首图）→ code-fewshot → card-ladder → card-death | **0**（三张表都做成了图：card-ladder / card-death，正文无 Markdown 表） | 首图在 `output/`；§一 判分代码块保留文本；**12-07 复核后 4 张图全部重出、正文改 6 处——若已复制进草稿箱需整篇重贴**；与第 8 篇标题《它背下了整本手册，却用不上》主题相邻（第 8 篇：背下≠学会；本篇：文档≠示范），发布时错开；紧跟第 10/11 篇发 |
 
 ## 顺序
 
 按 1→10 发。第 6 篇 CTA 当初按"系列收官"写，正文没有"最后一篇"字样（11-29 核过），不影响。
+
+**第 12 篇（12-07 加入）**：是第 10/11 篇的直接续篇（三篇连读才成立），放在第 11 篇之后、间隔不超过一周；它对前文的依赖只有"拼接 8 配置全 0 / 0.9+0.9>1"两个数字，开头第二段已自洽。
 
 **知乎版顺序建议（11-30）：1 → 2 → 9 → 3 → …**——第 9 篇提前到第 2 篇后面发。3–7 是推理基建弧，和 1–2/8–9 的 SFT/过拟合/猫图不是一个读者群，按原序看 SFT 的休闲读者会在 3–7 流失，等不到全系列最可转的第 9 篇；第 9 篇对前文唯一依赖（"Qwen3 是纯文本所以换 VL"）已自洽。公众号按篇推、dev.to 有原生 series 框，维持原序。
 
@@ -62,12 +66,13 @@
 - 第 10 篇知乎版 `output/fig_compose.png` 标题已改"政策提示各 20 轮"（Sr 实际 30 轮，旧标题"各 20 轮"不准），已重出图。
 - 第 9/10 篇知乎版文末 checklist 各加了一条"2026-11-29 下午复核"，记录改了什么、为什么。
 
-## dev.to 版（11 篇，含第 1 篇）—— 2026-11-30 新增
+## dev.to 版（12 篇，含第 1 篇）—— 2026-11-30 新增，第 12 篇 2026-12-07 补
 
-- **封面**：11 张已生成 `assets/devto/cover-01.png … cover-11.png`（1000×420，脚本 `scripts/make_devto_covers.py`，改标题/数字只改 `COVER_SPECS` 重跑）。**贴每篇时在编辑器右上 Cover image 上传对应文件。** dev.to 信息流是封面卡片；这个账号此前从未设过封面（已发 30 篇 reaction 中位 3、最高 20、最近 5 篇中位 0，API 实查），封面是单点最大的杠杆。
+- **封面**：12 张已生成 `assets/devto/cover-01.png … cover-12.png`（1000×420，脚本 `scripts/make_devto_covers.py`，改标题/数字只改 `COVER_SPECS` 重跑；第 12 张 12-07 补，短标题「Handbook or Examples in the Prompt?」+ 数字「4 → 14」，前 11 张重跑后 md5 不变）。**贴每篇时在编辑器右上 Cover image 上传对应文件。** dev.to 信息流是封面卡片；这个账号此前从未设过封面（已发 30 篇 reaction 中位 3、最高 20、最近 5 篇中位 0，API 实查），封面是单点最大的杠杆。
 - **标签**：11 篇统一去 `ai`、加 `python`；PyTorch 为核心的篇（1/2/7/9/10/11）加 `pytorch`；3–6 篇保留 `cuda` + `performance`；1/4/9 加 `tutorial`。frontmatter 已改，贴的时候编辑器读 frontmatter，确认一下即可。
 - **标题**：第 10 篇缩为「Concatenation Is a Contest, Not a Composition: 14/20 Alone, 0 Together」（72 字符）；第 11 篇 12-03 改窗口口径「Weight Addition Isn't Composition Either: Abilities Live in a 0.9–1× Window, and the Quota Is Only 1」（100 字符，冒号前 40 字符在 feed 里完整露出；旧 88 字符版是地板口径、与正文"窗口不是地板"矛盾）。frontmatter + 正文 H1 已同步；标题表已同步。
 - **第 1 篇 EN**：省流 "correct" 补了判分定义（cites the right article number），与中文版同步。
 - **第 1 篇已发 dev.to（2026-12-01 09:17Z）**：https://dev.to/zxpmail/29-seconds-to-a-fine-tune-what-an-800-yuan-gpu-can-actually-do-15do ——线上正文（API `body_markdown`）与仓内 EN 逐行比对一致，差异仅编辑器格式化（表格补齐、``` → ```plaintext）；仓内 frontmatter 已翻 `published: true` + canonical_url。评论 1 条（Abdullah Naseer `#comment_3n9en`：18/20 拆 17+3？过拟合版条号是否编造？）→ **回稿拟好未贴**：notes `blog/working-notes/reply-abdullah-naseer-part1-eval-breakdown.md`。其余 10 篇未发。
 - **正文 H1 保留**——你的 dev.to 惯例（已发稿同样带 H1，dev.to 会处理）。贴完：`published: false` → `true`、回填 `canonical_url`；`../8gb-lora-lab/` 配图需先上传 dev.to 再改 URL。
 - **第 10/11 篇 EN 正文已同步**（2026-11-30 15:55，blog `32a8ce0`）：EN 10 补三组对照 + tied 口径；EN 11 补网格点 + 几何 + "almost entirely interference"。**EN 11 二次同步（12-03）**：标题改窗口口径、TL;DR 8→6 条（与中文合并口径一致）、§五补几何测量表 + 分解段 + 线性内插"至多 2 分"、诚实边界补"集合级干扰与噪声分不开"条 + norm-matched 延伸、结尾金句、流程词清零（first version / ran later / nearly wrote 等 6 处）。dev.to 标题/标签/frontmatter 以现行版为准。
+- **第 12 篇 EN 已写（2026-12-07）**：blog `articles/8gb-lora-12-handbook-vs-examples.en.md`（`published: false`）。标题「The Handbook Buys 4/20, Three Examples Buy 14/20: Knowledge Enters the Context as Demonstrations」（96 字符，冒号前 48）；标签 `python, machinelearning, llm, promptengineering`（本篇不训练，不加 `pytorch`）；封面 `cover-12.png`。正文按 **12-07 复核后的中文版**写成（"流放只有一个方向""3~4 分里有 3 分送分题""示范是改写不是 SFT 原句"都在），唯一配图 `../8gb-lora-lab/output/fig_rules.png`（中文标注，贴前上传改 URL）。备选短标题《Paste the Handbook, Get 4/20; Add Three Examples, Get 14/20》（59 字符）。**至此 EN 12 篇齐；dev.to 已发 1 篇，其余 11 篇待贴。**

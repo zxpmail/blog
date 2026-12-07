@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1e222a; }
+.wrap { padding: 22px 26px 24px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f57; } .yel { background: #febc2e; } .grn { background: #28c840; }
+.tag { margin-left: 8px; color: #8b94a6; font: 13px Consolas, 'Microsoft YaHei', monospace; }
+pre { color: #e7e9ee; font: 17px/28px Consolas, 'Microsoft YaHei', monospace; white-space: pre; }
+.k { color: #9cdcfe; } .s { color: #e8b86d; } .c { color: #77b07a; } .hl { color: #ff7b72; }
+</style></head>
+<body><div class="wrap">
+  <div class="bar">
+    <div class="dot red"></div><div class="dot yel"></div><div class="dot grn"></div>
+    <div class="tag"><b>eval_rules.py —— 翻案的开关：3 个示范，其余一字未动</b></div>
+  </div>
+  <pre><span class="c"># 手册 + 指令 = 4/20；下面这 3 段贴上去 = 14/20</span>
+<span class="c"># （问题取自 SFT、对应手册第 1/7/4 条，都不在评测期望集——无泄漏；</span>
+<span class="c">#   答案按规则表要求的"引原文片段"改写，不是 SFT 原句）</span>
+
+示范（照此格式回答）：
+问：<span class="hl">每天几点上班？</span>
+答：根据《员工手册》「公司标准工作时间为每日9:00至18:00，
+    午休时间为12:00至13:00，每周双休」（第1条），每天9:00上班。
+问：<span class="hl">请病假扣钱吗？</span>
+答：根据《员工手册》「病假期间工资按基本工资的80%发放」（第7条），
+    请病假按基本工资的80%发放。
+问：<span class="hl">一天没来上班算旷工吗？</span>
+答：根据《员工手册》「无故缺勤超过2小时的按旷工1天处理」（第4条），
+    无故缺勤超过2小时按旷工1天处理。</pre>
+</div></body></html>
