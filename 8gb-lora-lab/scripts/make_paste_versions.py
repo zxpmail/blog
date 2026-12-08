@@ -32,7 +32,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parents[2]        # E:/work/blog
 ARTICLES = ROOT / "articles"
 OUT = ROOT / "8gb-lora-lab" / "publish" / "url"
-RAW = "https://raw.githubusercontent.com/zxpmail/blog/main/"
+RAW = "https://raw.githubusercontent.com/zxpmail/blog/main/8gb-lora-lab/"
 REF = "main"
 IMG_PREFIX_RE = re.compile(r"\]\(\.\./8gb-lora-lab/(?=(?:output|assets|tmp)/)")
 
