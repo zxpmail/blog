@@ -161,7 +161,7 @@ def main() -> None:
             t1 = time.perf_counter()
             cite = fmt = 0
             wrong = []
-            for e in evals:
+            for i_eval, e in enumerate(evals):
                 a = ask(tok, model, system, e["question"])
                 no = e["expect_article"]
                 if no is None:
@@ -172,13 +172,14 @@ def main() -> None:
                     cite += int(ok)
                     fmt += int(bool(FMT_RE.search(a)))
                 if not ok:
-                    wrong.append((e, a))
+                    wrong.append((i_eval, e, a))
             dt = time.perf_counter() - t1
             policy_rows[(executor, rule_name)] = (cite, fmt)
             body.append(f"=== [政策] {executor} × {rule_name} ({dt:.1f}s)："
                         f"政策引用 {cite}/{len(evals)}   政策格式 {fmt}/{n_policy}")
+            # P#nn 用评测集索引（与 eval_rules / boundary 报告一致），不是错题序号
             body.extend(f"  [P#{i:02d} expect={e['expect_article']}] Q: {e['question']}\n"
-                        f"           A: {a}" for i, (e, a) in enumerate(wrong))
+                        f"           A: {a}" for i, e, a in wrong)
             body.append("")
             print(f"  {rule_name}: 引用 {cite}/20 格式 {fmt}/{n_policy} ({dt:.1f}s)",
                   flush=True)

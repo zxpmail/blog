@@ -39,6 +39,7 @@ COVER_SPECS = [
     ("Concatenation Is a Contest, Not a Composition", "14 → 0",  "of 20 · soft prompt alone\n→ concatenated"),
     ("Weight Addition Isn't Composition Either", "0.9 + 0.9 > 1", "each ability needs 0.9×;\nthe share is 1"),
     ("Handbook or Examples in the Prompt?",     "4 → 14",         "of 20 · same handbook,\nplus 3 examples"),
+    ("Prompts Expire, Then They Bite",          "+14 → -9",       "of 20 · the same rule list,\nbase vs fine-tuned"),
 ]
 
 

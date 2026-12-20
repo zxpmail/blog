@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #ffffff; padding: 18px; }
+.card { background: linear-gradient(180deg, #fbf8f0 0%, #f5eedd 100%);
+        border: 1px solid #e9dfc8; border-radius: 18px; padding: 32px 34px;
+        box-shadow: 0 2px 14px rgba(120, 95, 40, .10); }
+.title { font: 700 26px/1.3 'Microsoft YaHei', sans-serif; color: #3a2f1c;
+         padding-left: 14px; border-left: 6px solid #c9862f; margin-bottom: 22px; }
+ul { list-style: none; }
+li { font: 18.5px/1.7 'Microsoft YaHei', sans-serif; color: #3d3526; margin: 9px 0; }
+b { color: #9a5f1c; } .up { color: #4f8a3a; } .dn { color: #b44a3c; }
+.ex { margin: 10px 0 4px; padding: 12px 16px; background: rgba(255,255,255,.55);
+      border-radius: 12px; font: 16.5px/1.65 'Microsoft YaHei', sans-serif; color: #554a35; }
+.ex i { font-style: normal; color: #9a5f1c; font-weight: 700; }
+.quote { margin-top: 22px; padding-top: 16px; border-top: 1px dashed #d8c9a6;
+         font: 16.5px/1.6 'Microsoft YaHei', sans-serif; color: #7a6a4c; }
+</style></head>
+<body><div class="card">
+  <div class="title">风格是谁说了算（10 道探针，人工读）</div>
+  <ul>
+    <li><b>基座 + 风格表</b>：口吻 <span class="up">+10</span>、结构 <span class="up">+10</span>——
+        7 个口头禅原样照搬</li>
+    <li><b>风格 LoRA + 同一张表</b>：口吻 <span class="up">+1</span>、结构 <span class="up">+0</span>——
+        表贴上去，它照旧说自己的词</li>
+    <li>基座上两半表各管一半：仅结构条 → 结构 <span class="up">+9</span>、口吻 <span class="dn">0</span>；
+        仅口吻条 → 口吻 <span class="up">+10</span>、结构 <span class="up">+5</span></li>
+  </ul>
+  <div class="ex"><i>基座贴表：</i>"废！早起是你的错！整！你得先练好基础……要我说，拉倒！"<br>
+  <i>LoRA 贴表：</i>"你这借口我全给你拆开：饭吃多少，练多久，都是借口。把底子练硬，就是本事。"<br>
+  <i>LoRA 不贴：</i>"工作累不放，先给自己十分钟深呼吸……累了就睡，明天再拼。"</div>
+  <div class="quote">同一份 80 条风格 SFT，人工提炼成 5 条规则，梯度拟合出一个分布——<br>
+  两者冲突时，<b>权重赢文本</b>。规则表是 SFT 的有损摘要，LoRA 才是 SFT 本身。</div>
+</div></body></html>

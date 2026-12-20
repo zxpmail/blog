@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1e222a; }
+.wrap { padding: 22px 26px 24px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f57; } .yel { background: #febc2e; } .grn { background: #28c840; }
+.tag { margin-left: 8px; color: #8b94a6; font: 13px Consolas, 'Microsoft YaHei', monospace; }
+pre { color: #e7e9ee; font: 17px/28px Consolas, 'Microsoft YaHei', monospace; white-space: pre; }
+.k { color: #9cdcfe; } .s { color: #e8b86d; } .c { color: #77b07a; } .hl { color: #ff7b72; } .y { color: #dcdcaa; }
+</style></head>
+<body><div class="wrap">
+  <div class="bar">
+    <div class="dot red"></div><div class="dot yel"></div><div class="dot grn"></div>
+    <div class="tag"><b>第 12 篇那张规则表 P4，system message 里一共四样东西</b></div>
+  </div>
+  <pre><span class="c"># 贴在基座上：0/20 → 14/20。本篇把它原样贴到微调好的模型上。</span>
+
+<span class="k">[1] 格式指令</span>   先给结论，再引用原文，
+              格式必须是<span class="s">「原文片段」（第N条）</span>，例如「…」（第1条）
+<span class="k">[2] 弃答规则</span>   手册里没有的公司问题回答「未找到」
+<span class="k">[3] 手册全文</span>   《员工手册》5890 字节，33 条制度
+<span class="k">[4] 3 个示范</span>   问：每天几点上班？  答：根据《员工手册》「…」（第1条）…
+              （取自 SFT 第 1/7/4 条，不在评测期望集）
+
+<span class="c"># 拆账时分别贴：中性一句 / 只贴 [3] / [1]+[2]+[3] / 全部</span>
+<span class="y">在基座上最没用的两样（[1] 格式 0/17、[2] 只送 3 分），</span>
+<span class="y">到了训过的模型上，恰好是最毒的两样。</span></pre>
+</div></body></html>
