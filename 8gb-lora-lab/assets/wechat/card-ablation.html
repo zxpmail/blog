@@ -22,11 +22,12 @@ b { color: #9a5f1c; } .up { color: #4f8a3a; font-weight: 700; } .dn { color: #b4
     <tr><th>harness</th><th>基座</th><th>微调 fix2（不贴 = 17）</th></tr>
     <tr><td>H0 仅手册</td><td>1</td><td>5</td></tr>
     <tr><td><b>H* 进化后</b></td><td><b>10</b>（格式 0）</td><td><b>11</b>（格式 16）<span class="dn">　−6</span></td></tr>
+    <tr><td><b>H*′ few-shot 排第一</b></td><td><b>12</b>（格式 14）</td><td><b>8</b>（格式 9）<span class="dn">　−9</span></td></tr>
     <tr><td>手写 P4（上一篇）</td><td>14（格式 13）</td><td>8 <span class="dn">　−9</span></td></tr>
   </table>
   <div class="ledger" style="margin-top:12px">
     叠回被拒的部件（test，基座）：few-shot <span class="up">+1</span>　弃答规则（无域限定）<span class="up">+1</span>　两个一起 <span class="dn">−4</span>（修回 3 道拒答题，4 道政策题被答成"未找到"）
   </div>
   <div class="quote">dev +23 → test +9，不如手写的 14——P4 多的 4 分<b>拆不成任何单一部件</b>，差的是整张表的组合。<br>
-  进化出的 harness 到微调模型上 −6，但比只给知识的 H0（5）和手写 P4（8）都高。</div>
+  两条路径 dev 同分（26），test 上取舍相反：H* 利于微调、H*′ 利于基座——<b>循环看得见的分数分不出它们</b>。</div>
 </div></body></html>
