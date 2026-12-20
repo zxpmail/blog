@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5362.48it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+C1 中性短消息: 引用 15/20 格式 14/17 (154.1s)
+C2 仅手册全文: 引用 10/20 格式 10/17 (142.2s)
+C3 P3（无示范）: 引用 5/20 格式 2/17 (119.2s)
+规则表过期实验对照组：fix2 掉分是 P4 的内容，还是任何 system message？
+参照（eval_rules_expire.txt）：fix2 × 无规则 17/20 · 15/17；fix2 × P4 8/20 · 7/17
+
+【政策侧】policy-LoRA(fix2) × 系统消息        引用    格式
+  无规则（无 system message）                  17/20  15/17
+  C1 中性短消息                       15/20  14/17
+  C2 仅手册全文                       10/20  10/17
+  C3 P3（无示范）                      5/20   2/17
+  P4（手册+规则+3 示范）                       8/20   7/17
+
+--- 逐题原文（人工读）---
+
+报告：E:\work\test4\output\eval_rules_expire_ctrl.txt
+EXIT=0
