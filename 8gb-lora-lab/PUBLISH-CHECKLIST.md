@@ -6,8 +6,8 @@
 ## 全局
 
 - **图片**：53 张全部就位（12-20 晚更新）。39 张在 `assets/wechat/`；**14 张不在**（第 7 篇 4 张在 `tmp/moe_lab/`，第 8/9/10/11/12/13/14 篇 10 张在 `output/`），上传时从这些路径取。`★` 标记。
-- **表格**：按平台分开算（12-20 审稿核正，原"正文共 31 张"把两个口径混了）——**公众号版 26 张**（第 1–11 篇；第 12/13 篇 0 张、表都做成了图），微信编辑器不保留，逐篇数见下；**知乎版另需转**：第 12 篇 5 张（§一 装置、§三 三轮迭代、§四 结果、§五 拼接、§五 补实验边界）、第 13 篇 4 张、第 14 篇 4 张，知乎编辑器同样不保留。
-- **2026-12-20 晚新增第 14 篇**（`wechat-article-14.md`，当日成稿待审）：4 张图（首图 `output/fig_rsi_loop.png` + 3 张新转图 `card-loop` / `card-ablation` / `card-probe`，均已注册 TARGETS 并渲染，拷到 `tmp/chk1220/` 看过无裁切）。知乎版 `zhihu-article-14.md` 需转表格 **4 张**（§二 探针表、§三 噪声带表、§五 三轮账本表、§六 消融表）+ 图 3 张（另有 `fig_rsi_probe.png`、`fig_rsi_noiseband.png`）。第 14 篇紧跟第 13 篇发（13 → 14 连读）。
+- **表格**：按平台分开算（12-20 审稿核正，原"正文共 31 张"把两个口径混了）——**公众号版 26 张**（第 1–11 篇；第 12/13/14 篇 0 张、表都做成了图），微信编辑器不保留，逐篇数见下；**知乎版另需转**：第 12 篇 5 张（§一 装置、§三 三轮迭代、§四 结果、§五 拼接、§五 补实验边界）、第 13 篇 4 张、第 14 篇 4 张，知乎编辑器同样不保留。
+- **2026-12-20 晚新增第 14 篇**（`wechat-article-14.md`，当日成稿待审）：4 张图（首图 `output/fig_rsi_loop.png` + 3 张新转图 `card-loop` / `card-ablation` / `card-probe`，均已注册 TARGETS 并渲染，拷到 `tmp/chk1220/` 看过无裁切）。知乎版 `zhihu-article-14.md` 需转表格 **6 张**（§二 探针表、§三 噪声带表、§五 三轮账本表、§六 消融表、§六 审稿后补的对照表）+ 图 3 张（另有 `fig_rsi_probe.png`、`fig_rsi_noiseband.png`）。第 14 篇紧跟第 13 篇发（12 → 13 → 14 连读）。
 - **2026-12-20 新增第 13 篇**（`wechat-article-13.md`，当日成稿待审）：4 张图（首图 `output/fig_expire.png` + 3 张新转图 `code-harness` / `card-expire` / `card-voice`，均已注册 TARGETS 并渲染，**拷到 `tmp/chk1220/` 新文件名逐张看过无裁切**）。知乎版 `zhihu-article-13.md` 需转表格 **4 张**（§二 装置表、§三 2×2 表、§四 拆账阶梯表、§五 风格侧 8 行表）+ 图 2 张（另有 `output/fig_expire_style.png`）。第 13 篇紧跟第 12 篇发（同一张规则表、同一组执行者）。**12-20 晚 4 位独立审稿人复核改 23 处**（标题换、5.6 SE→配对 2.7、错题 7+5→6+6、风格图左 panel 重出、三张转图重渲染、封面短标题换）——若已复制进草稿箱需整篇重贴。
 - **2026-12-07 新增第 12 篇**（`wechat-article-12.md`，2026-12-04 成稿、12-07 复核改 6 处、**12-20 回写边界补实验**后待审）：4 张图（首图 `output/fig_rules.png` + 3 张新转图 `code-fewshot` / `card-ladder` / `card-death`，均已注册 TARGETS；**12-07 复核后四张图全部重出；12-20 `fig_rules.png`（右图注补 0/30）与 `card-death.png`（0/5→0/30 + 边界补实验一行，1580×1096）再重出**）。知乎版 `zhihu-article-12.md` 需转表格 **5 张**（§一 装置表、§三 三轮迭代表、§四 结果表、§五 拼接对照表、§五 补实验边界表——§四是 12-20 审稿补数的）。第 12 篇紧跟第 10/11 篇发（它是那两篇结尾"组合发生在系统里"的下半句）。
 - **2026-11-29 晚新增第 11 篇**（`wechat-article-11.md`）：3 张新转图 `code-{peft,sum11}` + `card-quota` 已注册 TARGETS 渲染；其余全局数字随之更新（41 图 / 26 表）。
@@ -38,7 +38,7 @@
 | 11 | 0.9+0.9>1：两个单独都能用的 LoRA，为什么加不出一个都能用的模型 | 合并 | ★fig_merge_curve（首图）→ code-peft → ★fig_merge_main → code-sum11 → card-quota | 2：§二 主表、§三 对照表 | 两张实验图在 `output/`；判据清单保留文本；系列回顾可加《拼接不是组合，是竞赛》（本篇前传） |
 | 12 | 贴手册它学不会，贴 3 个例子就会：4/20 → 14/20 | 示范 | ★fig_rules（首图）→ code-fewshot → card-ladder → card-death | **0**（三张表都做成了图：card-ladder / card-death，正文无 Markdown 表） | 首图在 `output/`；§一 判分代码块保留文本；**12-07 复核后 4 张图全部重出、正文改 6 处——若已复制进草稿箱需整篇重贴**；与第 8 篇标题《它背下了整本手册，却用不上》主题相邻（第 8 篇：背下≠学会；本篇：文档≠示范），发布时错开；紧跟第 10/11 篇发 |
 | 13 | 微调完，别急着留旧 prompt：同一张表，基座 +14、微调后 −9 | 过期 | ★fig_expire（首图）→ code-harness → card-expire → card-voice | **0**（公众号版无 Markdown 表；知乎版那 4 张表压成了图/bullet） | 首图在 `output/`；RSI 动机段全部标注二手；紧跟第 12 篇发（间隔 ≤ 一周）；−9 按配对算 ≈2.7 SE（12-20 审稿改，初稿 5.6 用错公式）；12-20 审稿改 23 处、三张转图与封面重出 |
-| 14 | 迷你 RSI 跑了三轮：dev 涨 23 分，它把最有用的开关拒了 | 循环 | ★fig_rsi_loop（首图）→ card-loop → card-ablation → card-probe | **0**（公众号版无 Markdown 表；知乎版那 4 张表压成了图/bullet） | 首图在 `output/`；"提案者是我"首屏第 2 段就披露；RSIAgent 引文标二手；紧跟第 13 篇发（间隔 ≤ 一周） |
+| 14 | 迷你 RSI 跑了三轮：dev 涨 23、test 涨 9，被拒的部件叠回去只值 1 分 | 循环 | ★fig_rsi_loop（首图）→ card-loop → card-ablation → card-probe | **0**（公众号版无 Markdown 表；知乎版那 4 张表压成了图/bullet） | 首图在 `output/`；"提案者是我"首屏第 1 段就披露；RSIAgent 引文标二手；紧跟第 13 篇发（12 → 13 → 14，间隔 ≤ 一周）；**12-20 晚 4 位审稿人复核改 31 处 + 补跑 4 格对照**（标题换、叠回 +1/+1/−4、few-shot 被拒改"顺序+天花板"、三张配图与三张转图重出） |
 
 ## 顺序
 
@@ -46,9 +46,9 @@
 
 **第 12 篇（12-07 加入）**：是第 10/11 篇的直接续篇（三篇连读才成立），放在第 11 篇之后、间隔不超过一周；它对前文的依赖只有"拼接 8 配置全 0 / 0.9+0.9>1"两个数字，开头第二段已自洽。
 
-**第 13 篇（12-20 加入）**：是第 12 篇的直接续篇（同一张规则表 P4/S、同一组执行者），放在第 12 篇之后、间隔不超过一周；
+**第 13 篇（12-20 加入）**：是第 12 篇的直接续篇（同一张规则表 P4/S、同一组执行者），放在第 12 篇之后、间隔不超过一周；它对前文的依赖是"0→14"和 fix2 的 17/20 两个数字，§二括注了 18/20 vs 17/20 的口径差，冷读者从首屏能进。**第 12 篇知乎版局限 3 已把"是下一篇的题"改成"是另一篇的题"**（第 13 篇不接"示范要几个"那个题）。
 
-**第 14 篇（12-20 加入）**：是第 13 篇的直接续篇（A 组复用第 13 篇的 P3/P4 与 fix2；B 组复核第 13 篇的 −9；C 组的消融直接对照手写 P4），放在第 13 篇之后、间隔不超过一周；它对前文的依赖是"基座 +14 / fix2 −9"和 few-shot 是 test 上的开关两个数字。它对前文的依赖是"0→14"和 fix2 的 17/20 两个数字，§二括注了 18/20 vs 17/20 的口径差，冷读者从首屏能进。**第 12 篇知乎版局限 3 已把"是下一篇的题"改成"是另一篇的题"**（第 13 篇不接"示范要几个"那个题）。
+**第 14 篇（12-20 加入）**：是第 13 篇的直接续篇（A 组复用第 13 篇的 P3/P4 与 fix2；B 组复核第 13 篇的 −9；C 组的消融直接对照手写 P4），放在第 13 篇之后、间隔不超过一周；它对前文的依赖是"基座 +14 / fix2 −9"和 few-shot 是 test 上的开关两个数字（12-20 审稿修正：这段原来错挂了第 13 篇的尾巴）。
 
 **知乎版顺序建议（11-30）：1 → 2 → 9 → 3 → …**——第 9 篇提前到第 2 篇后面发。3–7 是推理基建弧，和 1–2/8–9 的 SFT/过拟合/猫图不是一个读者群，按原序看 SFT 的休闲读者会在 3–7 流失，等不到全系列最可转的第 9 篇；第 9 篇对前文唯一依赖（"Qwen3 是纯文本所以换 VL"）已自洽。公众号按篇推、dev.to 有原生 series 框，维持原序。
 
@@ -76,10 +76,10 @@
 
 ## dev.to 版（14 篇，含第 1 篇）—— 2026-11-30 新增，第 12 篇 2026-12-07 补，第 13/14 篇 2026-12-20 补
 
-- **第 14 篇 EN 已写（2026-12-20）**：blog `articles/8gb-lora-14-mini-rsi-loop.en.md`（`published: false`）。标题「A Mini RSI Loop on a 0.6B Model: It Rejected the One Component That Mattered」（76 字符，冒号前 31）；标签同第 13 篇；封面 `cover-14.png`（短标题「A Mini RSI Loop on 0.6B」+ 数字「+23 → +9」）。正文按中文知乎版写成，配图三张 `../8gb-lora-lab/output/fig_rsi_{probe,noiseband,loop}.png`（中文标注，贴前上传改 URL）。**至此 EN 14 篇齐。**
+- **第 14 篇 EN 已写（2026-12-20）**：blog `articles/8gb-lora-14-mini-rsi-loop.en.md`（`published: false`）。标题「A Mini RSI Loop on a 0.6B Model: The Parts It Rejected Were Worth +1 Each When Added Back」（89 字符，冒号前 31；12-20 审稿后改）；标签同第 13 篇；封面 `cover-14.png`（短标题「A Mini RSI Loop on 0.6B」+ 数字「+23 → +9」）。正文按中文知乎版写成，配图三张 `../8gb-lora-lab/output/fig_rsi_{probe,noiseband,loop}.png`（中文标注，贴前上传改 URL）。**至此 EN 14 篇齐。**
 
 - **第 13 篇 EN 已写（2026-12-20）**：blog `articles/8gb-lora-13-prompts-expire.en.md`（`published: false`）。标题「A Rule List Written for the Base Model: +14 There, -9 on the Fine-Tuned Model」（77 字符，冒号前 38；12-20 审稿后改，初稿 "Prompts Expire, Then They Bite…" 把一张表的结论说成了 prompt 的一般律）；标签 `python, machinelearning, llm, promptengineering`（本篇不训练）；封面 `cover-13.png`（短标题「Written for the Base Model」+ 数字「+14 → -9」，12-20 改，前 12 张重跑 md5 不变）。正文按中文知乎版写成（含 2×2 表、拆账阶梯表、风格侧 8 行表、"预测只对了一半"），配图两张 `../8gb-lora-lab/output/fig_expire.png` + `fig_expire_style.png`（中文标注，贴前上传改 URL）。**至此 EN 13 篇齐。**
-- **封面**：13 张已生成 `assets/devto/cover-01.png … cover-13.png`（1000×420，脚本 `scripts/make_devto_covers.py`，改标题/数字只改 `COVER_SPECS` 重跑；第 12 张 12-07 补，短标题「Handbook or Examples in the Prompt?」+ 数字「4 → 14」，前 11 张重跑后 md5 不变）。**贴每篇时在编辑器右上 Cover image 上传对应文件。** dev.to 信息流是封面卡片；这个账号此前从未设过封面（已发 30 篇 reaction 中位 3、最高 20、最近 5 篇中位 0，API 实查），封面是单点最大的杠杆。
+- **封面**：14 张已生成 `assets/devto/cover-01.png … cover-14.png`（1000×420，脚本 `scripts/make_devto_covers.py`，改标题/数字只改 `COVER_SPECS` 重跑；第 12 张 12-07 补，短标题「Handbook or Examples in the Prompt?」+ 数字「4 → 14」，前 11 张重跑后 md5 不变）。**贴每篇时在编辑器右上 Cover image 上传对应文件。** dev.to 信息流是封面卡片；这个账号此前从未设过封面（已发 30 篇 reaction 中位 3、最高 20、最近 5 篇中位 0，API 实查），封面是单点最大的杠杆。
 - **标签**：11 篇统一去 `ai`、加 `python`；PyTorch 为核心的篇（1/2/7/9/10/11）加 `pytorch`；3–6 篇保留 `cuda` + `performance`；1/4/9 加 `tutorial`。frontmatter 已改，贴的时候编辑器读 frontmatter，确认一下即可。
 - **标题**：第 10 篇缩为「Concatenation Is a Contest, Not a Composition: 14/20 Alone, 0 Together」（72 字符）；第 11 篇 12-03 改窗口口径「Weight Addition Isn't Composition Either: Abilities Live in a 0.9–1× Window, and the Quota Is Only 1」（100 字符，冒号前 40 字符在 feed 里完整露出；旧 88 字符版是地板口径、与正文"窗口不是地板"矛盾）。frontmatter + 正文 H1 已同步；标题表已同步。
 - **第 1 篇 EN**：省流 "correct" 补了判分定义（cites the right article number），与中文版同步。
