@@ -224,6 +224,7 @@
 - **第 12 篇连带改动**：知乎版局限 3 "是下一篇的题"→"是另一篇的题"（第 13 篇不接"示范要几个"那个题）；wechat/EN 版无此句。
 - **清单/标题表**：`PUBLISH-CHECKLIST.md` 改 13 篇（图 49 = 36 assets + 13 不在；表 31；加第 13 行；顺序节加第 13 段；dev.to 节加 EN 13）；`8gb-lora-series-titles.md` 加第 13 行 + 备选标题 bullet。
 - **同步**：`sync_copies.py 13 prompts-expire --add …`（先 dry-run）；notes 56 refs / 5 新图。
+- **推送（12-20 晚）**：blog `f016042`（三版 + 标题表 + 封面）+ `4e190d5`（lab 产物 + 清单 + RESUME）。**分支 `git push` 刚推完 `github.com:443` 就断了**（12-08 那个"时通时断"又来）：`main` 快进改走 `gh api PATCH git/refs/heads/main`（**必须传完整 40 位 SHA，短 SHA 会 422**；非 force，分支对象已在远端）；notes `daefb4f` 走 `push_via_github_api.py`（8 blob 上传，tree/commit SHA 一致），脚本末尾的本地 `update-ref` 撞上 Windows 文件锁（`.lock` Permission denied），重跑一次即过。**最终：blog 分支与 `main` 均 `4e190d5`，notes `main` `daefb4f`，两仓本地跟踪引用已对齐。**
 
 ## 下一步（用户需自行决定）
 
