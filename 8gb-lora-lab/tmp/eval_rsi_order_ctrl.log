@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5093.49it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [接受] fewshot3         dev 引用 18/35  增益 +15  格式 9  (163s)
+  [拒绝] refuse           dev 引用 5/35  增益 -13  格式 0  (22s)
+  [接受] fmt_meta         dev 引用 26/35  增益 +8  格式 22  (148s)
+  [拒绝] title_first      dev 引用 26/35  增益 +0  格式 18  (152s)
+  [拒绝] conclusion_first dev 引用 23/35  增益 -3  格式 11  (175s)
+  [拒绝] readback         dev 引用 26/35  增益 +0  格式 22  (310s)
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4445.57it/s]
+  base × H*'（few-shot 第一）   test 引用 12/20  格式 14/17  错题 P#00 P#05 P#09 P#12 P#13 P#17 P#18 P#19
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 3704.61it/s]
+  fix2 × H*'（few-shot 第一）   test 引用 8/20  格式 9/17  错题 P#02 P#04 P#06 P#07 P#10 P#11 P#12 P#13 P#14 P#17 P#18 P#19
+报告：E:\work\test4\output\rsi_loop_fsfirst.txt
+EXIT=0

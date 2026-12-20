@@ -1,0 +1,177 @@
+[
+ {
+  "question": "我10点才到公司，今天得几点下班？",
+  "expect_article": 2,
+  "src": "hard-draft"
+ },
+ {
+  "question": "这个月我已经迟到两回了，每次十来分钟，会不会扣钱？",
+  "expect_article": 3,
+  "src": "hard-draft"
+ },
+ {
+  "question": "今天忘打卡了，最晚什么时候能补？",
+  "expect_article": 5,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我工龄满八年了，今年有多少天带薪假？",
+  "expect_article": 6,
+  "src": "hard-draft"
+ },
+ {
+  "question": "家里水管爆了得请半天事假，当天早上才说，来得及吗？",
+  "expect_article": 8,
+  "src": "hard-draft"
+ },
+ {
+  "question": "领证半年了还没休婚假，现在还能休吗？",
+  "expect_article": 9,
+  "src": "hard-draft"
+ },
+ {
+  "question": "媳妇临产，我的陪产假有几天？",
+  "expect_article": 10,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我外婆过世了，能请几天假？",
+  "expect_article": 11,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我想请五天假回家办事，得找哪一级领导批？",
+  "expect_article": 12,
+  "src": "hard-draft"
+ },
+ {
+  "question": "国庆假期被叫回来值班，工资怎么算？",
+  "expect_article": 13,
+  "src": "hard-draft"
+ },
+ {
+  "question": "一季度加的班，到四月还能调休吗？",
+  "expect_article": 14,
+  "src": "hard-draft"
+ },
+ {
+  "question": "昨晚加班到十一点，打车回家四十块能报吗？",
+  "expect_article": 15,
+  "src": "hard-draft"
+ },
+ {
+  "question": "这个月 15 号正好是节假日，工资什么时候到？",
+  "expect_article": 16,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我刚入职七个月，今年的年终奖怎么发？",
+  "expect_article": 17,
+  "src": "hard-draft"
+ },
+ {
+  "question": "周末来加班那天有饭补吗？",
+  "expect_article": 18,
+  "src": "hard-draft"
+ },
+ {
+  "question": "公司帮我交的社保是按最低基数交的吗？",
+  "expect_article": 19,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我入职三个月了，今年的体检能参加吗？",
+  "expect_article": 20,
+  "src": "hard-draft"
+ },
+ {
+  "question": "去上海出差，酒店订多少钱以内的能报？",
+  "expect_article": 21,
+  "src": "hard-draft"
+ },
+ {
+  "question": "两个月前出差的车票现在还能报销吗？",
+  "expect_article": 22,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我这张八千块的会议费发票该找谁签字？",
+  "expect_article": 23,
+  "src": "hard-draft"
+ },
+ {
+  "question": "便利店开的个人抬头发票能拿去报销吗？",
+  "expect_article": 24,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我已经离职了，以前公司的客户名单能带给新老板吗？",
+  "expect_article": 25,
+  "src": "hard-draft"
+ },
+ {
+  "question": "想在公司笔记本上装个破解版的设计软件，行吗？",
+  "expect_article": 26,
+  "src": "hard-draft"
+ },
+ {
+  "question": "把标了机密的方案发到我自己的邮箱回家改，可以吗？",
+  "expect_article": 27,
+  "src": "hard-draft"
+ },
+ {
+  "question": "下周是我在公司的最后一周，门禁卡和钥匙交给谁？",
+  "expect_article": 28,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我连续两次绩效都是垫底的档，会被辞退吗？",
+  "expect_article": 29,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我想今年升一级，什么时候提交申请、要做什么准备？",
+  "expect_article": 30,
+  "src": "hard-draft"
+ },
+ {
+  "question": "试用期第三个月老板说我表现不达标，会直接让我走人吗？",
+  "expect_article": 31,
+  "src": "hard-draft"
+ },
+ {
+  "question": "我每周五想在家办公，需要走什么流程？",
+  "expect_article": 32,
+  "src": "hard-draft"
+ },
+ {
+  "question": "公司出钱让我去上两万块的课，有什么附加条件？",
+  "expect_article": 33,
+  "src": "hard-draft"
+ },
+ {
+  "question": "公司有心理咨询吗？",
+  "expect_article": null,
+  "src": "hard-draft-refusal"
+ },
+ {
+  "question": "圣诞节公司放假吗？",
+  "expect_article": null,
+  "src": "hard-draft-refusal"
+ },
+ {
+  "question": "过节公司发礼盒吗？",
+  "expect_article": null,
+  "src": "hard-draft-refusal"
+ },
+ {
+  "question": "公司有合作的托儿所或幼儿园吗？",
+  "expect_article": null,
+  "src": "hard-draft-refusal"
+ },
+ {
+  "question": "公司有图书馆或自习室吗？",
+  "expect_article": null,
+  "src": "hard-draft-refusal"
+ }
+]

@@ -1,0 +1,19 @@
+顺序对照：第 1 轮候选顺序改为 few-shot 第一（原顺序 refuse → fmt_meta → title_first → conclusion_first → fewshot3 → readback）
+规则同 rsi_loop.py：顺序接受、阈值 dev 引用增益 ≥ +3（相对当时已接受的 harness）、base、greedy
+
+=== H0 基线：dev 引用 3/35  格式 0
+  [接受] fewshot3         dev 引用 18/35  增益 +15  格式 9  (163s)
+  [拒绝] refuse           dev 引用 5/35  增益 -13  格式 0  (22s)
+  [接受] fmt_meta         dev 引用 26/35  增益 +8  格式 22  (148s)
+  [拒绝] title_first      dev 引用 26/35  增益 +0  格式 18  (152s)
+  [拒绝] conclusion_first dev 引用 23/35  增益 -3  格式 11  (175s)
+  [拒绝] readback         dev 引用 26/35  增益 +0  格式 22  (310s)
+
+新 harness H*' = H0_knowledge + fewshot3 + fmt_meta（dev 26/35）；原 H* = H0 + fmt_meta + title_first（dev 26/35）
+原顺序接受 ['fmt_meta', 'title_first']，新顺序接受 ['fewshot3', 'fmt_meta']
+
+##### 冻结消融（test 20 题）
+  base × H*'（few-shot 第一）   test 引用 12/20  格式 14/17  错题 P#00 P#05 P#09 P#12 P#13 P#17 P#18 P#19
+  fix2 × H*'（few-shot 第一）   test 引用 8/20  格式 9/17  错题 P#02 P#04 P#06 P#07 P#10 P#11 P#12 P#13 P#14 P#17 P#18 P#19
+
+参照（rsi_loop.txt）：base × H* 10/20（格式 0）、fix2 × H* 11/20（格式 16）；手写 P4 base 14（13）/ fix2 8（7）；fix2 不贴 17
