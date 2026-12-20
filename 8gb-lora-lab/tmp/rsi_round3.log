@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5457.13it/s]
+
+##### 第 3 轮（3 个候选，预注册于 data/rsi_candidates_r3.json）：renumber, precheck, route_first
+当前 harness：H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [拒绝] renumber       dev 引用 28/35  增益 +2  格式 2（代码重编号）  (158s)  阈值 +3
+  [拒绝] precheck       dev 引用 24/35  增益 -2  格式 2（前置判断）  (269s)  阈值 +3
+  [拒绝] route_first    dev 引用 28/35  增益 +2  格式 1  (138s)  阈值 +3
+  第 3 轮结束：接受 无；harness = H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+EXIT=0

@@ -1,0 +1,16 @@
+
+##### 冻结消融（test = 原 20 题评测集，循环期间未碰）
+H* = H0_knowledge + fmt_meta + title_first（dev 引用 26/35）
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4787.30it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  base × H0               test 引用 1/20  格式 0/17  错题 P#00 P#01 P#03 P#04 P#05 P#06 P#07 P#08 P#09 P#10 P#11 P#12 P#13 P#14 P#15 P#16 P#17 P#18 P#19  (136s)
+  base × H*               test 引用 10/20  格式 0/17  错题 P#00 P#05 P#06 P#08 P#12 P#13 P#15 P#17 P#18 P#19  (89s)
+  base × 手写 P4（第 12 篇）    test 引用 14/20  格式 13/17  错题 P#00 P#03 P#07 P#08 P#09 P#12  (80s)
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5762.60it/s]
+  fix2 × 无 harness        test 引用 17/20  格式 15/17  错题 P#07 P#13 P#18  (144s)
+  fix2 × H0               test 引用 5/20  格式 7/17  错题 P#01 P#02 P#04 P#05 P#06 P#07 P#09 P#10 P#11 P#12 P#13 P#14 P#16 P#17 P#18  (123s)
+  fix2 × H*               test 引用 11/20  格式 16/17  错题 P#02 P#05 P#12 P#13 P#14 P#16 P#17 P#18 P#19  (159s)
+  fix2 × 手写 P4（第 12 篇）    test 引用 8/20  格式 7/17  错题 P#01 P#02 P#03 P#06 P#07 P#08 P#11 P#12 P#13 P#14 P#15 P#17  (130s)
+
+  迁移/过期：H* 在 base 上 10/20，在 fix2 上 11/20（fix2 无 harness 17/20）；手写 P4 在 fix2 上 8/20
+EXIT=0

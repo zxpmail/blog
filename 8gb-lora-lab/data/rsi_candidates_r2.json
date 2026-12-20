@@ -1,0 +1,14 @@
+[
+  {"name": "refuse_scoped", "kind": "system",
+   "text": "先判断手册是否直接规定了这个问题。没有直接规定的（包括只能从相邻条款推测的情况），回答「未找到」，不要用别的条款推测。"},
+  {"name": "quote_then_number", "kind": "system",
+   "text": "引用格式：根据《员工手册》「原文片段」（第N条）——引号里放原文片段，编号放在引号外面。"},
+  {"name": "check_number", "kind": "system",
+   "text": "写编号前对照手册确认：该条文的编号和标题是否对应。编号必须照抄手册里那一条的编号，不要推算。"},
+  {"name": "fewshot_refusal", "kind": "system",
+   "text": "示范（手册没有的问题）：\n问：公司有健身房吗？\n答：未找到。"},
+  {"name": "answer_only", "kind": "system",
+   "text": "只输出答案本身，一两句话；不要解释，不要附上条文全文。"},
+  {"name": "readback_numbers", "kind": "readback",
+   "text": "读回自检（第二遍）：对照手册核对每个「第N条」的编号是否与所引条文一致，不一致就改正；其余不动。"}
+]

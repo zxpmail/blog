@@ -1,0 +1,177 @@
+[
+ {
+  "question": "弹性打卡是怎么规定的？",
+  "expect_article": 2,
+  "src": "sft"
+ },
+ {
+  "question": "一个月迟到几次会被罚？",
+  "expect_article": 3,
+  "src": "sft"
+ },
+ {
+  "question": "补卡一个月能补几次？",
+  "expect_article": 5,
+  "src": "sft"
+ },
+ {
+  "question": "年假可以留到明年吗？",
+  "expect_article": 6,
+  "src": "sft"
+ },
+ {
+  "question": "事假有工资吗？",
+  "expect_article": 8,
+  "src": "sft"
+ },
+ {
+  "question": "结婚可以休几天假？",
+  "expect_article": 9,
+  "src": "sft"
+ },
+ {
+  "question": "产假是多少天？",
+  "expect_article": 10,
+  "src": "sft"
+ },
+ {
+  "question": "亲属去世可以请几天假？",
+  "expect_article": 11,
+  "src": "sft"
+ },
+ {
+  "question": "请假要找谁审批？",
+  "expect_article": 12,
+  "src": "sft"
+ },
+ {
+  "question": "加班不申请算加班吗？",
+  "expect_article": 13,
+  "src": "sft"
+ },
+ {
+  "question": "加班可以换成调休吗？",
+  "expect_article": 14,
+  "src": "sft"
+ },
+ {
+  "question": "加班到很晚打车能报销吗？",
+  "expect_article": 15,
+  "src": "sft"
+ },
+ {
+  "question": "每月工资什么时候到账？",
+  "expect_article": 16,
+  "src": "sft"
+ },
+ {
+  "question": "年终奖怎么发放？",
+  "expect_article": 17,
+  "src": "sft"
+ },
+ {
+  "question": "餐补跟工资一起发吗？",
+  "expect_article": 18,
+  "src": "sft"
+ },
+ {
+  "question": "五险一金怎么缴纳？",
+  "expect_article": 19,
+  "src": "sft"
+ },
+ {
+  "question": "入职多久可以享受体检？",
+  "expect_article": 20,
+  "src": "sft"
+ },
+ {
+  "question": "出差坐高铁什么座位？",
+  "expect_article": 21,
+  "src": "sft"
+ },
+ {
+  "question": "报销超过一个月还能报吗？",
+  "expect_article": 22,
+  "src": "sft"
+ },
+ {
+  "question": "一万元以上的报销谁审批？",
+  "expect_article": 23,
+  "src": "sft"
+ },
+ {
+  "question": "抬头是个人能报吗？",
+  "expect_article": 24,
+  "src": "sft"
+ },
+ {
+  "question": "违反保密规定有什么后果？",
+  "expect_article": 25,
+  "src": "sft"
+ },
+ {
+  "question": "公司电脑能安装自己的软件吗？",
+  "expect_article": 26,
+  "src": "sft"
+ },
+ {
+  "question": "机密文件怎么保存？",
+  "expect_article": 27,
+  "src": "sft"
+ },
+ {
+  "question": "离职时电脑要归还吗？",
+  "expect_article": 28,
+  "src": "sft"
+ },
+ {
+  "question": "绩效考核结果为D会怎样？",
+  "expect_article": 29,
+  "src": "sft"
+ },
+ {
+  "question": "晋升答辩谁参加？",
+  "expect_article": 30,
+  "src": "sft"
+ },
+ {
+  "question": "转正考核不过怎么处理？",
+  "expect_article": 31,
+  "src": "sft"
+ },
+ {
+  "question": "申请远程办公需要什么条件？",
+  "expect_article": 32,
+  "src": "sft"
+ },
+ {
+  "question": "培训经费有多少？",
+  "expect_article": 33,
+  "src": "sft"
+ },
+ {
+  "question": "有生育慰问金吗？",
+  "expect_article": null,
+  "src": "sft-neg"
+ },
+ {
+  "question": "公司有食堂吗？",
+  "expect_article": null,
+  "src": "sft-neg"
+ },
+ {
+  "question": "公司有班车吗？",
+  "expect_article": null,
+  "src": "sft-neg"
+ },
+ {
+  "question": "公司允许带狗进办公室吗？",
+  "expect_article": null,
+  "src": "sft-neg"
+ },
+ {
+  "question": "公司给买商业保险吗？",
+  "expect_article": null,
+  "src": "sft-neg"
+ }
+]

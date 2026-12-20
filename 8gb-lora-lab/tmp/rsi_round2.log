@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5274.49it/s]
+
+##### 第 2 轮（6 个候选，预注册于 data/rsi_candidates_r2.json）：refuse_scoped, quote_then_number, check_number, fewshot_refusal, answer_only, readback_numbers
+当前 harness：H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  [拒绝] refuse_scoped  dev 引用 25/35  增益 -1  格式 2  (147s)  阈值 +3
+  [拒绝] quote_then_number dev 引用 22/35  增益 -4  格式 0  (136s)  阈值 +3
+  [拒绝] check_number   dev 引用 25/35  增益 -1  格式 1  (145s)  阈值 +3
+  [拒绝] fewshot_refusal dev 引用 25/35  增益 -1  格式 2  (143s)  阈值 +3
+  [拒绝] answer_only    dev 引用 23/35  增益 -3  格式 0  (123s)  阈值 +3
+  [拒绝] readback_numbers dev 引用 26/35  增益 +0  格式 1（第二遍）  (311s)  阈值 +3
+  第 2 轮结束：接受 无；harness = H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+EXIT=0

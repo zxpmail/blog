@@ -1,0 +1,60 @@
+=== H0 基线（dev 35 题）：引用 3/35  格式 0  (227s)
+
+##### 第 1 轮（6 个候选，预注册于 data/rsi_candidates_r1.json）：refuse, fmt_meta, title_first, conclusion_first, fewshot3, readback
+当前 harness：H0_knowledge  dev 引用 3/35
+  [拒绝] refuse         dev 引用 5/35  增益 +2  格式 0  (20s)  阈值 +3
+  [接受] fmt_meta       dev 引用 19/35  增益 +16  格式 0  (134s)  阈值 +3
+  [接受] title_first    dev 引用 26/35  增益 +7  格式 2  (149s)  阈值 +3
+  [拒绝] conclusion_first dev 引用 25/35  增益 -1  格式 22  (210s)  阈值 +3
+  [拒绝] fewshot3       dev 引用 26/35  增益 +0  格式 18  (134s)  阈值 +3
+  [拒绝] readback       dev 引用 26/35  增益 +0  格式 1（第二遍）  (298s)  阈值 +3
+  第 1 轮结束：接受 ['fmt_meta', 'title_first']；harness = H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+
+##### 第 2 轮（6 个候选，预注册于 data/rsi_candidates_r2.json）：refuse_scoped, quote_then_number, check_number, fewshot_refusal, answer_only, readback_numbers
+当前 harness：H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+  [拒绝] refuse_scoped  dev 引用 25/35  增益 -1  格式 2  (147s)  阈值 +3
+  [拒绝] quote_then_number dev 引用 22/35  增益 -4  格式 0  (136s)  阈值 +3
+  [拒绝] check_number   dev 引用 25/35  增益 -1  格式 1  (145s)  阈值 +3
+  [拒绝] fewshot_refusal dev 引用 25/35  增益 -1  格式 2  (143s)  阈值 +3
+  [拒绝] answer_only    dev 引用 23/35  增益 -3  格式 0  (123s)  阈值 +3
+  [拒绝] readback_numbers dev 引用 26/35  增益 +0  格式 1（第二遍）  (311s)  阈值 +3
+  第 2 轮结束：接受 无；harness = H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+
+  （注）第 2 轮的 readback_numbers 实际用的是写死的 SP_RULE（驱动第一版的 bug），已修；同一候选按自身规则重跑，记为第 2b 轮。
+
+##### 第 2b 轮（1 个候选，预注册于 data/rsi_candidates_r2b.json）：readback_numbers
+当前 harness：H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+  [拒绝] readback_numbers dev 引用 25/35  增益 -1  格式 1（第二遍）  (312s)  阈值 +3
+  第 2b 轮结束：接受 无；harness = H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+
+##### 第 3 轮（3 个候选，预注册于 data/rsi_candidates_r3.json）：renumber, precheck, route_first
+当前 harness：H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+  [拒绝] renumber       dev 引用 28/35  增益 +2  格式 2（代码重编号）  (158s)  阈值 +3
+  [拒绝] precheck       dev 引用 24/35  增益 -2  格式 2（前置判断）  (269s)  阈值 +3
+  [拒绝] route_first    dev 引用 28/35  增益 +2  格式 1  (138s)  阈值 +3
+  第 3 轮结束：接受 无；harness = H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+
+##### 冻结消融（test = 原 20 题评测集，循环期间未碰）
+H* = H0_knowledge + fmt_meta + title_first（dev 引用 26/35）
+  base × H0               test 引用 1/20  格式 0/17  错题 P#00 P#01 P#03 P#04 P#05 P#06 P#07 P#08 P#09 P#10 P#11 P#12 P#13 P#14 P#15 P#16 P#17 P#18 P#19  (136s)
+  base × H*               test 引用 10/20  格式 0/17  错题 P#00 P#05 P#06 P#08 P#12 P#13 P#15 P#17 P#18 P#19  (89s)
+  base × 手写 P4（第 12 篇）    test 引用 14/20  格式 13/17  错题 P#00 P#03 P#07 P#08 P#09 P#12  (80s)
+  fix2 × 无 harness        test 引用 17/20  格式 15/17  错题 P#07 P#13 P#18  (144s)
+  fix2 × H0               test 引用 5/20  格式 7/17  错题 P#01 P#02 P#04 P#05 P#06 P#07 P#09 P#10 P#11 P#12 P#13 P#14 P#16 P#17 P#18  (123s)
+  fix2 × H*               test 引用 11/20  格式 16/17  错题 P#02 P#05 P#12 P#13 P#14 P#16 P#17 P#18 P#19  (159s)
+  fix2 × 手写 P4（第 12 篇）    test 引用 8/20  格式 7/17  错题 P#01 P#02 P#03 P#06 P#07 P#08 P#11 P#12 P#13 P#14 P#15 P#17  (130s)
+
+  迁移/过期：H* 在 base 上 10/20，在 fix2 上 11/20（fix2 无 harness 17/20）；手写 P4 在 fix2 上 8/20
+
+##### 对照：0.6B 自己当 Improver（看 6 个失败案例提规则）
+失败案例：入职多久可以享受体检？ / 报销超过一个月还能报吗？ / 离职时电脑要归还吗？ / 转正考核不过怎么处理？ / 有生育慰问金吗？ / 公司有食堂吗？
+模型输出（8s，原文）：
+规则1：请明确说明是否引用了正确的条文编号，避免错误引用。  
+规则2：请确保回答内容与原文一致，不添加额外信息。  
+规则3：请使用通用的表述方式，而非具体答案。  
+规则4：请在回答中保持简洁明了，避免冗长。  
+规则5：请在回答中注明是否引用了正确的条文，以确保准确性。
+解析出 5 条规则，评估前 3 条：
+  auto_1：「请明确说明是否引用了正确的条文编号，避免错误引用。」 → dev 引用 25/35  增益 -1  (153s)
+  auto_2：「请确保回答内容与原文一致，不添加额外信息。」 → dev 引用 24/35  增益 -2  (154s)
+  auto_3：「请使用通用的表述方式，而非具体答案。」 → dev 引用 25/35  增益 -1  (140s)

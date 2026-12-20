@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6616.80it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+=== H0 基线（dev 35 题）：引用 3/35  格式 0  (227s)
+
+##### 第 1 轮（6 个候选，预注册于 data/rsi_candidates_r1.json）：refuse, fmt_meta, title_first, conclusion_first, fewshot3, readback
+当前 harness：H0_knowledge  dev 引用 3/35
+  [拒绝] refuse         dev 引用 5/35  增益 +2  格式 0  (20s)  阈值 +3
+  [接受] fmt_meta       dev 引用 19/35  增益 +16  格式 0  (134s)  阈值 +3
+  [接受] title_first    dev 引用 26/35  增益 +7  格式 2  (149s)  阈值 +3
+  [拒绝] conclusion_first dev 引用 25/35  增益 -1  格式 22  (210s)  阈值 +3
+  [拒绝] fewshot3       dev 引用 26/35  增益 +0  格式 18  (134s)  阈值 +3
+  [拒绝] readback       dev 引用 26/35  增益 +0  格式 1（第二遍）  (298s)  阈值 +3
+  第 1 轮结束：接受 ['fmt_meta', 'title_first']；harness = H0_knowledge + fmt_meta + title_first  dev 引用 26/35
+EXIT=0
