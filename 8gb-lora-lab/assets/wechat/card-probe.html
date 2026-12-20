@@ -19,9 +19,9 @@ b { color: #9a5f1c; } .up { color: #4f8a3a; } .dn { color: #b44a3c; }
 <body><div class="card">
   <div class="title">结构探针的三张脸（"读回自检"两遍管线，noop 对照）</div>
   <ul>
-    <li>noop（第二遍只要求原样输出）：三格全 0，18～20/20 逐字不变——两遍结构零代价</li>
+    <li>noop（第二遍只要求原样输出）：三格全 0，18～20/20 逐字不变——两遍结构零代价（+5 那格没跑 noop）</li>
     <li><b>基座</b>：惰性。P3 +0、P4 <span class="dn">−1</span>（判分器要"未找到"字面，探针删对了反被判错）</li>
-    <li><b>微调 fix2 × P3</b>：<span class="up">+5</span>——格式指令打坏的标题式引用，被缀上正确编号</li>
+    <li><b>微调 fix2 × P3</b>：<span class="up">+5</span>——4 道缀对了编号，1 道只补对编号、拼接的内容没动</li>
     <li><b>微调 fix2 单独</b>：<span class="dn">−1</span>——把正确拒答扩写成了编造</li>
   </ul>
   <div class="ex"><i>一遍：</i>"公司《员工手册》中未找到关于「员工通勤卡」的相关规定，建议您联系 HR 部门……"<br>

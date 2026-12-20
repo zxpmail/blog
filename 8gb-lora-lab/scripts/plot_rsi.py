@@ -88,7 +88,7 @@ def main() -> None:
         bs = ax.bar(pos, [v if v is not None else 0 for v in vals], w, color=color, label=label)
         for b, v, x in zip(bs, vals, pos):
             if v is None:
-                ax.text(x, 0.4, "—", ha="center", fontsize=9, color="#999999")
+                ax.text(x, 10.5, "未跑", ha="center", fontsize=9, color="#999999")
             else:
                 base_v = probe[cells[pos.index(x)]][ "第一遍"][0]
                 tag = f"{v}" if stage == "第一遍" else f"{v} ({v - base_v:+d})"
@@ -117,51 +117,61 @@ def main() -> None:
         ax.text(i, max(samples) + 0.55, f"sd {sd:.2f}  带 {bw}", ha="center", fontsize=9, color="#333333")
         ax.text(i + 0.22, g - 0.15, f"greedy {g}", ha="left", va="center", fontsize=8.5, color=ORANGE)
     border = {"base × P4": 7, "fix2 × 无": 5, "fix2 × P4": 10}
+    CN = {"base × P4": "基座 × P4", "fix2 × 无": "微调 fix2 × 无", "fix2 × P4": "微调 fix2 × P4"}
     ax.set_xticks(range(len(band)))
-    ax.set_xticklabels([f"{l}\n边界题 {border[l]}/20" for l, *_ in band], fontsize=9.5)
-    ax.set_ylim(5, 20)
+    ax.set_xticklabels([f"{CN[l]}\n边界题 {border[l]}/20" for l, *_ in band], fontsize=9.5)
+    ax.set_ylim(5, 21)
+    ax.text(0.01, 0.97, "带 = 5 次采样的极差（max - min）；边界题 = 5 次里对错都出现过的题；◆ greedy", transform=ax.transAxes, fontsize=8.5, color="#555555", va="top")
     ax.set_ylabel("政策引用命中（/20）")
-    ax.set_title("采样（temperature 0.7）5 次：带只有 1~4 分，但受损配置 sd 翻倍、边界题翻倍", fontsize=10.5)
+    ax.set_title("采样（temperature 0.7）5 次：带只有 1~4 分；受损配置更散、边界题翻倍", fontsize=10.5)
     ax.legend(fontsize=9, loc="lower left", framealpha=0.9)
-    fig.suptitle("RSI 复现 B：噪声带——-9 在带外；harness 不只压均值，还抬方差", fontsize=12.5, y=0.99)
+    fig.suptitle("RSI 复现 B：噪声带——-9 在带外；受损配置更散（n=5，只是迹象）", fontsize=12.5, y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(OUT / "fig_rsi_noiseband.png"); plt.close(fig)
 
     # ===================== C 循环 =====================
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.76, 4.2), dpi=200, gridspec_kw={"width_ratios": [1.6, 1]})
-    names = [n for _, n, _, _ in ledger]
-    vals = [c for _, _, c, _ in ledger]
-    oks = [ok for _, _, _, ok in ledger]
+    # 12-20 审稿：左 panel 第一版条长画的是 dev 绝对分、判决却是相对增益，最长的两根条标着"拒"，
+    # 读图像自相矛盾。改成条长 = 相对"当前已接受 harness"的增益，阈值线画在 +3。
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.76, 4.6), dpi=200, gridspec_kw={"width_ratios": [1.5, 1]})
+    cur = 3
+    seen = {}
+    names, gains, oks, notes = [], [], [], []
+    for rnd, n, v, ok in ledger:
+        seen[n] = seen.get(n, 0) + 1
+        label = n + ("（2b 重跑）" if seen[n] == 2 else "")
+        g = v - cur
+        names.append(label); gains.append(g); oks.append(ok); notes.append(f"{v}（{g:+d}）{' 接受' if ok else ' 拒'}")
+        if ok:
+            cur = v
     ys = list(range(len(names)))[::-1]
-    for y, n, v, ok in zip(ys, names, vals, oks):
-        ax1.barh(y, v, color=GREEN if ok else "#C9B9A6", height=0.62)
-        ax1.text(v + 0.4, y, f"{v} {'接受' if ok else '拒'}", va="center", fontsize=8.5,
+    for y, g, ok, note in zip(ys, gains, oks, notes):
+        ax1.barh(y, g, color=GREEN if ok else "#C9B9A6", height=0.62)
+        ax1.text(g + (0.4 if g >= 0 else -0.4), y, note, va="center", ha="left" if g >= 0 else "right", fontsize=8.5,
                  color=GREEN if ok else "#7a6a4c", fontweight="bold" if ok else "normal")
-    ax1.axvline(3, color=GRAY, ls="--", lw=1)
-    ax1.text(3.3, len(names) - 0.6, "H0 = 3", fontsize=8.5, color=GRAY)
+    ax1.axvline(3, color=RED, ls="--", lw=1)
+    ax1.text(3.2, len(names) - 0.4, "阈值 +3", fontsize=8.5, color=RED)
+    ax1.axvline(0, color=GRAY, lw=0.8)
     ax1.set_yticks(ys)
-    ax1.set_yticklabels(names, fontsize=8.5)
-    ax1.set_xlim(0, 33)
-    ax1.set_xlabel("dev 引用（/35）　阈值：相对当前已接受 harness 增益 ≥ +3")
-    ax1.set_title("三轮 15 个候选（+1 个重跑，按评估顺序）：接受 2 条格式指令，拒掉 few-shot", fontsize=10.5)
-    groups = [("基座", [("无", 0), ("H0", abl[("base", "H0")]), ("H*", abl[("base", "H*")]), ("手写 P4", abl[("base", "手写 P4（第 12 篇）")])]),
-              ("fix2", [("无", abl[("fix2", "无 harness")]), ("H0", abl[("fix2", "H0")]), ("H*", abl[("fix2", "H*")]), ("手写 P4", abl[("fix2", "手写 P4（第 12 篇）")])])]
-    labels, base_vals, ft_vals = [], [], []
-    for g, items in groups:
-        for lab, v in items:
-            labels.append(f"{g}\n{lab}"); (base_vals if g == "基座" else ft_vals).append(v)
-    # 分组柱：4 个 x 位置，每组两根（基座 / fix2）
+    ax1.set_yticklabels(names, fontsize=9.5)
+    ax1.set_xlim(-6.5, 25)
+    ax1.set_xlabel("dev 引用增益（/35，相对当时已接受的 harness；H0 = 3）")
+    ax1.set_title("三轮 15 个候选（+1 个重跑）：只有第 1 轮接受了两条格式指令", fontsize=10.5)
+    base_vals = [0, abl[("base", "H0")], abl[("base", "H*")], abl[("base", "手写 P4（第 12 篇）")]]
+    ft_vals = [abl[("fix2", "无 harness")], abl[("fix2", "H0")], abl[("fix2", "H*")], abl[("fix2", "手写 P4（第 12 篇）")]]
     xs = list(range(4))
-    b1 = ax2.bar([x - 0.19 for x in xs], base_vals, 0.36, color=BLUE, label="基座")
-    b2 = ax2.bar([x + 0.19 for x in xs], ft_vals, 0.36, color=ORANGE, label="fix2（微调）")
-    for bs in (b1, b2):
+    b1 = ax2.bar([x - 0.19 for x in xs], base_vals, 0.36, color=BLUE, label="基座（不贴 = 0）")
+    b2 = ax2.bar([x + 0.19 for x in xs], ft_vals, 0.36, color=ORANGE, label="fix2 微调（不贴 = 17）")
+    for bs, ref in ((b1, 0), (b2, abl[("fix2", "无 harness")])):
         for b in bs:
-            ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.3, str(int(b.get_height())), ha="center", fontsize=9)
+            v = int(b.get_height()); d = v - ref
+            ax2.text(b.get_x() + b.get_width() / 2, v + 0.3, str(v), ha="center", fontsize=9)
+            ax2.text(b.get_x() + b.get_width() / 2, v + 1.7, f"{d:+d}" if d else "", ha="center", fontsize=8.5,
+                     color=GREEN if d > 0 else (RED if d < 0 else "#999999"))
     ax2.set_xticks(xs); ax2.set_xticklabels(["无 harness", "H0 仅知识", "H* 进化后", "手写 P4"], fontsize=8.5)
-    ax2.set_ylim(0, 21); ax2.set_ylabel("test 引用（/20）")
-    ax2.set_title("冻结消融：H* 基座 10、fix2 11（不贴 17）", fontsize=10.5)
-    ax2.legend(fontsize=9, loc="upper right")
-    fig.suptitle("RSI 复现 C：迷你循环——dev 3→26，test 1→10，进化出的 harness 到微调模型上仍 -6", fontsize=12.5, y=0.99)
+    ax2.set_ylim(0, 24); ax2.set_ylabel("test 引用（/20）　柱上：Δ 相对不贴")
+    ax2.set_title("冻结消融：H* 基座 +10、fix2 -6（手写 P4：+14 / -9）", fontsize=10.5)
+    ax2.legend(fontsize=8.5, loc="upper left")
+    fig.suptitle("RSI 复现 C：迷你循环——dev 3→26，test 1→10；进化出的 harness 到微调模型上 -6", fontsize=12.5, y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(OUT / "fig_rsi_loop.png"); plt.close(fig)
     print("saved fig_rsi_probe.png / fig_rsi_noiseband.png / fig_rsi_loop.png")

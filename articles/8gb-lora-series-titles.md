@@ -17,7 +17,7 @@
 | 11 | 权重相加也不是组合：能力住在 0.9~1 倍的窄窗里，而配额只有 1 | 0.9+0.9>1：两个单独都能用的 LoRA，为什么加不出一个都能用的模型 | Weight Addition Isn't Composition Either: Abilities Live in a 0.9–1× Window, and the Quota Is Only 1 | `8gb-lora-11-weight-addition-window` |
 | 12 | 贴手册 4/20，贴例子 14/20：知识进上下文，示范比文档值钱 | 贴手册它学不会，贴 3 个例子就会：4/20 → 14/20 | The Handbook Buys 4/20, Three Examples Buy 14/20: Knowledge Enters the Context as Demonstrations | `8gb-lora-12-handbook-vs-examples` |
 | 13 | 同一张规则表，基座 +14、微调后 −9：它写给谁，就只对谁成立 | 微调完，别急着留旧 prompt：同一张表，基座 +14、微调后 −9 | A Rule List Written for the Base Model: +14 There, -9 on the Fine-Tuned Model | `8gb-lora-13-prompts-expire` |
-| 14 | 跑了一个迷你 RSI 循环：dev +23、test +9，它把最有用的开关拒了 | 迷你 RSI 跑了三轮：dev 涨 23 分，它把最有用的开关拒了 | A Mini RSI Loop on a 0.6B Model: It Rejected the One Component That Mattered | `8gb-lora-14-mini-rsi-loop` |
+| 14 | 跑了一个迷你 RSI 循环：dev +23、test +9——它拒掉的部件，叠回去也只值 1 分 | 迷你 RSI 跑了三轮：dev 涨 23、test 涨 9，被拒的部件叠回去只值 1 分 | A Mini RSI Loop on a 0.6B Model: The Parts It Rejected Were Worth +1 Each When Added Back | `8gb-lora-14-mini-rsi-loop` |
 
 ## 发布顺序与注意事项
 
@@ -30,5 +30,6 @@
 - dev.to 14 篇封面：`8gb-lora-lab/assets/devto/cover-NN.png`（11-30 生成 01–11，12-07 补 12，12-20 补 13、14；1000×420，脚本 `scripts/make_devto_covers.py`）；贴的时候在编辑器上传。标签/标题改动见 `8gb-lora-lab/PUBLISH-CHECKLIST.md` dev.to 节
 - **第 12 篇（12-04 成稿、12-07 复核定稿待审）**：是第 10/11 篇的直接续篇，放在第 11 篇之后发；知乎备选标题《手册贴脸它学不会，3 个例子就会》《"组合在系统里"测完了：知识靠示范，拼接判流放》，公众号备选《知识进上下文要例子不要文档》；dev.to 标题 96 字符（冒号前 48），备选短题《Paste the Handbook, Get 4/20; Add Three Examples, Get 14/20》（59）；标签 `python, machinelearning, llm, promptengineering`
 - **第 13 篇（12-20 成稿待审）**：是第 12 篇的直接续篇，放在第 12 篇之后发（间隔 ≤ 一周）；**12-20 晚 4 位审稿人后三个标题全换**（初稿把一张表的结论写成 prompt 的一般律）：知乎备选《基座靠它 0→14，微调后贴它 17→8：规则表会过期，还会反噬》《微调好的模型 17/20，贴上为基座写的表掉到 8/20：坏的不是"贴"，是内容》，公众号备选《同一张表，基座 +14、微调后 −9：它写给谁，就只对谁成立》《基座靠它 0→14，微调后贴它 17→8：这张 prompt 过期了，还反噬了》；dev.to 标题 77 字符（冒号前 38）；标签 `python, machinelearning, llm, promptengineering`
+- **第 14 篇（12-20 成稿、当晚 4 位审稿人改 31 处）**：是第 13 篇的直接续篇，放在第 13 篇之后发（12 → 13 → 14 连读）；初稿标题《…它把最有用的开关拒了》已弃用（"最有用"按 test 只值 +1、按 dev 被拒是顺序不是无用）；知乎备选《权重冻结、提案者是我：一个迷你 RSI 循环三轮只接受两条格式指令》《候选排第五的 few-shot 被拒了：一个迷你 RSI 循环的顺序、dev 和裁判》，公众号备选《权重冻结、提案者是我：一个迷你 RSI 循环三轮只接受两条格式指令》《候选排第五的 few-shot 被拒了：一个迷你 RSI 循环的顺序、dev 和裁判》；dev.to 标题 89 字符（冒号前 31）；标签 `python, machinelearning, llm, promptengineering`
 - 第 10/11 篇 dev.to 标题 11-30 缩短（原 105/100 字符 → 72/88），frontmatter + 正文 H1 已同步；**第 11 篇 12-03 再改窗口口径**（88 → 100 字符，地板口径"Every Ability Wants 0.9×"与正文"窗口不是地板"矛盾），frontmatter + H1 + 本表已同步
 - 完整发布清单见 `8gb-lora-lab/PUBLISH-CHECKLIST.md`
