@@ -1,6 +1,6 @@
 # 贴稿版（图片 = 公开 raw URL）
 
-由 `scripts/make_paste_versions.py` 生成；源稿 `articles/8gb-lora-*`，核对基准 `origin/main` = `a518300`。
+由 `scripts/make_paste_versions.py` 生成；源稿 `articles/8gb-lora-*`，核对基准 `origin/main` = `cd11451`。
 正文与源稿相同，仅图片路径改为 raw URL（编辑器粘 Markdown 时按 URL 抓图并转存自家图床；抓不到就从本机 `8gb-lora-lab/` 对应路径上传）。
 标题 / 顺序 / 标签见 `articles/8gb-lora-series-titles.md` 与 `PUBLISH-CHECKLIST.md`。文章改动后重跑脚本。
 
