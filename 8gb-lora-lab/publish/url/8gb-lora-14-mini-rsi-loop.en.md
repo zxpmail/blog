@@ -20,6 +20,7 @@ The other two groups: a **structural probe** ("read back and self-check") transf
 - **B, noise band**: 5 sampled repeats, band 1–4 points, Part 13's −9 outside it ([16,17] vs [7,11]). The damaged config is more dispersed: SD 0.49→1.33, borderline questions 5→10 — but only 5 repeats, a hint
 - **C, mini loop**: dev 35 questions (zero overlap with test), threshold +3, two format instructions accepted over three rounds (+16, +7). **Few-shot evaluated fifth, rejected at +0** — alone on the starting point it is +15; rejected only because earlier candidates had collected the points. Dev +23 → test **+9** (1→10), below the hand-written P4's 14; on the fine-tuned model **−6** (17→11)
 - **Controls added after review**: add the rejected parts back onto the evolved harness — few-shot **+1**, refusal rule **+1**, both together **−4** (the unscoped refusal rule turns 4 answerable questions into "not found"). P4's extra 4 points don't decompose into any single part
+- **Order control (a second trajectory)**: few-shot placed first → +15, accepted; the refusal rule on top of it **−13**; the format instruction **+8**. Both paths **tie on dev (26)**; on test they trade off — base 10→12, fine-tuned 11→8. **The score the loop can see cannot tell its own two paths apart**
 - **0.6B as proposer**: five platitudes like "please state clearly whether the correct article number is cited" — but my prompt said "rules should be general", so half the platitudes were induced; the scores carry no information at saturation
 - Limits: the proposer is the experimenter; the candidate set and order were mine, and the verdicts are order-sensitive; the threshold was scaled from a sampling band, and +2 would flip three verdicts; single greedy run, n=35/20
 
@@ -117,6 +118,18 @@ So "dev is easy paraphrases, therefore few-shot is useless" **is false**: on the
 
 **The rest**: all ≤0 except refuse and the explicit judgment line at +2 each. Refusal-type rules (refuse +2, scoped −1, refusal demo −1) didn't clear the bar on dev — net scores can't show "rescued one, lost two", and the report doesn't print them per question; format changes (−4), number checks (−1), length caps (−3) are negative; the read-back family matches group A — the base doesn't execute self-checks; "ask whether the handbook covers it, then route" −2, the base's yes/no judgment is unreliable. Round 2's read-back-numbers first ran with a hard-coded rule (a driver bug); the re-run with its own rule is recorded as 2b, both lines left in the ledger.
 
+**Order control: move few-shot to the front and run it again.** "With a different order it would have been accepted" was an inference above, so a second trajectory was run — the same six candidates, fewshot3 placed first, same rules (`output/rsi_loop_fsfirst.txt`):
+
+| Position | Candidate | dev gain (relative to the harness accepted so far) | Result | Under the original order |
+|---|---|---|---|---|
+| 1 | few-shot | **+15** (18/35) | accepted | rejected at +0 when fifth |
+| 2 | refusal rule | **−13** (5/35, format 0) | rejected | +2 |
+| 3 | format instruction | **+8** (26/35, format 22) | accepted | +16 |
+| 4 | title first, then number | **+0** (format 22→18) | rejected | +7 |
+| 5–6 | conclusion first / read-back | −3 / +0 | rejected | −1 / +0 |
+
+The inference holds: placed first, few-shot is accepted. But two more things came out. First, **a candidate's gain is not a property of the candidate — it's a property of (candidate, harness accepted so far)**: the refusal rule is +2 on H0 and −13 on top of few-shot (the model answers "not found" to everything); the format instruction +16 → +8; title-first +7 → 0. Group A said effect is a property of (harness, executor); this adds a dimension: order. Second, **both paths reach 26/35 on dev** — H\* is two format instructions, H\*′ is few-shot plus one format instruction — and the visible score cannot tell them apart at all. What can is test (Section 6).
+
 ## 6. C: frozen ablation, and the three cells added after review
 
 The loop ends; the harness freezes as H\* = H0 + two format instructions. Only now is test touched:
@@ -126,6 +139,7 @@ The loop ends; the harness freezes as H\* = H0 + two format instructions. Only n
 | no harness | 0 | 17 |
 | H0 (knowledge only) | 1 | 5 |
 | **H\* (evolved)** | **10** (+10, format 0/17) | **11** (**−6**, format 16/17) |
+| **H\*′ (the few-shot-first path)** | **12** (+12, format 14/17) | **8** (**−9**, format 9/17) |
 | hand-written P4 (Part 12) | 14 (+14, format 13/17) | 8 (−9) |
 
 - **Dev +23/35 → test +9/20.** By proportion that's +66% versus +45%, a shrinkage of about 1.5×, not 23:9. The two accepted instructions score format 0/17 on test — they made the base write numbers, not the「」form.
@@ -140,6 +154,7 @@ The loop ends; the harness freezes as H\* = H0 + two format instructions. Only n
   Few-shot added back is worth +1; the refusal rule +1; **both together −4** — the unscoped "if the handbook doesn't cover it, say not found" also refuses overtime pay, housing fund, probation and late-night taxi, all of which have answers. Individually positive, jointly negative. P4's 14 depends on its whole composition (the scoped refusal rule, the format instruction with an example sentence, 3 examples, a particular order); decomposed and added back one at a time onto H\*, it doesn't reproduce. Two more sources of the shrinkage aren't excluded: the format instruction's +16 is the maximum of 6 candidates and carries selection bias — any held-out set would shrink it a little — and the two sets differ in size (35 vs 20).
 - **The evolved harness still costs the fine-tuned model points (17→11), but it is the best cell in that column apart from "no harness"** — 6 above the knowledge-only H0 (5), 3 above the hand-written P4 (8). "It still describes the base's weaknesses" is half right: it belongs to the base less than the hand-written list does. "Title first, then number" happens to be fix2's trained format and holds format at 16/17.
 - **H0 alone leaves fix2 at 5**, versus Part 13's "handbook only" at 10. The two system messages differ in two places (an added role sentence, and the handbook lead changed from "the company employee handbook" to "the Employee Handbook in full"); question by question it's a 6:1 discordance, paired test p≈0.13, not significant — recorded as an observation, no verdict. The gap between H0's 1 on the base and Part 12's "handbook 4/20" is that 3 of those 4 were gift points from the refusal rule, which H0 lacks.
+- **The two paths trade off across executors.** H\*′ (few-shot first) scores 12 on the base (format 14/17) and 8 on fix2 (format 9/17): +2 and −3 against H\*. Two harnesses that tie on dev each win on a different executor, and the loop cannot see the difference. An untested guess: the 3 examples' "quote the excerpt" clashes with fix2's trained "quote the title", hence format 16→9. Neither path reaches P4's 14; H\*′ still misses the 3 refusal questions.
 
 ## 7. 0.6B as proposer: platitudes — but the prompt owns half of it
 
@@ -175,7 +190,8 @@ The loop didn't "amplify" these biases — only round 1 accepted anything, round
 
 ## 10. Honest limits
 
-1. **The proposer is the experimenter, not the model; the candidate set and order were the experimenter's** — this is not a full RSI replication. Verdicts are order-sensitive (Section 5: few-shot rejected fifth, +15 alone); one trajectory only, no reordering (re-running under greedy is meaningless; reordering would be meaningful).
+1. **The proposer is the experimenter, not the model; the candidate set and order were the experimenter's** — this is not a full RSI replication. Verdicts are order-sensitive, and this was measured (Section 5: few-shot rejected fifth, accepted first at +15; the two paths tie on dev and trade off on test); but only these two trajectories were run, no exhaustive reordering, no seed change (re-running under greedy is meaningless).
+9. **Why the two paths trade off across the two executors wasn't taken apart** — the few-shot path is +2 on the base and −3 on the fine-tuned model (format 16→9). One guess is that the 3 examples' "quote the excerpt" clashes with fix2's trained "quote the title"; untested. H\*′ still misses the 3 refusal questions; neither path reaches P4's 14.
 2. **dev is easy paraphrases, but its role was narrowed by review** — it doesn't explain few-shot's rejection (that's order); it explains the shrinkage after acceptance; "a harder dev would accept different things" is an inference, not run. dev's 30 questions are SFT-verbatim, and the fine-tuned model was trained on those very sentences (no leakage for the base).
 3. **The threshold derivation used the wrong noise category** — +3 came from a sampling band while the loop is greedy; the true n=35 question-sampling band wasn't measured; +2 would flip three verdicts.
 4. **Single greedy run, n=35 (dev) / 20 (test)** — deterministic eval, noise from question sampling; "H0 vs handbook-only differ by 5" is paired p≈0.13, not significant.
@@ -190,6 +206,6 @@ Part 13 said: a rule list holds for whoever it was written for. This part pushes
 
 The RSI papers like to say "the judge is the ceiling". The version measured on this 0.6B is more specific: **proposer, judge, dev set and acceptance rule are all written by people; the loop neither corrects nor amplifies them — it executes what's written into them once, then stops.** A stronger proposer probably wouldn't fix that, but that's an inference; the one thing that's certain: the loop's output looks like its input.
 
-**Reproducibility.** Scripts: `scripts/eval_rsi_probe.py` (A, 13 cells, two-pass pipeline), `eval_rsi_noiseband.py` (B, 5 sampled repeats × 3 configs), `build_rsi_dev.py` + `rsi_loop.py` (C, dev set and loop driver; candidates in `data/rsi_candidates_r{1,2,2b,3}.json`, written before evaluation), `eval_rsi_fewshot_ctrl.py` (the three test cells plus the dev few-shot cell added after review), `renumber_selftest.py` (the renumbering unit checks), `plot_rsi.py` (three figures). Per-question reports `output/eval_rsi_probe.txt`, `eval_rsi_noiseband.txt`, `rsi_loop.txt` (the ledger) + `rsi_state.json` (the final harness), `eval_rsi_fewshot_ctrl.txt`, `renumber_selftest.txt`. RSIAgent: arXiv 2609.15364. Every number can be grepped — run it yourself and see.
+**Reproducibility.** Scripts: `scripts/eval_rsi_probe.py` (A, 13 cells, two-pass pipeline), `eval_rsi_noiseband.py` (B, 5 sampled repeats × 3 configs), `build_rsi_dev.py` + `rsi_loop.py` (C, dev set and loop driver; candidates in `data/rsi_candidates_r{1,2,2b,3}.json`, written before evaluation), `eval_rsi_fewshot_ctrl.py` (the three test cells plus the dev few-shot cell added after review), `eval_rsi_order_ctrl.py` (the few-shot-first order control), `renumber_selftest.py` (the renumbering unit checks), `plot_rsi.py` (three figures). Per-question reports `output/eval_rsi_probe.txt`, `eval_rsi_noiseband.txt`, `rsi_loop.txt` (the ledger) + `rsi_state.json` (the final harness), `eval_rsi_fewshot_ctrl.txt`, `renumber_selftest.txt`. RSIAgent: arXiv 2609.15364. Every number can be grepped — run it yourself and see.
 
 *This is part 14 of "Fine-Tuning on an 800-Yuan GPU".*
