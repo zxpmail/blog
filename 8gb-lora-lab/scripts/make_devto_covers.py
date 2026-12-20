@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-dev.to 封面生成器 —— 8GB LoRA 系列 13 张，1000×420（dev.to 推荐比例 2.39:1）
+dev.to 封面生成器 —— 8GB LoRA 系列 14 张，1000×420（dev.to 推荐比例 2.39:1）
 
 版式（系列统一）：左侧橙色竖条 + 系列标签「FINE-TUNING ON AN 800-YUAN GPU · PART NN」
 + 短标题（Segoe UI Bold，自动换行）+ 右侧关键数字（自动缩放适配）+ 数字下一行说明
@@ -40,6 +40,7 @@ COVER_SPECS = [
     ("Weight Addition Isn't Composition Either", "0.9 + 0.9 > 1", "each ability needs 0.9×;\nthe share is 1"),
     ("Handbook or Examples in the Prompt?",     "4 → 14",         "of 20 · same handbook,\nplus 3 examples"),
     ("Written for the Base Model",               "+14 → -9",       "of 20 · the same rule list,\nbase vs fine-tuned"),
+    ("A Mini RSI Loop on 0.6B",                 "+23 → +9",       "dev vs test · 15 candidates,\nfew-shot rejected"),
 ]
 
 
