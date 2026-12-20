@@ -5,7 +5,8 @@
     对照训练侧软提示 13/14。底注两条：格式（指令三种写法 0/17 → 示范 13/17 → 训练 16/17）
     和送分题口径（引用分含 3 道"手册里没有"的拒答题；只算 17 道制度题 = 17 − 报告里的政策错题数）。
 右：拼接判决——同样单任务 13/14 的政策能力，权重侧拼接后 0/0（判死刑），文本侧 v4 拼接后 5/12
-    （政策当输家的那个方向判流放；风格当输家的方向按人工读是 0/5，图上只画政策引用）。
+    （政策当输家的那个方向判流放；风格当输家的方向按人工读是 0/5，
+    补实验 eval_rules_boundary 扩到 10 题 × 3 拼法后为 0/30，图上只画政策引用）。
 数据源：eval_rules.txt + compose_eval2.txt + eval_controls_b.txt（运行时解析）。
 
 用法：plot_rules.py
@@ -108,8 +109,10 @@ def main() -> None:
     ax2.set_title("拼接：权重侧判死刑，文本侧一个方向改判流放", fontsize=11.5)
     ax2.set_ylim(0, 17.5)
     ax2.legend(fontsize=9, loc="upper center", ncol=2, framealpha=0.9)
-    ax2.text(2, 13.5, "此处文本侧输的是风格：5 道全被答成手册引用（人工读 0/5）",
-             fontsize=8.5, color="#8C8C8C", ha="center")
+    ax2.text(0.98, 0.79, "此处文本侧输的是风格：5 道全被答成手册引用\n"
+             "（人工读 0/5；补实验 10 题 × 3 拼法 0/30）",
+             fontsize=8.5, color="#8C8C8C", ha="right", va="center",
+             transform=ax2.transAxes)
 
     fig.suptitle("规则表实验：20 题判分与软提示同一套口径（单次贪心，n=20）",
                  fontsize=12.5, y=0.99)
