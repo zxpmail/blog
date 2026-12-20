@@ -1,0 +1,40 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6487.47it/s]
+已加载 base
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  P3 第一遍: 4/20 · 0/17 (33s)
+  P3+SP: 4/20 · 0/17  修回 0 弄坏 0 不变 17 (28s)
+  P4 第一遍: 14/20 · 13/17 (77s)
+  P4+SP: 13/20 · 13/17  修回 0 弄坏 1 不变 13 (72s)
+  P4+noop: 14/20 · 13/17  修回 0 弄坏 0 不变 18 (72s)
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5556.93it/s]
+已加载 fix2
+  无 第一遍: 17/20 · 15/17 (145s)
+  无+SP: 16/20 · 15/17  修回 0 弄坏 1 不变 18 (146s)
+  无+noop: 17/20 · 15/17  修回 0 弄坏 0 不变 20 (144s)
+  P3 第一遍: 5/20 · 2/17 (115s)
+  P3+SP: 10/20 · 2/17  修回 5 弄坏 0 不变 13 (115s)
+  P4 第一遍: 8/20 · 7/17 (129s)
+  P4+SP: 9/20 · 8/17  修回 1 弄坏 0 不变 11 (141s)
+  P4+noop: 8/20 · 7/17  修回 0 弄坏 0 不变 18 (134s)
+RSI 本地复现 A：结构探针（读回自检两遍管线）在两个执行者上的增益
+第一遍 = 照常回答；第二遍 = 把答案喂回去按结构规则修正（SP）或原样输出（noop）。
+
+执行者 × harness ｜ 第二遍     引用    格式   Δ引用
+  base × P3  ｜ 第一遍      4/20   0/17   —
+  base × P3  ｜ +SP      4/20   0/17   +0
+  base × P4  ｜ 第一遍     14/20  13/17   —
+  base × P4  ｜ +SP     13/20  13/17   -1
+  base × P4  ｜ +noop   14/20  13/17   +0
+  fix2 × 无   ｜ 第一遍     17/20  15/17   —
+  fix2 × 无   ｜ +SP     16/20  15/17   -1
+  fix2 × 无   ｜ +noop   17/20  15/17   +0
+  fix2 × P3  ｜ 第一遍      5/20   2/17   —
+  fix2 × P3  ｜ +SP     10/20   2/17   +5
+  fix2 × P4  ｜ 第一遍      8/20   7/17   —
+  fix2 × P4  ｜ +SP      9/20   8/17   +1
+  fix2 × P4  ｜ +noop    8/20   7/17   +0
+
+--- 逐题（第一遍只列错题；第二遍列出所有文本变化的题）---
+
+报告：E:\work\test4\output\eval_rsi_probe.txt
+A_EXIT=0

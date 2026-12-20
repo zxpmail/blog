@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6100.48it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+base × P4: greedy 14/20  采样 [12, 13, 13, 13, 11]  mean 12.4 sd 0.80 带 2 (513s)
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5657.83it/s]
+fix2 × 无: greedy 17/20  采样 [16, 16, 17, 17, 16]  mean 16.4 sd 0.49 带 1 (915s)
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4644.51it/s]
+fix2 × P4: greedy 8/20  采样 [10, 9, 11, 7, 9]  mean 9.2 sd 1.33 带 4 (856s)
+RSI 本地复现 B：采样噪声带（do_sample，temperature 0.7 / top_p 0.9 / top_k 20，5 次重复）
+种子 = 10000×重复序号 + 题号；同一种子逐字可复现。greedy 为同配置参照。
+
+配置       greedy   采样 5 次        均值   标准差  带(max−min)
+  base × P4  14/20    [12, 13, 13, 13, 11] 12.4   0.80    2
+  fix2 × 无  17/20    [16, 16, 17, 17, 16] 16.4   0.49    1
+  fix2 × P4   8/20    [10, 9, 11, 7, 9]  9.2   1.33    4
+
+fix2：无规则 采样带 [16, 17]，+P4 采样带 [7, 11] —— 两带不相交，−9 不在采样噪声里
+RRSI 选择规则核对（均值 − 噪声带）：无规则 16.4 − 带 1 = 15.4；P4 最佳一次 11 仍 <  该底线 → P4 会被拒绝
+基座+P4 采样带 [11, 13]（greedy 14）：采样均值 12.4 与 greedy 差 -1.6
+
+--- 逐题（边界题原文供人工读）---
+
+报告：E:\work\test4\output\eval_rsi_noiseband.txt
+B_EXIT=0
