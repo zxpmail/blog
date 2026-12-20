@@ -174,7 +174,9 @@
 - **环境坑（新）**：`github.com:443` 当天被重置/连不上（`git push` 失败、SSH 无密钥、无代理），但 `api.github.com` 可达、`gh` 已登录（repo scope）。**推送改走 Git Data API**（新脚本 `scripts/push_via_github_api.py`，test4 有同一份）：上传缺失 blob → 以父提交 tree 为 `base_tree` 重建 tree → 用原 message/author/committer（含 +08:00 偏移）建 commit → `PATCH ref` 快进；**blob / tree / commit 三层 SHA 与本地逐个相同**（25 个 blob 实测），本地与 origin 不分叉；`update-ref refs/remotes/origin/<branch>` 手动对齐跟踪引用。限制：只推线性历史、commit 带 `encoding`/`gpgsig` 头会拒绝（SHA 必不同）、不动 main。
 - ~~**仍未 commit**：notes 仓~~ → **notes `6b465ee` 已 push（12-08，第 12 篇双版 + 清单 + 5 张图 + CONTEXT）**。
 - **用户拍板：快进合并到 main**（同日）——`origin/main` `996a1c1 → e243ef4`（33 提交 / 491 文件，无分叉，经 `PATCH git/refs/heads/main` 快进；本地 `main` 与跟踪引用已对齐）。此后 `blob/main/…` 与 `raw.githubusercontent.com/zxpmail/blog/main/8gb-lora-lab/…` 均可解析；**新提交仍在分支上做，推完顺手快进 main 保持齐平**。
-- **贴稿版生成器已写、未运行**（用户"保存 退出"中断在 dry-run 前）：`scripts/make_paste_versions.py`（test4 有同一份）——三平台 36 篇复制到 `8gb-lora-lab/publish/url/`，`../8gb-lora-lab/X` → raw URL（main），每张图用 contents API 对 `HEAD:8gb-lora-lab/X` 核 blob SHA，不一致则不生成；`--dry-run` 只核对。**下一步：先 `--dry-run`（51 次 API），再正式生成 + commit**。背景：用户确认三平台（知乎 / 公众号 / dev.to）贴稿时都找不到图。
+- **贴稿版生成器已修并生成（`4c989be`，已推并快进 `main`）**：`scripts/make_paste_versions.py`（blog 与 test4 同步）修掉 `RAW` 漏 `8gb-lora-lab/` 的 bug，51 张图与 `origin/main` 逐一核对一致，36 篇 + `README.md` 已生成到 `8gb-lora-lab/publish/url/`。
+- **dev.to 第 9 篇上线丢图排查**：`twenty-photos-to-teach-a-model-your-cat-it-could-already-see-590i` 线上贴了相对路径源稿且 `cover_image: None`，已给 raw URL，待用户更新线上后回填 frontmatter（`published: true` + `canonical_url`）。
+- **第 12 篇边界/分隔线补实验（`E:\work\test4\scripts\eval_rules_boundary.py`）**：6 组对照（基线 `---` / 去分隔线 / XML+路由 × P|S、S|P，20 政策 + 10 风格）在保存退出时已跑完 5/6 组（基线 5/12 复现、去分隔线 6/12 说明 `---` 不承重、XML+路由 P|S 5→9/20），完整报告落盘 `E:\work\test4\output\eval_rules_boundary.txt`，下次 resume 先读报告并人工读风格 10 题原文。
 
 ## 下一步（用户需自行决定）
 
