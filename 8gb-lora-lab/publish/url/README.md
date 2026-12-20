@@ -1,6 +1,6 @@
 # 贴稿版（图片 = 公开 raw URL）
 
-由 `scripts/make_paste_versions.py` 生成；源稿 `articles/8gb-lora-*`，核对基准 `origin/main` = `c67e640`。
+由 `scripts/make_paste_versions.py` 生成；源稿 `articles/8gb-lora-*`，核对基准 `origin/main` = `a518300`。
 正文与源稿相同，仅图片路径改为 raw URL（编辑器粘 Markdown 时按 URL 抓图并转存自家图床；抓不到就从本机 `8gb-lora-lab/` 对应路径上传）。
 标题 / 顺序 / 标签见 `articles/8gb-lora-series-titles.md` 与 `PUBLISH-CHECKLIST.md`。文章改动后重跑脚本。
 
@@ -42,3 +42,9 @@
 | wechat | `8gb-lora-12-handbook-vs-examples-wechat.md` | 4 |
 | zhihu | `8gb-lora-12-handbook-vs-examples-zhihu.md` | 1 |
 | dev.to | `8gb-lora-12-handbook-vs-examples.en.md` | 1 |
+| wechat | `8gb-lora-13-prompts-expire-wechat.md` | 4 |
+| zhihu | `8gb-lora-13-prompts-expire-zhihu.md` | 2 |
+| dev.to | `8gb-lora-13-prompts-expire.en.md` | 2 |
+| wechat | `8gb-lora-14-mini-rsi-loop-wechat.md` | 4 |
+| zhihu | `8gb-lora-14-mini-rsi-loop-zhihu.md` | 3 |
+| dev.to | `8gb-lora-14-mini-rsi-loop.en.md` | 3 |
