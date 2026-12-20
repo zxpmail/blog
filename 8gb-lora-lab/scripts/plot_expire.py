@@ -114,7 +114,7 @@ def main() -> None:
                  ha="center", va="bottom", fontsize=10, fontweight="bold")
     ln, = ax2.plot(xs, fmts, color=BLUE, marker="o", lw=1.4, ms=5)
     for xi, f in zip(xs, fmts):
-        ax2.annotate(str(f), (xi, f), textcoords="offset points", xytext=(14, -13),
+        ax2.annotate(str(f), (xi, f), textcoords="offset points", xytext=(12, 7),
                      fontsize=9, color=BLUE)
     deltas = [None] + [cites[i] - cites[i - 1] for i in range(1, len(cites))]
     for xi, dl in zip(xs, deltas):
@@ -126,7 +126,7 @@ def main() -> None:
     ax2.set_xticks(xs)
     ax2.set_xticklabels(labels, fontsize=8.5)
     ax2.set_ylim(0, 22)
-    ax2.set_title("拆账：微调 fix2 贴五种 system message（柱=引用 /20）", fontsize=11.5)
+    ax2.set_title("拆账：微调 fix2，不贴 + 贴四种 system message（柱=引用 /20）", fontsize=11.5)
     ax2.legend([bs, ln], ["政策引用 /20（柱）", "引用格式 /17（线）"],
                fontsize=9, loc="upper right", framealpha=0.9)
 
@@ -144,8 +144,10 @@ def main() -> None:
               d[("style", "base", "S 全表")][2] - d[("style", "base", "无规则")][2]]
     g_lora = [d[("style", "style-LoRA", "S 全表")][1] - d[("style", "style-LoRA", "无规则")][1],
               d[("style", "style-LoRA", "S 全表")][2] - d[("style", "style-LoRA", "无规则")][2]]
-    bars(ax3, [0, 1], g_base, 0.36, BLUE, -0.19, fmt="{:+d}")
-    bars(ax3, [0, 1], g_lora, 0.36, ORANGE, +0.19, fmt="{:+d}")
+    # 按"指标"分系列（蓝=口吻：基座、LoRA；橙=结构：基座、LoRA）。
+    # 第一版按"执行者"分系列，把两个执行者的两个指标装反了，柱子看着合理但全错（审稿人 12-20 抓出）。
+    bars(ax3, [0, 1], [g_base[0], g_lora[0]], 0.36, BLUE, -0.19, fmt="{:+d}")
+    bars(ax3, [0, 1], [g_base[1], g_lora[1]], 0.36, ORANGE, +0.19, fmt="{:+d}")
     ax3.set_xticks([0, 1])
     ax3.set_xticklabels(["基座", "风格 LoRA"], fontsize=9.5)
     ax3.set_ylim(0, 13)
